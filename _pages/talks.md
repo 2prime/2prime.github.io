@@ -29,15 +29,15 @@ description: "Selected research talks, tutorials, and lecture slides by Yiping L
         <h2 id="bellman-talk-title">Bellman Defect Correction</h2>
         <p class="featured-talk-subtitle">Inference Time Algorithms for SciML and GenAI</p>
         <p class="featured-talk-description" data-blog-en="Bellman defect correction provides a “predict first, then correct” framework for designing principled algorithms for scientific computing, diffusion sampling, scientific discovery, and LLM reasoning." data-blog-zh="基于 Bellman 缺陷修正的“先预测、后修正”框架，为科学计算、扩散采样、科学发现与 LLM 推理设计具有理论依据的算法。">Bellman defect correction provides a “predict first, then correct” framework for designing principled algorithms for scientific computing, diffusion sampling, scientific discovery, and LLM reasoning.</p>
-        <p class="featured-talk-meta">PDF · 57 slides · English</p>
+        <p class="featured-talk-meta" data-blog-en="PDF · English" data-blog-zh="PDF · 英文">PDF · English</p>
         <div class="button-row">
-          <a class="button featured-talk-primary" href="/files/bellman_defect_correction.pdf?v=20261015llm">View slides</a>
-          <a class="text-link" href="/files/bellman_defect_correction.pdf?v=20261015llm" download="Bellman_Defect_Correction.pdf">Download PDF</a>
-          <a class="text-link" href="/files/diffusion_models_30min.pdf?v=20261017girsanov" data-blog-en="Short version · 30 min" data-blog-zh="Short version · 30 分钟" aria-label="View the 30 minute short version of Bellman Defect Correction">Short version · 30 min</a>
+          <a class="button featured-talk-primary" href="/files/bellman_defect_correction.pdf?v=20261204" data-blog-en="60 min · 57 pages" data-blog-zh="60 分钟 · 57 页">60 min · 57 pages</a>
+          <a class="text-link" href="/files/diffusion_models_30min.pdf?v=20261204" data-blog-en="30 min · 40 pages" data-blog-zh="30 分钟 · 40 页">30 min · 40 pages</a>
+          <a class="text-link" href="/files/bellman_defect_correction.pdf?v=20261204" download="Bellman_Defect_Correction_60min.pdf" data-blog-en="Download 60 min PDF" data-blog-zh="下载 60 分钟版">Download 60 min PDF</a>
         </div>
       </div>
-      <a class="featured-talk-cover" href="/files/bellman_defect_correction.pdf?v=20261015llm" aria-label="View Bellman Defect Correction slides">
-        <img src="/assets/images/bellman_defect_correction_cover.webp" alt="Title slide: Bellman Defect Correction, by Yiping Lu at Peking University" width="1200" height="676" decoding="async">
+      <a class="featured-talk-cover" href="/files/bellman_defect_correction.pdf?v=20261204" aria-label="View Bellman Defect Correction slides">
+        <img src="/assets/images/bellman_defect_correction_cover.webp?v=20261204" alt="Title slide: Bellman Defect Correction, by Yiping Lu at Peking University" width="1200" height="675" decoding="async">
       </a>
     </article>
   </div>
