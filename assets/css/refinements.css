@@ -248,7 +248,7 @@
 .talk-overview { border-bottom: 1px solid var(--line); }
 .talk-overview-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 3vw, 3rem);
   padding-block: clamp(3.25rem, 5.7vw, 5rem);
@@ -266,20 +266,20 @@
 .talk-overview-kicker::before { content: ""; width: 1.8rem; border-top: 2px solid; }
 .talk-overview h1 {
   margin: 0 0 1.2rem;
-  font-size: clamp(2.8rem, 5.25vw, 4.5rem);
+  font-size: clamp(2rem, 4.3vw, 3.35rem);
   line-height: 1.04;
   letter-spacing: -0.045em;
 }
-.talk-overview h1 em { display: block; color: var(--pku); }
+.talk-overview h1 em { color: var(--pku); }
 .talk-overview h1 em:lang(zh) { font-style: normal; }
-.talk-overview-summary { max-width: 47ch; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
+.talk-overview-summary { max-width: 60ch; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
 .talk-overview .button { min-height: 44px; padding-inline: 1.2rem; border-color: var(--pku); border-radius: 3px; background: var(--pku); color: #fff; font-size: 0.95rem; }
 .talk-overview .button:hover { background: var(--pku-deep); }
 .talk-overview-download { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 0.95rem; }
 .talk-overview-plate { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) {
   .talk-overview-spread { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 2.2rem 1.65rem; }
-  .talk-overview h1 { font-size: clamp(2.55rem, 9.5vw, 3.6rem); }
+  .talk-overview h1 { font-size: clamp(1.35rem, 6.85vw, 2.9rem); }
   .talk-overview-plate { width: min(88%, 23rem); margin-inline: auto; }
 }
 @media (max-width: 760px) {
