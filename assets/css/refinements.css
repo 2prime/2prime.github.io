@@ -245,6 +245,32 @@
 .featured-talk .featured-talk-primary { color: #fff; background: var(--pku); border-color: var(--pku); }
 .featured-talk .featured-talk-primary:hover { color: #fff; background: var(--pku-deep); border-color: var(--pku-deep); }
 .featured-talk .button, .featured-talk .text-link { min-height: 44px; }
+.page-talks .research-overview {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--pku-deep);
+  color: #fff;
+  border: 0;
+}
+.research-overview h2 {
+  margin-bottom: 1rem;
+  color: inherit;
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+  line-height: 1.06;
+}
+.research-overview .eyebrow {
+  margin-bottom: 1rem;
+  color: #f4d9d6;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.research-overview .featured-talk-description { font-size: 1rem; line-height: 1.6; color: inherit; }
+.research-overview .featured-talk-primary { background: #fff; border-color: #fff; color: var(--pku-deep); }
+.research-overview .featured-talk-primary:hover { background: var(--cloud); border-color: var(--cloud); color: var(--pku-deep); }
+.research-overview .text-link { color: inherit; }
+.research-overview a:focus-visible { outline-color: #fff; }
+.research-overview figure { margin: 0; padding: 0.8rem; background: #fff; color: var(--ink); }
+.research-overview figure img { width: 100%; height: auto; }
+.research-overview figcaption { margin: 0.5rem 0.25rem 0.1rem; font-size: 0.875rem; line-height: 1.4; }
 @media (max-width: 760px) {
   .page-talks .featured-talk { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.4rem; }
   .featured-talk-cover { max-width: 520px; }
