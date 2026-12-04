@@ -13,8 +13,8 @@ description: "Selected research talks, tutorials, and lecture slides by Yiping L
       <h1 id="overview-title"><span data-blog-en="Numerical Analysis" data-blog-zh="生成式人工智能的">Numerical Analysis</span><em data-blog-en=" for GenAI" data-blog-zh="数值分析"> for GenAI</em></h1>
       <p class="talk-overview-summary" data-blog-en="How neural optimizers scale during training, and how to correct diffusion samples at inference time." data-blog-zh="从训练时神经网络优化器的尺度规律，到推理时扩散采样的误差校正。">How neural optimizers scale during training, and how to correct diffusion samples at inference time.</p>
       <div class="button-row">
-        <a class="button" href="/files/numerical_analysis_for_genai.pdf" data-blog-en="View slides" data-blog-zh="查看讲稿">View slides</a>
-        <a class="talk-overview-download" href="/files/numerical_analysis_for_genai.pdf" download data-blog-en="Download PDF" data-blog-zh="下载 PDF">Download PDF</a>
+        <a class="button" href="/files/numerical_analysis_for_genai.pdf?v=14" data-blog-en="View slides" data-blog-zh="查看讲稿">View slides</a>
+        <a class="talk-overview-download" href="/files/numerical_analysis_for_genai.pdf?v=14" download data-blog-en="Download PDF" data-blog-zh="下载 PDF">Download PDF</a>
       </div>
     </div>
     <img class="talk-overview-plate" src="/assets/images/genai_density_surface.webp" width="1400" height="651" alt="">
