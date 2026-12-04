@@ -6,36 +6,23 @@ nav_key: talks
 description: "Selected research talks, tutorials, and lecture slides by Yiping Lu."
 ---
 
-<header class="page-intro">
-  <div class="shell page-intro-grid">
-    <div>
-      <span class="page-number">03 · Talks</span>
-      <h1>Ideas in public.</h1>
+<header class="talk-overview" id="recent" aria-labelledby="overview-title">
+  <div class="shell talk-overview-spread">
+    <div class="talk-overview-copy">
+      <p class="talk-overview-kicker" data-blog-en="Recent Research" data-blog-zh="近期研究总览">Recent Research</p>
+      <h1 id="overview-title">
+        <span data-blog-en="Numerical Analysis" data-blog-zh="生成式人工智能的">Numerical Analysis</span>
+        <em data-blog-en="for GenAI" data-blog-zh="数值分析">for GenAI</em>
+      </h1>
+      <p class="talk-overview-summary" data-blog-en="How neural optimizers scale during training, and how to correct diffusion samples at inference time." data-blog-zh="从训练时神经网络优化器的尺度规律，到推理时扩散采样的误差校正。">How neural optimizers scale during training, and how to correct diffusion samples at inference time.</p>
+      <div class="button-row">
+        <a class="button" href="/files/numerical_analysis_for_genai.pdf" data-blog-en="View slides" data-blog-zh="查看讲稿">View slides</a>
+        <a class="talk-overview-download" href="/files/numerical_analysis_for_genai.pdf" download data-blog-en="Download PDF" data-blog-zh="下载 PDF">Download PDF</a>
+      </div>
     </div>
+    <img class="talk-overview-plate" src="/assets/images/genai_density_surface.webp" width="1400" height="651" alt="">
   </div>
 </header>
-
-<section class="section" id="recent" aria-labelledby="overview-title">
-  <div class="shell">
-    <article class="featured-talk research-overview">
-      <div class="featured-talk-copy">
-        <h2 id="overview-title">
-          <span class="eyebrow" data-blog-en="Recent Research" data-blog-zh="近期研究总览">Recent Research</span>
-          <span data-blog-en="Numerical Analysis for GenAI" data-blog-zh="生成式人工智能的数值分析">Numerical Analysis for GenAI</span>
-        </h2>
-        <p class="featured-talk-description" data-blog-en="How should we spend more compute? This talk connects learning rate scaling for neural optimizers with error correction for diffusion sampling at inference time." data-blog-zh="增加计算预算时，怎样才能更有效地降低误差？报告从训练时优化器的学习率缩放，讲到推理时扩散采样的误差校正。">How should we spend more compute? This talk connects learning rate scaling for neural optimizers with error correction for diffusion sampling at inference time.</p>
-        <div class="button-row">
-          <a class="button featured-talk-primary" href="/files/numerical_analysis_for_genai.pdf" data-blog-en="View slides" data-blog-zh="查看讲稿">View slides</a>
-          <a class="text-link" href="/files/numerical_analysis_for_genai.pdf" download data-blog-en="Download PDF" data-blog-zh="下载 PDF">Download PDF</a>
-        </div>
-      </div>
-      <figure>
-        <img src="/assets/images/genai_scaling_laws.webp" width="1140" height="596" alt="Error versus compute. Method B starts above A and crosses below it as the compute budget increases.">
-        <figcaption data-blog-en="The method with higher error at small budgets can win at scale." data-blog-zh="小预算下误差更大的方法，在大预算下可能反超。">The method with higher error at small budgets can win at scale.</figcaption>
-      </figure>
-    </article>
-  </div>
-</section>
 
 <section class="section" id="bellman-defect-correction" aria-labelledby="bellman-talk-title">
   <div class="shell">
