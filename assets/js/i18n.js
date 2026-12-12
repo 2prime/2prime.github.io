@@ -48,12 +48,8 @@ sitemap: false
       if (normalize(en) === 'Yiping') zh = '陆';
       if (normalize(en) === 'Lu') zh = '一平';
     }
-    if (parent.matches('.hero-role')) {
-      if (normalize(en) === 'I am a tenure-track assistant professor at') zh = '现任北京大学';
-      if (normalize(en) === ', Peking University.') zh = '的长聘轨助理教授。';
-    }
     if (zh !== null) {
-      const padding = parent.closest('.hero h1') ? ['', ''] : [en.match(/^\s*/)[0], en.match(/\s*$/)[0]];
+      const padding = parent.closest('.hero h1, .hero-role, .profile-join') ? ['', ''] : [en.match(/^\s*/)[0], en.match(/\s*$/)[0]];
       records.push({node: node, en: en, zh: padding[0] + zh + padding[1]});
     }
   }
