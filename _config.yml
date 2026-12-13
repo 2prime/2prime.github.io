@@ -251,6 +251,11 @@ defaults:
       author_profile: true
       share: true
 
+  - scope:
+      path: "assets/r"
+    values:
+      sitemap: false
+
 # Sass/SCSS
 sass:
   sass_dir: _sass
