@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/refinements.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    {% if page.nav_key == 'home' or page.nav_key == 'blog' %}
+    {% if page.nav_key == 'blog' %}
     <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/magi.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% endif %}
@@ -94,7 +94,7 @@
           <a href="{{ '/students/' | relative_url }}"{% if page.nav_key == 'students' %} aria-current="page"{% endif %}>Students</a>
           <a href="{{ '/talks/' | relative_url }}"{% if page.nav_key == 'talks' %} aria-current="page"{% endif %}>Talks</a>
           <a href="{{ '/teaching/' | relative_url }}"{% if page.nav_key == 'teaching' %} aria-current="page"{% endif %}>Teaching</a>
-          <a href="{{ '/blog/' | relative_url }}" aria-label="Blog" translate="no"{% if page.nav_key == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+          <a href="{{ '/blog/' | relative_url }}" aria-label="Blog"{% unless page.nav_key == 'home' %} translate="no"{% endunless %}{% if page.nav_key == 'blog' %} aria-current="page"{% endif %}>Blog</a>
           <a href="{{ '/bio/' | relative_url }}"{% if page.nav_key == 'bio' %} aria-current="page"{% endif %}>Biography</a>
           <a class="nav-contact" href="mailto:yipinglu@bicmr.pku.edu.cn">Email</a>
         </nav>
@@ -118,8 +118,10 @@
     <footer class="site-footer">
       <div class="footer-grid">
         <div>
+          {% unless page.nav_key == 'home' %}
           <a class="footer-name" href="{{ '/' | relative_url }}">Yiping Lu</a>
           <p>Machine learning, scientific computing, probability, and numerical algorithms.</p>
+          {% endunless %}
           {% include visitor-map.html %}
         </div>
         <div>
@@ -138,7 +140,9 @@
       </div>
       <div class="footer-bottom">
         <span>© {{ 'now' | date: '%Y' }} Yiping Lu</span>
+        {% unless page.nav_key == 'home' %}
         <span>Scientific Computing and Learning</span>
+        {% endunless %}
       </div>
     </footer>
   </body>
