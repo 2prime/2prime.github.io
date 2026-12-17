@@ -1,37 +1,4 @@
-/* Focused refinements: homepage actions, biography navigation and talk archive. */
-.page-home .hero-actions {
-  gap: 0.65rem;
-  margin-top: 1.4rem;
-}
-.page-home .hero-actions .button {
-  min-height: 44px;
-  padding: 0.6rem 1rem;
-  gap: 0.6rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  font-size: 0.84rem;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.page-home .hero-actions .button:hover {
-  background: var(--cloud);
-  border-color: var(--pku);
-}
-.page-home .hero-actions .scholar-button {
-  color: #fff;
-  background: var(--pku);
-  border-color: var(--pku);
-}
-.page-home .hero-actions .scholar-button:hover {
-  color: #fff;
-  background: var(--pku-deep);
-  border-color: var(--pku-deep);
-}
-.hero-actions svg { width: 18px; height: 18px; flex: 0 0 18px; }
-.hero-contact { margin: 0.8rem 0 0; font-size: 0.88rem; }
-.hero-contact a { text-decoration: none; overflow-wrap: anywhere; }
-.hero-contact a:hover { text-decoration: underline; }
-.page-home .hero-office { margin-top: 0.3rem; }
+/* Biography navigation and talk archive. */
 .bio-section-nav {
   display: flex;
   flex-wrap: wrap;
@@ -95,8 +62,6 @@
   .bio-talk-link { grid-column: 2; margin-top: 0.35rem; }
 }
 @media (max-width: 600px) {
-  .page-home .hero-actions { margin-top: 1.15rem; }
-  .page-home .hero-actions .button { padding: 0.6rem 0.85rem; font-size: 0.8rem; }
   .bio-section-nav { gap: 0.25rem 1.1rem; margin-top: 1.4rem; }
   .bio-section-nav a { min-height: 44px; font-size: 0.77rem; }
   .page-bio .recognition-grid { gap: 0.75rem; }
@@ -175,27 +140,6 @@
 @media print {
   .teaching-school-nav { display: none; }
   .school-course-card { break-inside: avoid; }
-}
-
-/* Homepage research keywords follow the existing flat card palette. */
-.page-home .hero-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.5rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.page-home .hero-keywords li {
-  max-width: 100%;
-  margin: 0;
-  padding: 0.2rem 0.55rem;
-  color: var(--pku);
-  background: var(--cloud);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  font-size: 0.8rem;
-  line-height: 1.65;
 }
 
 /* BICMR course homepage: each meeting owns its outline and materials. */
