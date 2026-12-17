@@ -253,10 +253,10 @@ html[lang="zh-CN"] .home-intro h1 [lang="en"] { letter-spacing: -0.025em; }
 .home-role:lang(zh) a::before { content: none; }
 .home-role:lang(zh) a::after { content: "·"; margin-left: 0.65em; }
 .home-bio > p {
-  max-width: 62ch; margin: 1.3rem 0 1.2rem;
-  font: 1.26rem/1.55 var(--serif); text-wrap: pretty;
+  margin: 1.3rem 0 1.2rem;
+  font: 1.26rem/1.55 var(--serif); text-wrap: balance;
 }
-.home-bio > p:lang(zh) { max-width: 35em; font: 1.08rem/1.85 var(--sans); }
+.home-bio > p:lang(zh) { font: 1.08rem/1.85 var(--sans); }
 .home-bio > p a { white-space: nowrap; }
 .home-contact, .home-links {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.55rem;
@@ -351,7 +351,7 @@ html[lang="zh-CN"] .home-intro h1 [lang="en"] { letter-spacing: -0.025em; }
     grid-template-columns: minmax(0, 1fr); row-gap: 0;
     padding: 1rem 0 1rem calc(var(--figure) + var(--gutter));
   }
-  .home-topic h3 { display: block; padding-right: 5.6rem; text-wrap: pretty; }
+  .home-topic h3 { display: block; padding-right: 5.6rem; }
   .home-figure { position: absolute; left: 0; top: 1.25rem; }
   .home-topic p { margin-top: 0.3rem; }
   .home-topic .selected-works summary { top: 0.42rem; }
@@ -366,7 +366,7 @@ html[lang="zh-CN"] .home-intro h1 [lang="en"] { letter-spacing: -0.025em; }
   .home-intro header { grid-row: 1; align-self: center; }
   .home-intro h1 { font-size: clamp(1.7rem, 7.9vw, 2.95rem); }
   .home-intro h1 [lang="zh-CN"] { letter-spacing: 0; }
-  .home-role { flex-direction: column; gap: 0.12rem; font-size: clamp(0.8rem, 3.7vw, 1rem); }
+  .home-role { flex-direction: column; gap: 0.12rem; font-size: clamp(0.8rem, 3.7vw, 1rem); text-wrap: balance; }
   .home-role a::before, .home-role:lang(zh) a::after { content: none; }
   .home-bio { grid-column: 1 / -1; }
   .home-bio > p { margin: 1.25rem 0 1rem; }
@@ -380,7 +380,7 @@ html[lang="zh-CN"] .home-intro h1 [lang="en"] { letter-spacing: -0.025em; }
   .home-topic { --figure: 2.4rem; --gutter: 0.78rem; }
   .home-topic h3, .home-topic h3:lang(zh) { font-size: 1.12rem; }
   .home-topic .selected-works summary { top: 0.35rem; font-size: 0.83rem; min-width: 4.9rem; }
-  .home-topic p { font-size: 0.9rem; }
+  .home-topic p { font-size: 0.9rem; text-wrap: balance; }
   .home-topic .selected-work { flex-direction: column; }
   .home-topic .selected-work h4 { font-size: 0.95rem; }
   .home-index { padding-block: 2.2rem; gap: 1.25rem; }
@@ -388,7 +388,7 @@ html[lang="zh-CN"] .home-intro h1 [lang="en"] { letter-spacing: -0.025em; }
 }
 @media (max-width: 520px) {
   .home-contact { flex-direction: column; align-items: start; }
-  .home-links { gap: 0.2rem 1rem; font-size: 0.88rem; }
+  .home-links { gap: 0.2rem clamp(0.6rem, 3.5vw, 1rem); font-size: 0.88rem; }
   .home-links .home-join::before { content: none; }
   .home-topic, .home-topic:lang(zh) { padding-left: 0; }
   .home-figure { top: 0.96rem; }
