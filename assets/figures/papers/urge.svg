@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>After resampling, several particles share an ancestor. One complete path is highlighted.</title>
+<path d="M17 12 17 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M58 12 58 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M99 12 99 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M140 12 140 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M181 12 181 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M222 12 222 128" stroke="#526b60" stroke-width="0.9" stroke-opacity="0.26" stroke-dasharray="1 4"/>
+<path d="M17 20 C34.63 20 40.37 20 58 20" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M17 20 C34.63 20 40.37 40 58 40" stroke="#842c36" stroke-width="2.8" stroke-opacity="0.99"/>
+<path d="M17 60 C34.63 60 40.37 60 58 60" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M17 80 C34.63 80 40.37 80 58 80" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M17 100 C34.63 100 40.37 100 58 100" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M17 100 C34.63 100 40.37 120 58 120" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M58 40 C75.63 40 81.37 20 99 20" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M58 40 C75.63 40 81.37 40 99 40" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M58 40 C75.63 40 81.37 60 99 60" stroke="#842c36" stroke-width="2.8" stroke-opacity="0.99"/>
+<path d="M58 80 C75.63 80 81.37 80 99 80" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M58 80 C75.63 80 81.37 100 99 100" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M58 120 C75.63 120 81.37 120 99 120" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M99 20 C116.63 20 122.37 20 140 20" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M99 60 C116.63 60 122.37 40 140 40" stroke="#842c36" stroke-width="2.8" stroke-opacity="0.99"/>
+<path d="M99 60 C116.63 60 122.37 60 140 60" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M99 100 C116.63 100 122.37 80 140 80" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M99 100 C116.63 100 122.37 100 140 100" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M99 120 C116.63 120 122.37 120 140 120" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M140 20 C157.63 20 163.37 20 181 20" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M140 20 C157.63 20 163.37 40 181 40" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M140 40 C157.63 40 163.37 60 181 60" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M140 40 C157.63 40 163.37 80 181 80" stroke="#842c36" stroke-width="2.8" stroke-opacity="0.99"/>
+<path d="M140 100 C157.63 100 163.37 100 181 100" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M140 100 C157.63 100 163.37 120 181 120" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.34"/>
+<path d="M181 20 C198.63 20 204.37 20 222 20" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M181 40 C198.63 40 204.37 40 222 40" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M181 40 C198.63 40 204.37 60 222 60" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M181 80 C198.63 80 204.37 80 222 80" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<path d="M181 80 C198.63 80 204.37 100 222 100" stroke="#842c36" stroke-width="2.8" stroke-opacity="0.99"/>
+<path d="M181 100 C198.63 100 204.37 120 222 120" stroke="#526b60" stroke-width="1.6" stroke-opacity="0.95"/>
+<circle cx="17" cy="20" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="17" cy="40" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="17" cy="60" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#babbb2"/>
+<circle cx="17" cy="80" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="17" cy="100" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#babbb2"/>
+<circle cx="17" cy="120" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="58" cy="20" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="58" cy="40" r="6.97" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="58" cy="60" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="58" cy="80" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="58" cy="100" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="58" cy="120" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#babbb2"/>
+<circle cx="99" cy="20" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="99" cy="40" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="99" cy="60" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="99" cy="80" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="99" cy="100" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="99" cy="120" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#babbb2"/>
+<circle cx="140" cy="20" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="140" cy="40" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="140" cy="60" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="140" cy="80" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="140" cy="100" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="140" cy="120" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="181" cy="20" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="181" cy="40" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="181" cy="60" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="181" cy="80" r="5.52" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="181" cy="100" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="181" cy="120" r="2.6" stroke="#526b60" stroke-width="1.15" fill="#fcfbf8"/>
+<circle cx="222" cy="20" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="222" cy="40" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="222" cy="60" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="222" cy="80" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="222" cy="100" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="222" cy="120" r="4.07" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+</svg>

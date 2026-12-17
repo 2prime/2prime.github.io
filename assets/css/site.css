@@ -370,10 +370,18 @@ p { margin-bottom: 1rem; }
 .principle-links a { font-size: 0.84rem; font-weight: 500; }
 
 /* Publications: preserve the existing search/filter visibility contract */
-.publication-tools { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.75rem; }
+.page-publications .section { padding-top: 2rem; }
+.publication-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.45rem;
+}
+.publication-tools label { flex: 1 1 16rem; min-width: 0; }
 .publication-search {
-  width: min(100%, 440px);
-  min-height: 44px;
+  width: 100%;
+  min-height: 42px;
   padding: 0.65rem 0.85rem;
   color: var(--ink);
   font-size: 0.9rem;
@@ -399,37 +407,77 @@ p { margin-bottom: 1rem; }
 .paper-list { border-top: 1px solid var(--line-strong); }
 .paper {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr) 128px;
-  gap: 1.4rem;
+  grid-template-columns: clamp(10.5rem, 21%, 13.75rem) minmax(0, 1fr);
+  gap: 0.4rem clamp(1.3rem, 3.1vw, 2.25rem);
   align-items: start;
-  padding: 1.4rem 0;
+  padding: 1.6rem 0;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 .paper[hidden] { display: none; }
-.paper-year {
-  color: var(--pku);
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.7;
+.paper-figure {
+  display: block;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 0.24rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: zoom-in;
 }
-.paper h3 { margin-bottom: 0.5rem; font-size: 1.2rem; line-height: 1.45; letter-spacing: -0.012em; }
+.paper-figure img, .diagram-canvas img { width: 100%; height: auto; }
+.paper-figure:hover, .paper-figure:focus-visible { border-color: var(--pku); }
+.paper-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: end;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.paper-year { color: var(--pku); font-weight: 600; font-variant-numeric: tabular-nums; }
+.paper-tag { padding-left: 0.8rem; color: var(--muted); border-left: 1px solid var(--line-strong); }
+.paper h3 { margin-bottom: 0.47rem; font-size: 1.29rem; line-height: 1.32; letter-spacing: -0.012em; }
 .paper h3 a { color: var(--ink); text-decoration: none; }
 .paper h3 a:hover { color: var(--pku); text-decoration: underline; }
-.paper-authors { margin-bottom: 0.4rem; color: var(--ink-soft); font-size: 0.89rem; }
+.paper-authors { margin-bottom: 0.3rem; color: var(--ink-soft); font-size: 0.89rem; line-height: 1.6; }
 .paper-authors strong { font-weight: 600; }
-.paper-note { margin-bottom: 0; color: var(--muted); font-size: 0.81rem; line-height: 1.75; }
-.paper-tag {
-  justify-self: start;
-  max-width: 100%;
-  padding: 0.2rem 0.45rem;
-  color: var(--ink-soft);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  background: var(--cloud);
-  border: 1px solid var(--line);
+.paper-note { margin-bottom: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
+
+/* Links still open the standalone drawing when modal dialogs aren't supported. */
+.paper-viewer {
+  width: min(43rem, 94vw);
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  overscroll-behavior: contain;
 }
+.paper-viewer:not([open]) { display: none; }
+.paper-viewer::backdrop { background: rgb(41 42 40 / 54%); }
+.paper-viewer-body { padding: clamp(1.2rem, 4vw, 2rem); }
+.paper-viewer form { float: right; margin: -0.8rem -0.8rem 0 0.6rem; }
+.paper-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.paper-viewer button:hover { color: var(--pku); }
+.paper-viewer h2 { margin: 0; font-size: clamp(1.07rem, 3vw, 1.42rem); letter-spacing: -0.01em; }
+.paper-viewer figure { margin: 1.2rem 0 0; }
+.diagram-canvas img { max-height: 48vh; object-fit: contain; }
+.paper-viewer figcaption { margin-top: 1rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.6; }
 .paper-empty { padding: 2rem; color: var(--muted); text-align: center; border: 1px solid var(--line); }
 .timeline { border-top: 1px solid var(--line-strong); }
 .timeline-item, .student-timeline .timeline-item {
@@ -583,7 +631,7 @@ p { margin-bottom: 1rem; }
   .institution-brand { width: 270px; }
   .site-nav { gap: 0.8rem; }
   .section-head, .page-intro-grid { gap: 2rem; }
-  .paper { grid-template-columns: 92px minmax(0, 1fr) 110px; gap: 1rem; }
+  .paper { grid-template-columns: 26% minmax(0, 1fr); column-gap: 1.35rem; }
   .prose-grid { gap: 2rem; }
   .course-hero-grid { grid-template-columns: minmax(0, 1fr) 270px; gap: 2rem; }
   .course-page-grid { grid-template-columns: 170px minmax(0, 1fr); gap: 2rem; }
@@ -650,8 +698,11 @@ p { margin-bottom: 1rem; }
   .prose-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .prose-sticky { position: static; }
   .prose-sticky h2 { margin-bottom: 0; font-size: 1.8rem; }
-  .paper { grid-template-columns: 1fr; gap: 0.55rem; padding: 1.35rem 0; }
-  .paper-tag { font-size: 0.59rem; }
+  .paper { grid-template-columns: min(42%, 9.5rem) minmax(0, 1fr); gap: 0.9rem 1.1rem; padding: 1.35rem 0; }
+  .paper-figure { grid-row: auto; padding: 0.1rem; }
+  .paper-context { flex-direction: column; align-items: flex-start; align-self: center; gap: 0.2rem; }
+  .paper-tag { border: 0; padding: 0; }
+  .paper > :last-child { grid-column: 1 / -1; }
   .paper h3 { font-size: 1.2rem; }
   .timeline-item, .student-timeline .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
   .student-paper-row { grid-template-columns: 22px minmax(0, 1fr) 14px; gap: 0.75rem; }
@@ -675,7 +726,7 @@ p { margin-bottom: 1rem; }
 }
 @media print {
   .site-header { position: static; }
-  .nav-toggle, .site-nav, .publication-tools, .skip-link { display: none; }
+  .nav-toggle, .site-nav, .publication-tools, .skip-link, .paper-viewer { display: none; }
   body, .site-footer { color: #000; background: #fff; }
   .header-inner, .shell { width: 100%; }
   .prose-sticky, .course-sidebar { position: static; }

@@ -89,6 +89,31 @@
   if (search) search.addEventListener('input', updatePapers);
   document.addEventListener('site:languagechange', updatePapers);
 
+  const viewer = document.querySelector('.paper-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const canvas = viewer.querySelector('.diagram-canvas');
+    const heading = viewer.querySelector('#diagram-title');
+    const caption = viewer.querySelector('#diagram-caption');
+    document.querySelectorAll('.paper-figure').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const source = link.querySelector('img');
+        const image = source.cloneNode();
+        image.loading = 'eager';
+        image.alt = ''; // The caption supplies the localized description.
+        canvas.replaceChildren(image);
+        heading.textContent = link.closest('.paper').querySelector('h3').textContent.trim();
+        caption.textContent = source.alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', function (event) {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
   const courseContent = document.querySelector('.course-content');
   const courseToc = document.querySelector('.course-toc');
 

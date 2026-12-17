@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Successive corrections bring an approximate solution closer to the intersection of two linear constraints.</title>
+<path d="M12 119 229 32.2" stroke="#526b60" stroke-width="2" stroke-opacity="0.88"/>
+<path d="M12 128 229 41.2" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M12 110 229 23.2" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M32 129 229 50.2" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M12 101 229 14.2" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M72 11 229 113.05" stroke="#526b60" stroke-width="2" stroke-opacity="0.88"/>
+<path d="M58.15 11 229 122.05" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M85.85 11 229 104.05" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M44.31 11 225.85 129" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M99.69 11 229 95.05" stroke="#526b60" stroke-width="1" stroke-opacity="0.22"/>
+<path d="M19 99 73 33 98 88 130 53 141 68 152 63" stroke="#fcfbf8" stroke-width="5"/>
+<path d="M19 99 73 33 98 88 130 53 141 68 152 63" stroke="#842c36" stroke-width="2.1"/>
+<path d="M52.48 58.08 50.54 65.54 48.8 62.58 45.56 61.46Z" fill="#842c36"/>
+<circle cx="19" cy="99" r="4.9" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<path d="M88.5 67.1 82.67 62.06 86.1 61.81 88.53 59.39Z" fill="#842c36"/>
+<circle cx="73" cy="33" r="4.48" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<path d="M117.84 66.3 115.49 73.64 113.92 70.59 110.74 69.29Z" fill="#842c36"/>
+<circle cx="98" cy="88" r="4.06" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<path d="M136.82 62.3 130.08 58.56 133.38 57.61 135.28 54.75Z" fill="#842c36"/>
+<circle cx="130" cy="53" r="3.64" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="141" cy="68" r="3.22" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="152" cy="63" r="2.8" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="152" cy="63" r="5.3" stroke="#fcfbf8" stroke-width="1.5" fill="#842c36"/>
+<ellipse rx="10" ry="10" transform="translate(152 63) rotate(0)" stroke="#842c36" stroke-width="1.4" stroke-opacity="0.85"/>
+</svg>

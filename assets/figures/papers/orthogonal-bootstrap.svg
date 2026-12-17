@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>The target splits into a projected component and an orthogonal remainder for simulation.</title>
+<path d="M15.6 76.15 24.38 41.03" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M32.09 80.27 42.07 40.37" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M48.58 84.4 59.75 39.71" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M65.07 88.52 77.44 39.05" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M81.57 92.64 95.13 38.39" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M98.06 96.77 112.82 37.73" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M114.55 100.89 130.51 37.07" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M131.04 105.01 148.19 36.41" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M147.54 109.14 165.88 35.76" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M164.03 113.26 183.43 35.65" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M180.52 117.38 199.93 39.77" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M16.57 76.39 192.16 120.29" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M19.48 64.75 195.07 108.65" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M22.39 53.11 197.98 97.01" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M25.3 41.47 200.89 85.37" stroke="#526b60" stroke-width="0.8" stroke-opacity="0.23"/>
+<path d="M35 81 160.15 112.29 182.95 21.1Z" fill="#526b60" fill-opacity="0.05"/>
+<path d="M149.48 109.62 152.14 98.95 162.82 101.62" stroke="#842c36" stroke-width="1.55"/>
+<path d="M35 81 176.61 23.66" stroke="#292a28" stroke-width="2"/>
+<path d="M182.95 21.1 176.16 28.31 176.02 23.9 173.05 20.64Z" fill="#292a28"/>
+<path d="M35 81 153.51 110.63" stroke="#526b60" stroke-width="2.65"/>
+<path d="M160.15 112.29 150.41 114.12 152.9 110.48 152.42 106.09Z" fill="#526b60"/>
+<path d="M160.15 112.29 181.29 27.73" stroke="#842c36" stroke-width="2.65"/>
+<path d="M182.95 21.1 184.78 30.83 181.14 28.34 176.75 28.82Z" fill="#842c36"/>
+<circle cx="35" cy="81" r="3.8" stroke="#fcfbf8" stroke-width="1.4" fill="#292a28"/>
+<circle cx="160.15" cy="112.29" r="3.8" stroke="#fcfbf8" stroke-width="1.4" fill="#526b60"/>
+<circle cx="182.95" cy="21.1" r="3.8" stroke="#fcfbf8" stroke-width="1.4" fill="#842c36"/>
+<circle cx="171.99" cy="28.55" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="189.15" cy="19.06" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="189.43" cy="31.15" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="172.33" cy="19.15" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="167.45" cy="25.22" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="193.92" cy="22.84" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="182.43" cy="12.89" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="171.11" cy="19.24" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="170.27" cy="20.37" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="187.61" cy="25.13" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="183.15" cy="28.27" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="183.06" cy="38.15" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="204.97" cy="36.46" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="177.66" cy="10.94" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="192.47" cy="22.26" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="198.6" cy="13.5" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="192.21" cy="10.07" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+<circle cx="184.79" cy="27.2" r="1.7" fill="#842c36" fill-opacity="0.52"/>
+</svg>
