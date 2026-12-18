@@ -122,86 +122,60 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
 #papers [data-area="reasoning"] { --accent: var(--green); }
 #papers [data-area="sciml"] { --accent: var(--orange); }
 #papers [data-area="differential-equations"] { --accent: var(--ink-soft); }
+
 .area-dials {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.15rem, 3vw, 2.5rem);
-  padding: clamp(1.3rem, 3vw, 2rem) .3rem .35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  padding: 1.1rem 0 .35rem;
 }
 .area-dial {
-  container-type: inline-size;
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name icon" "action icon";
+  align-items: center;
+  gap: .28rem .9rem;
+  min-height: 4.8rem;
   width: 100%;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--paper));
-  border-radius: 50%;
-  overflow: hidden;
+  padding: .95rem clamp(.85rem, 2.3vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 7px;
   background: var(--paper);
-  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
-  color: var(--accent);
-  outline-offset: 5px;
-  transition: background-color .18s, color .18s, border-color .18s;
-}
-.area-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.area-name, .area-count {
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s;
 }
 .area-name {
-  top: 41.5%;
-  width: 84%;
-  font: 400 1.35rem/1.08 var(--serif);
-  font-size: 11.7cqi;
-  text-wrap: balance;
-  letter-spacing: -.022em;
+  grid-area: name;
+  font: 500 clamp(1.03rem, 2vw, 1.23rem)/1.24 var(--serif);
+  text-wrap: pretty;
 }
-[data-area="optimization"] .area-name { width: 75%; font-size: 11.35cqi; }
-[data-area="differential-equations"] .area-name { width: 87%; font-size: 8.35cqi; line-height: 1.18; }
-html[lang=zh-CN] .area-name { letter-spacing: .04em; font-size: 11.6cqi; }
-html[lang=zh-CN] [data-area="optimization"] .area-name,
-html[lang=zh-CN] [data-area="differential-equations"] .area-name {
-  width: 88%;
-  letter-spacing: 0;
-  font-size: 8.9cqi;
+.area-action {
+  grid-area: action;
+  font: 500 .79rem/1.35 var(--sans);
+  color: var(--pku-deep);
 }
-.area-count {
-  top: 20%;
-  display: inline-flex;
-  align-items: center;
-  gap: .56em;
-  white-space: nowrap;
-  font: 500 .82rem/1 var(--sans);
-  font-size: clamp(.71rem, 6.2cqi, .91rem);
-  font-variant-numeric: tabular-nums;
+.area-collapse { display: none; }
+.area-chevron {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--pku);
 }
-.area-count::after {
-  content: "";
-  width: .39em;
-  height: .39em;
-  border: solid currentColor;
-  border-width: 0 1.25px 1.25px 0;
-  transform: translateY(-.1em) rotate(45deg);
-}
-[data-area="sciml"] .area-name, [data-area="sciml"] .area-count, .subject[data-area="sciml"] { --label: color-mix(in srgb, var(--orange) 78%, var(--ink)); }
-.area-name, .area-count { color: var(--label, inherit); }
-.area-dial:focus-visible { outline: 2px solid var(--accent); }
+.area-chevron svg { transition: transform .18s; }
+.area-dial:focus-visible { outline: 2px solid var(--pku); outline-offset: 3px; }
 @media (hover: hover) {
-  .area-dial:not([aria-expanded=true]):hover {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 11%, var(--paper));
-  }
+  .area-dial:hover { border-color: var(--pku); background: #fbf6f6; }
 }
-.area-dial[aria-expanded=true] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--paper);
-}
-.area-dial[data-area="sciml"][aria-expanded=true] { background: color-mix(in srgb, var(--orange) 84%, var(--ink)); }
-.area-dial[aria-expanded=true] span { color: inherit; }
-.area-dial[aria-expanded=true] .area-count::after { transform: translateY(.1em) rotate(225deg); }
+.area-dial[aria-expanded="true"] { border-color: var(--pku); background: #fbf6f6; }
+.area-dial[aria-expanded="true"] .area-chevron svg { transform: rotate(180deg); }
+.area-dial[aria-expanded="true"] .area-expand { display: none; }
+.area-dial[aria-expanded="true"] .area-collapse { display: inline; }
 
 /* Keep the title, illustration and explanation together, even when printed. */
 #papers .subject {
@@ -240,14 +214,8 @@ html[lang=zh-CN] [data-area="differential-equations"] .area-name {
 .study-detail img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .study-detail p { font-size: .96rem; margin: 0 0 .4rem; color: var(--ink-soft); line-height: 1.65; }
 .study-detail a { display: inline-block; font-size: .91rem; padding-block: .15rem; font-weight: 500; }
-@media (max-width: 780px) {
-  .area-dials {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 31rem;
-    margin: 0 auto;
-    gap: clamp(.95rem, 4.8vw, 1.8rem);
-    padding-inline: 0;
-  }
+@media (max-width: 540px) {
+  .area-dials { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   #papers .subject { margin-top: 1.25rem; }
@@ -260,7 +228,7 @@ html[lang=zh-CN] [data-area="differential-equations"] .area-name {
   .study-detail > div { grid-column: 1; grid-row: 1; }
   .study-detail p { font-size: .91rem; }
 }
-@media (prefers-reduced-motion: reduce) { .area-dial { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .area-dial, .area-chevron svg { transition: none; } }
 @media print {
   .panorama, .area-dials, .study summary svg { display: none; }
   #papers .subject[hidden] { display: block !important; }
