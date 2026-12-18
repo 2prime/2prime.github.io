@@ -86,10 +86,13 @@ html { scroll-padding-top: 88px; }
      4,  94, 196,  65,   7
    385, 148, 235,  37, 393 */
 @media screen {
-  /* Inline, nonbreaking space keeps the picture with the last word without
-     changing heading text, anchor targets, line height or generated outlines. */
-  main :is(h2, .course-content > h1):not(#diagram-title)::after {
-    --size: clamp(2.25rem, 4.08vw, 3rem);
+  /* Reserve the leading icon's width so wrapped lines align with the heading text. */
+  main :is(h2, .course-content > h1):not(#diagram-title) {
+    --icon-size: clamp(2.25rem, 4.08vw, 3rem);
+    --icon-gap: .48rem;
+    padding-inline-start: calc(var(--icon-size) + var(--icon-gap));
+  }
+  main :is(h2, .course-content > h1):not(#diagram-title)::before {
     content: "\00a0";
     font-size: 0;
     letter-spacing: 0;
@@ -97,8 +100,9 @@ html { scroll-padding-top: 88px; }
     vertical-align: middle;
     position: relative;
     bottom: .14rem;
-    margin-inline-start: .48rem;
-    padding: calc(var(--size) / 2);
+    margin-inline-start: calc(0px - var(--icon-size) - var(--icon-gap));
+    margin-inline-end: var(--icon-gap);
+    padding: calc(var(--icon-size) / 2);
     background: url("../images/chapters/companions.webp") var(--companion, 0% 0%) / 500% 500% no-repeat;
     pointer-events: none;
   }
