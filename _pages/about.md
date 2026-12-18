@@ -3,7 +3,8 @@ layout: faculty
 permalink: /
 title: "Yiping Lu"
 nav_key: home
-description: "Yiping Lu, tenure-track Assistant Professor at BICMR, Peking University. Scaling laws for generative AI, inference algorithms and physical AI."
+description: "Yiping Lu, tenure-track Assistant Professor at BICMR, Peking University. Scaling laws for generative AI, reasoning algorithms and physical AI."
+keywords: ["GenAI", "Scaling laws", "Reasoning", "Physical AI"]
 redirect_from:
   - /about/
   - /about.html
@@ -87,4 +88,4 @@ courses:
     url: "/teaching/2024-linear-algebra"
 ---
 
-I use applied probability and numerical analysis to study scaling laws for generative AI, design inference algorithms, and develop methods for physical AI.
+I use applied probability and numerical analysis to study scaling laws for generative AI, design reasoning algorithms, and develop methods for physical AI.

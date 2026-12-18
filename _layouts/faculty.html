@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  <meta name="keywords" content="{{ page.keywords | join: ', ' | escape }}">
   <meta name="theme-color" content="#842c36">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" href="{{ '/images/bicmr-favicon.png' | relative_url }}" sizes="48x48">
@@ -94,8 +95,15 @@
         <div>
           <h2 id="research-directions-title"><a href="{{ '/research/' | relative_url }}">Research</a></h2>
           {{ content }}
+          <dl class="research-keywords">
+            <dt>Keywords</dt>
+            <dd>
+              {% for keyword in page.keywords %}
+              <span>{{ keyword | escape }}</span>
+              {% endfor %}
+            </dd>
+          </dl>
           <div class="group-links">
-            <a href="https://2prime.github.io/PKU-SCALE-Lab/" translate="no">SCALE Lab <span aria-hidden="true">↗</span></a>
             <a href="{{ '/students/' | relative_url }}#join" aria-label="Join the group as an undergraduate, graduate student or postdoc">Join the group <span aria-hidden="true">→</span></a>
           </div>
         </div>
