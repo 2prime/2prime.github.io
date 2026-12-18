@@ -31,7 +31,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
     </div>
 
     <div class="paper-list">
-      <article class="paper" data-category="generative probability">
+      <article class="paper" data-category="generative probability" data-pokemon="Mew">
         <a class="paper-figure" href="/assets/figures/papers/stein-guidance.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/stein-guidance.svg" width="240" height="140" alt="Pairs of value queries guide a diffusion path toward a peak." loading="eager" decoding="async">
         </a>
@@ -46,7 +46,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="probability optimization">
+      <article class="paper" data-category="probability optimization" data-pokemon="Piplup">
         <a class="paper-figure" href="/assets/figures/papers/dikin-walk.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/dikin-walk.svg" width="240" height="140" alt="Local ellipses change shape as a random walk approaches the boundary of a polytope." loading="eager" decoding="async">
         </a>
@@ -61,7 +61,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="robust probability">
+      <article class="paper" data-category="robust probability" data-pokemon="Vulpix">
         <a class="paper-figure" href="/assets/figures/papers/heavy-tails.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/heavy-tails.svg" width="240" height="140" alt="Shading highlights the heavier tails of the Cauchy density compared with a Gaussian density." loading="eager" decoding="async">
         </a>
@@ -76,7 +76,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="probability">
+      <article class="paper" data-category="probability" data-pokemon="Slowking">
         <a class="paper-figure" href="/assets/figures/papers/signed-bar.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/signed-bar.svg" width="240" height="140" alt="Oblique reflections push a path back into the positive quadrant at each boundary." loading="lazy" decoding="async">
         </a>
@@ -91,7 +91,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="optimization">
+      <article class="paper" data-category="optimization" data-pokemon="Bulbasaur">
         <a class="paper-figure" href="/assets/figures/papers/optimizer-width.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/optimizer-width.svg" width="240" height="140" alt="A highlighted row and column show how the same normalization acts at two network widths." loading="lazy" decoding="async">
         </a>
@@ -106,7 +106,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="generative probability">
+      <article class="paper" data-category="generative probability" data-pokemon="Eevee">
         <a class="paper-figure" href="/assets/figures/papers/urge.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/urge.svg" width="240" height="140" alt="After resampling, several particles share an ancestor. One complete path is highlighted." loading="lazy" decoding="async">
         </a>
@@ -121,7 +121,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="generative">
+      <article class="paper" data-category="generative" data-pokemon="Psyduck">
         <a class="paper-figure" href="/assets/figures/papers/reward-model.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/reward-model.svg" width="240" height="140" alt="Estimated rewards guide the choice of a branch in a tree of candidate solutions." loading="lazy" decoding="async">
         </a>
@@ -136,7 +136,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="generative probability">
+      <article class="paper" data-category="generative probability" data-pokemon="Lapras">
         <a class="paper-figure" href="/assets/figures/papers/surge.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/surge.svg" width="240" height="140" alt="An observation constrains one coordinate of a particle cloud. The updated cloud concentrates near the observed value." loading="lazy" decoding="async">
         </a>
@@ -151,7 +151,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml probability">
+      <article class="paper" data-category="sciml probability" data-pokemon="Magnemite">
         <a class="paper-figure" href="/assets/figures/papers/scasml.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/scasml.svg" width="240" height="140" alt="Local corrections move an approximate PDE solution toward a calibrated curve." loading="lazy" decoding="async">
         </a>
@@ -166,7 +166,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml optimization">
+      <article class="paper" data-category="sciml optimization" data-pokemon="Gengar">
         <a class="paper-figure" href="/assets/figures/papers/pinn-geometry.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/pinn-geometry.svg" width="240" height="140" alt="The same linear objective selects different directions on a Euclidean ball and a square norm ball." loading="lazy" decoding="async">
         </a>
@@ -181,7 +181,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="optimization">
+      <article class="paper" data-category="optimization" data-pokemon="Smeargle">
         <a class="paper-figure" href="/assets/figures/papers/low-rank.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/low-rank.svg" width="240" height="140" alt="A rank two matrix factors into a matrix with two columns and one with two rows." loading="lazy" decoding="async">
         </a>
@@ -196,7 +196,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="optimization">
+      <article class="paper" data-category="optimization" data-pokemon="Alakazam">
         <a class="paper-figure" href="/assets/figures/papers/refinement.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/refinement.svg" width="240" height="140" alt="Successive corrections bring an approximate solution closer to the intersection of two linear constraints." loading="lazy" decoding="async">
         </a>
@@ -211,7 +211,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="probability">
+      <article class="paper" data-category="probability" data-pokemon="Jigglypuff">
         <a class="paper-figure" href="/assets/figures/papers/orthogonal-bootstrap.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/orthogonal-bootstrap.svg" width="240" height="140" alt="The target splits into a projected component and an orthogonal remainder for simulation." loading="lazy" decoding="async">
         </a>
@@ -226,7 +226,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="probability optimization">
+      <article class="paper" data-category="probability optimization" data-pokemon="Ditto">
         <a class="paper-figure" href="/assets/figures/papers/synthetic-controls.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/synthetic-controls.svg" width="240" height="140" alt="Two groups project onto the principal axis with the same mean, marked by the central ring." loading="lazy" decoding="async">
         </a>
@@ -241,7 +241,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="optimization robust">
+      <article class="paper" data-category="optimization robust" data-pokemon="Dragonite">
         <a class="paper-figure" href="/assets/figures/papers/resnet-generalization.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/resnet-generalization.svg" width="240" height="140" alt="Training samples and new samples are shown as filled and open circles around a learned decision boundary." loading="lazy" decoding="async">
         </a>
@@ -256,7 +256,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="probability sciml">
+      <article class="paper" data-category="probability sciml" data-pokemon="Espeon">
         <a class="paper-figure" href="/assets/figures/papers/control-variates.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/control-variates.svg" width="240" height="140" alt="Vertical segments show the residual left after subtracting a regression fit from each sample." loading="lazy" decoding="async">
         </a>
@@ -271,7 +271,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml">
+      <article class="paper" data-category="sciml" data-pokemon="Rowlet">
         <a class="paper-figure" href="/assets/figures/papers/multilevel-kernel.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/multilevel-kernel.svg" width="240" height="140" alt="Three nested resolutions capture progressively finer structure in the same kernel." loading="lazy" decoding="async">
         </a>
@@ -286,7 +286,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml">
+      <article class="paper" data-category="sciml" data-pokemon="Jirachi">
         <a class="paper-figure" href="/assets/figures/papers/sobolev.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/sobolev.svg" width="240" height="140" alt="The green curve and its red derivative are sampled at the same locations." loading="lazy" decoding="async">
         </a>
@@ -301,7 +301,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml">
+      <article class="paper" data-category="sciml" data-pokemon="Squirtle">
         <a class="paper-figure" href="/assets/figures/papers/elliptic-pde.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/elliptic-pde.svg" width="240" height="140" alt="Interior samples lie on a solution surface with zero boundary values." loading="lazy" decoding="async">
         </a>
@@ -316,7 +316,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="robust optimization">
+      <article class="paper" data-category="robust optimization" data-pokemon="Snorlax">
         <a class="paper-figure" href="/assets/figures/papers/neural-collapse.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/neural-collapse.svg" width="240" height="140" alt="Three classes contract to the vertices of an equilateral triangle. Their centers are 120 degrees apart." loading="lazy" decoding="async">
         </a>
@@ -331,7 +331,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="robust">
+      <article class="paper" data-category="robust" data-pokemon="Charmander">
         <a class="paper-figure" href="/assets/figures/papers/importance-tempering.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/importance-tempering.svg" width="240" height="140" alt="Different margins separate a small group and a large group from the decision boundary." loading="lazy" decoding="async">
         </a>
@@ -346,7 +346,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="optimization sciml">
+      <article class="paper" data-category="optimization sciml" data-pokemon="Dragonair">
         <a class="paper-figure" href="/assets/figures/papers/mean-field-resnet.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/mean-field-resnet.svg" width="240" height="140" alt="A population evolves with network depth. Four slices show the distribution at different layers." loading="lazy" decoding="async">
         </a>
@@ -361,7 +361,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="robust optimization">
+      <article class="paper" data-category="robust optimization" data-pokemon="Pikachu">
         <a class="paper-figure" href="/assets/figures/papers/yopo.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/yopo.svg" width="240" height="140" alt="A full backward pass supplies information for repeated local updates at the first layer." loading="lazy" decoding="async">
         </a>
@@ -376,7 +376,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml">
+      <article class="paper" data-category="sciml" data-pokemon="Porygon">
         <a class="paper-figure" href="/assets/figures/papers/symbolic-pde.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/symbolic-pde.svg" width="240" height="140" alt="A stencil estimates derivatives, which a symbolic network combines into the Burgers equation." loading="lazy" decoding="async">
         </a>
@@ -391,7 +391,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml">
+      <article class="paper" data-category="sciml" data-pokemon="Togepi">
         <a class="paper-figure" href="/assets/figures/papers/pde-net.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/pde-net.svg" width="240" height="140" alt="A local difference stencil acts on a spatial field to model its evolution over one time step." loading="lazy" decoding="async">
         </a>
@@ -406,7 +406,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         </div>
       </article>
 
-      <article class="paper" data-category="sciml optimization">
+      <article class="paper" data-category="sciml optimization" data-pokemon="Dratini">
         <a class="paper-figure" href="/assets/figures/papers/network-ode.svg" title="Enlarge diagram">
           <img src="/assets/figures/papers/network-ode.svg" width="240" height="140" alt="Discrete network layers follow an ODE trajectory. Arcs connect states two steps apart." loading="lazy" decoding="async">
         </a>

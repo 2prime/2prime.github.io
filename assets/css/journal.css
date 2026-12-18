@@ -110,34 +110,65 @@ html { scroll-padding-top: 88px; }
     .page-talks #overview-title:lang(zh) { font-size: 1.48rem; }
   }
 
-  #papers-title   { --companion:   0% 0%; } /* Pikachu */
-  #blog-title     { --companion:  25% 0%; } /* Porygon */
-  #teaching-title { --companion:  50% 0%; } /* Rowlet */
+  #papers-title, .paper[data-pokemon="Pikachu"] { --companion:   0% 0%; }
+  #blog-title, .paper[data-pokemon="Porygon"] { --companion:  25% 0%; }
+  #teaching-title, .paper[data-pokemon="Rowlet"] { --companion:  50% 0%; }
 
-  #scaling-title   { --companion:  75%  0%; } /* Bulbasaur */
-  #reasoning-title { --companion: 100%  0%; } /* Psyduck */
-  #physical-title  { --companion:   0% 25%; } /* Magnemite */
-  #depth-title     { --companion:  25% 25%; } /* Dratini */
+  #scaling-title, .paper[data-pokemon="Bulbasaur"] { --companion:  75%  0%; }
+  #reasoning-title, .paper[data-pokemon="Psyduck"] { --companion: 100%  0%; }
+  #physical-title, .paper[data-pokemon="Magnemite"] { --companion:   0% 25%; }
+  #depth-title, .paper[data-pokemon="Dratini"] { --companion:  25% 25%; }
 
-  #join h2           { --companion:  50% 25%; } /* Eevee */
-  #doctoral h2       { --companion:  75% 25%; } /* Dragonite */
-  #undergraduates h2 { --companion: 100% 25%; } /* Togepi */
-  #committees h2     { --companion:   0% 50%; } /* Slowking */
+  #join h2, .paper[data-pokemon="Eevee"] { --companion:  50% 25%; }
+  #doctoral h2, .paper[data-pokemon="Dragonite"] { --companion:  75% 25%; }
+  #undergraduates h2, .paper[data-pokemon="Togepi"] { --companion: 100% 25%; }
+  #committees h2, .paper[data-pokemon="Slowking"] { --companion:   0% 50%; }
 
-  #overview-title     { --companion:  25% 50%; } /* Mew */
-  #recent-heading     { --companion:  50% 50%; } /* Jigglypuff */
-  #scientific-heading { --companion:  75% 50%; } /* Lapras */
-  #algorithms-heading { --companion: 100% 50%; } /* Snorlax */
+  #overview-title, .paper[data-pokemon="Mew"] { --companion:  25% 50%; }
+  #recent-heading, .paper[data-pokemon="Jigglypuff"] { --companion:  50% 50%; }
+  #scientific-heading, .paper[data-pokemon="Lapras"] { --companion:  75% 50%; }
+  #algorithms-heading, .paper[data-pokemon="Snorlax"] { --companion: 100% 50%; }
 
-  #peking-heading          { --companion:   0% 75%; } /* Charmander */
-  #northwestern-heading    { --companion:  25% 75%; } /* Gengar */
-  #nyu-heading             { --companion:  50% 75%; } /* Espeon */
-  #graduate-topics-heading { --companion:  75% 75%; } /* Alakazam */
+  #peking-heading, .paper[data-pokemon="Charmander"] { --companion:   0% 75%; }
+  #northwestern-heading, .paper[data-pokemon="Gengar"] { --companion:  25% 75%; }
+  #nyu-heading, .paper[data-pokemon="Espeon"] { --companion:  50% 75%; }
+  #graduate-topics-heading, .paper[data-pokemon="Alakazam"] { --companion:  75% 75%; }
 
-  #academic-path h2   { --companion: 100%  75%; } /* Squirtle */
-  #recognition h2     { --companion:   0% 100%; } /* Jirachi */
-  #selected-talks h2  { --companion:  25% 100%; } /* Dragonair */
-  #magi-archive-title { --companion:  50% 100%; } /* Smeargle */
+  #academic-path h2, .paper[data-pokemon="Squirtle"] { --companion: 100%  75%; }
+  #recognition h2, .paper[data-pokemon="Jirachi"] { --companion:   0% 100%; }
+  #selected-talks h2, .paper[data-pokemon="Dragonair"] { --companion:  25% 100%; }
+  #magi-archive-title, .paper[data-pokemon="Smeargle"] { --companion:  50% 100%; }
+
+  .paper[data-pokemon="Vulpix"] { --companion: 75% 100%; }
+  .paper[data-pokemon="Piplup"] { --companion: 100% 100%; }
+
+  /* Phones stack the mark with venue and subject, leaving the title full width. */
+  .paper[data-pokemon] { --mark-size: clamp(2.75rem, 5vw, 3.5rem); }
+  .paper[data-pokemon] .paper-context::before {
+    content: "";
+    width: var(--mark-size);
+    height: var(--mark-size);
+    flex: none;
+    background: url("../images/chapters/companions.webp") var(--companion, 0% 0%) / 500% 500% no-repeat;
+    pointer-events: none;
+  }
+  /* PokéAPI official artwork 132, in addition to the 25 on the shared sheet. */
+  .paper[data-pokemon="Ditto"] .paper-context::before {
+    background-image: url("../images/chapters/ditto.webp");
+    background-size: contain;
+  }
+  @media (min-width: 601px) {
+    .paper[data-pokemon] .paper-context,
+    .paper[data-pokemon] h3 {
+      padding-inline-end: calc(var(--mark-size) + 1rem);
+    }
+    .paper[data-pokemon] .paper-context { position: relative; }
+    .paper[data-pokemon] .paper-context::before {
+      position: absolute;
+      inset-inline-end: 0;
+      top: 0;
+    }
+  }
 
   /* Use the same sequence in both languages, including archived courses. */
   :is(.course-content, .reading-text, .blog-prose) :is(h1,h2) {
