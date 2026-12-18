@@ -3,19 +3,8 @@
 html { scroll-padding-top: 88px; }
 .site-header { border-top: 0; }
 .header-inner { min-height: 68px; gap: clamp(1rem, 2.4vw, 2rem); }
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  gap: .55rem;
-  color: var(--ink);
-  font: 1.48rem/1.1 var(--serif);
-  letter-spacing: -.032em;
-  text-decoration: none;
-}
-.wordmark svg { color: var(--pku); }
-.wordmark:hover { color: var(--pku); }
-html[lang=zh-CN] .wordmark { letter-spacing: .07em; font-size: 1.32rem; }
+.institution-brand { flex: 0 1 14.5rem; }
+.institution-brand img { mix-blend-mode: multiply; }
 .site-nav a { font-size: .9rem; }
 .language-switch { gap: .12rem; padding: 0; border: 0; }
 .language-switch button { padding: .3rem; min-width: 34px; color: var(--muted); }
@@ -75,8 +64,7 @@ html[lang=zh-CN] .wordmark { letter-spacing: .07em; font-size: 1.32rem; }
   .footer-grid > div:first-child { grid-column: auto; }
 }
 @media (max-width: 600px) {
-  .wordmark { gap: .35rem; font-size: 1.28rem; }
-  .wordmark svg { width: 30px; }
+  .institution-brand { flex-basis: 14rem; }
   .header-inner { gap: .3rem; }
   .page-intro { padding-bottom: 1rem; }
   .page-intro > .shell { padding-bottom: 1rem; }
