@@ -79,8 +79,17 @@ html { scroll-padding-top: 88px; }
 .page-research .page-intro, .page-talks .page-intro, .page-teaching .page-intro { padding-bottom: 0; }
 
 /* Pokémon artwork from https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/official-artwork
-   © Pokémon / Nintendo / Creatures / GAME FREAK. Section headings and papers share a 6 × 5 sheet. */
+   © Pokémon / Nintendo / Creatures / GAME FREAK. Independent sheets for sections, articles and papers.
+   Each coordinate is used once per sheet and shared across languages. */
 @media screen {
+  main {
+    --companion-sheet: url("../images/chapters/section-pokemon.webp");
+    --companion-grid: 500% 500%;
+  }
+  :is(.course-content, .reading-text, .blog-prose) {
+    --companion-sheet: url("../images/chapters/article-pokemon.webp");
+    --companion-grid: 600% 600%;
+  }
   /* Reserve the leading icon's width so wrapped lines align with the heading text. */
   main :is(h2, .course-content > h1):not(#diagram-title) {
     --icon-size: clamp(2.25rem, 4.08vw, 3rem);
@@ -98,7 +107,7 @@ html { scroll-padding-top: 88px; }
     margin-inline-start: calc(0px - var(--icon-size) - var(--icon-gap));
     margin-inline-end: var(--icon-gap);
     padding: calc(var(--icon-size) / 2);
-    background: url("../images/chapters/paper-pokemon.webp") var(--companion, 80% 50%) / 600% 500% no-repeat;
+    background: var(--companion-sheet) var(--companion, 0% 0%) / var(--companion-grid) no-repeat;
     pointer-events: none;
   }
   /* Leave the full title and its illustration together beside the plot. */
@@ -109,34 +118,36 @@ html { scroll-padding-top: 88px; }
     .page-talks #overview-title:lang(zh) { font-size: 1.48rem; }
   }
 
-  #papers-title { --companion: 80% 50%; } /* Sprigatito */
-  #blog-title { --companion: 20% 50%; } /* Zorua */
-  #teaching-title { --companion: 0% 75%; } /* Fuecoco */
+  #papers-title { --companion: 0% 0%; } /* Rowlet #722 */
+  #blog-title { --companion: 25% 0%; } /* Mimikyu #778 */
+  #teaching-title { --companion: 50% 0%; } /* Scorbunny #813 */
 
-  #scaling-title { --companion: 100% 25%; } /* Serperior */
-  #reasoning-title { --companion: 80% 0%; } /* Lucario */
-  #physical-title { --companion: 20% 100%; } /* Miraidon */
-  #depth-title { --companion: 20% 25%; } /* Rotom */
+  #scaling-title { --companion: 75% 0%; } /* Dragapult #887 */
+  #reasoning-title { --companion: 100% 0%; } /* Azelf #482 */
+  #physical-title { --companion: 0% 25%; } /* Magearna #801 */
+  #depth-title { --companion: 25% 25%; } /* Dialga #483 */
 
-  #join h2 { --companion: 20% 0%; } /* Piplup */
-  #doctoral h2 { --companion: 100% 50%; } /* Floragato */
-  #undergraduates h2 { --companion: 0% 50%; } /* Oshawott */
-  #committees h2 { --companion: 80% 75%; } /* Clodsire */
+  #join-heading { --companion: 50% 25%; } /* Yamper #835 */
+  #doctoral h2 { --companion: 75% 25%; } /* Quaxly #912 */
+  #undergraduates h2 { --companion: 100% 25%; } /* Wooloo #831 */
+  #committees h2 { --companion: 0% 50%; } /* Oranguru #765 */
 
-  #overview-title { --companion: 0% 100%; } /* Koraidon */
-  #recent-heading { --companion: 60% 50%; } /* Emolga */
-  #scientific-heading { --companion: 60% 75%; } /* Finizen */
-  #algorithms-heading { --companion: 40% 75%; } /* Tinkaton */
+  #overview-title { --companion: 25% 50%; } /* ChiYu #1004 */
+  #recent-heading { --companion: 50% 50%; } /* Oricorio #741 */
+  #scientific-heading { --companion: 75% 50%; } /* Cosmog #789 */
+  #algorithms-heading { --companion: 100% 50%; } /* Zacian #888 */
 
-  #peking-heading { --companion: 40% 50%; } /* Zoroark */
-  #northwestern-heading { --companion: 20% 75%; } /* Grafaiai */
-  #nyu-heading { --companion: 0% 25%; } /* Glaceon */
-  #graduate-topics-heading { --companion: 40% 0%; } /* Luxray */
+  #peking-heading { --companion: 0% 75%; } /* Litten #725 */
+  #northwestern-heading { --companion: 25% 75%; } /* Toxel #848 */
+  #nyu-heading { --companion: 50% 75%; } /* Litwick #607 */
+  #graduate-topics-heading { --companion: 75% 75%; } /* Garchomp #445 */
 
-  #academic-path h2 { --companion: 0% 0%; } /* Turtwig */
-  #recognition h2 { --companion: 40% 25%; } /* Victini */
-  #selected-talks h2 { --companion: 100% 0%; } /* Leafeon */
-  #magi-archive-title { --companion: 100% 75%; } /* Gimmighoul */
+  #academic-path h2 { --companion: 100% 75%; } /* Riolu #447 */
+  #recognition h2 { --companion: 0% 100%; } /* Solgaleo #791 */
+  #selected-talks h2 { --companion: 25% 100%; } /* Primarina #730 */
+  .page-bio #join h2 { --companion: 50% 100%; } /* Rockruff #744 */
+
+  #magi-archive-title { --companion: 75% 100%; } /* Sinistea #854 */
 
   /* PokéAPI official artwork, in National Pokédex order, six per row.
      387, 393, 405, 417, 448, 470, 471, 479, 494, 495, 496, 497, 501, 570, 571, 587, 906, 907, 909, 945, 959, 963, 980, 999, 1007, 1008. */
@@ -187,18 +198,47 @@ html { scroll-padding-top: 88px; }
     pointer-events: none;
   }
 
-  /* Use the same sequence in both languages, including archived courses. */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+1) { --companion: 60% 25%; } /* Snivy */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+2) { --companion: 60% 0%; } /* Pachirisu */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+3) { --companion: 80% 50%; } /* Sprigatito */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+4) { --companion: 20% 50%; } /* Zorua */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+5) { --companion: 0% 75%; } /* Fuecoco */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+6) { --companion: 20% 25%; } /* Rotom */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+7) { --companion: 60% 75%; } /* Finizen */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+8) { --companion: 80% 25%; } /* Servine */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+9) { --companion: 40% 75%; } /* Tinkaton */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+10) { --companion: 80% 0%; } /* Lucario */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+11) { --companion: 20% 75%; } /* Grafaiai */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+12) { --companion: 20% 100%; } /* Miraidon */
-  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n) { --companion: 0% 100%; } /* Koraidon */
+  /* Course archives use their own ranges even when section titles coincide. */
+  #post-content h2:nth-of-type(1) { --companion: 0% 0%; } /* Solosis #577 */
+  #post-content h2:nth-of-type(2) { --companion: 20% 0%; } /* Duosion #578 */
+  #post-content h2:nth-of-type(3) { --companion: 40% 0%; } /* Reuniclus #579 */
+  #post-content h2:nth-of-type(4) { --companion: 60% 0%; } /* Wishiwashi #746 */
+  #post-content h2:nth-of-type(5) { --companion: 80% 0%; } /* Dreepy #885 */
+  #post-content h2:nth-of-type(6) { --companion: 100% 0%; } /* Morpeko #877 */
+  #post-content h2:nth-of-type(7) { --companion: 0% 20%; } /* Joltik #595 */
+  #post-content h2:nth-of-type(8) { --companion: 20% 20%; } /* Minccino #572 */
+  #post-content h2:nth-of-type(9) { --companion: 40% 20%; } /* Cyclizar #967 */
+  #post-content h2:nth-of-type(10) { --companion: 60% 20%; } /* Ceruledge #937 */
+  #post-content h2:nth-of-type(11) { --companion: 80% 20%; } /* Snom #872 */
+  #post-content h2:nth-of-type(12) { --companion: 100% 20%; } /* Cresselia #488 */
+  #post-content h2:nth-of-type(13) { --companion: 0% 40%; } /* Shaymin #492 */
+
+  [data-page="/teaching/2026-ML-Theory-Seminar"] .course-content h2:nth-of-type(1) { --companion: 20% 40%; } /* Grookey #810 */
+  [data-page="/teaching/2026-ML-Theory-Seminar"] .course-content h2:nth-of-type(2) { --companion: 40% 40%; } /* Sobble #816 */
+
+  [data-page$="/reading-orthogonality/"] .reading-text h2:nth-of-type(1) { --companion: 60% 40%; } /* Palkia #484 */
+
+  [data-page$="/reading-random-projection/"] .reading-text h2:nth-of-type(1) { --companion: 80% 40%; } /* Lunala #792 */
+
+  [data-page="/teaching/2026-UQ"] .course-content h2:nth-of-type(1) { --companion: 100% 40%; } /* Cryogonal #615 */
+
+  [data-page="/teaching/2024-SL-Da"] .course-content h2:nth-of-type(1) { --companion: 0% 60%; } /* Applin #840 */
+  [data-page="/teaching/2024-SL-Da"] .course-content h2:nth-of-type(2) { --companion: 20% 60%; } /* Wattrel #940 */
+  [data-page="/teaching/2024-SL-Da"] .course-content h2:nth-of-type(3) { --companion: 40% 60%; } /* Charcadet #935 */
+  [data-page="/teaching/2024-SL-Da"] .course-content h2:nth-of-type(4) { --companion: 60% 60%; } /* Zeraora #807 */
+  [data-page="/teaching/2024-SL-Da"] .course-content h2:nth-of-type(5) { --companion: 80% 60%; } /* Fidough #926 */
+
+  [data-page="/teaching/2025-Statistical-Learning"] .course-content h2:nth-of-type(1) { --companion: 100% 60%; } /* Shinx #403 */
+  [data-page="/teaching/2025-Statistical-Learning"] .course-content h2:nth-of-type(2) { --companion: 0% 80%; } /* Deino #633 */
+  [data-page="/teaching/2025-Statistical-Learning"] .course-content h2:nth-of-type(3) { --companion: 20% 80%; } /* Axew #610 */
+
+  [data-page="/teaching/2024-linear-algebra"] .course-content h2:nth-of-type(1) { --companion: 40% 80%; } /* Starly #396 */
+  [data-page="/teaching/2024-linear-algebra"] .course-content h2:nth-of-type(2) { --companion: 60% 80%; } /* Pawmi #921 */
+  [data-page="/teaching/2024-linear-algebra"] .course-content h2:nth-of-type(3) { --companion: 80% 80%; } /* Lurantis #754 */
+  [data-page="/teaching/2024-linear-algebra"] .course-content h2:nth-of-type(4) { --companion: 100% 80%; } /* Duraludon #884 */
+  [data-page="/teaching/2024-linear-algebra"] .course-content h2:nth-of-type(5) { --companion: 0% 100%; } /* Indeedee #876 */
+
+  #blog-preview h2:nth-of-type(1) { --companion: 20% 100%; } /* Popplio #728 */
+  #blog-preview h2:nth-of-type(2) { --companion: 40% 100%; } /* Milcery #868 */
+  #blog-preview h2:nth-of-type(3) { --companion: 60% 100%; } /* Bounsweet #761 */
 }
