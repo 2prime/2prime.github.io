@@ -34,8 +34,3 @@
       authors: Youheng Zhu, Yiping Lu
       url: https://arxiv.org/abs/2602.01381
       summary: We show when approximate rewards let sequential Monte Carlo reduce the cost of reasoning.
-    - title: "Information-theoretic Analysis of the Gibbs Algorithm: An Individual Sample Approach"
-      venue: ITW 2024
-      authors: Youheng Zhu, Yuheng Bu
-      url: https://arxiv.org/abs/2410.12623
-      summary: For the Gibbs algorithm, summing the symmetrized KL information for individual samples asymptotically recovers the value for the full dataset.
