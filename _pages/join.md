@@ -35,12 +35,16 @@ description: "Current students, supervised undergraduate researchers, thesis com
       <article class="doctoral-card" id="{{ student.id | escape }}" aria-labelledby="name-{{ student.id | escape }}">
         <header class="doctoral-profile">
           <div class="doctoral-mark" aria-hidden="true" translate="no">
+            {% if student.photo %}
+            <img src="{{ student.photo | relative_url | escape }}" width="112" height="112" alt="">
+            {% else %}
             <span>{{ student.initials | escape }}</span>
             <svg viewBox="0 0 112 48" fill="none" stroke="currentColor" stroke-linecap="round" focusable="false">
               <path opacity=".44" d="M0 10C22 4 33 48 63 27S86 6 112 13M0 4C29 2 42 55 72 28S101 13 112 15M0 22C24 9 52 55 83 28S105 24 112 19"/>
               <path stroke-width="1.6" d="M0 19C18 10 42 38 60 22S84 1 112 7"/>
               <circle cx="60" cy="22" r="2.7" fill="currentColor"/>
             </svg>
+            {% endif %}
           </div>
           <div class="doctoral-identity">
             <h3 id="name-{{ student.id | escape }}" translate="no">{{ student.name | escape }}</h3>
