@@ -44,36 +44,25 @@ layout: modern
   <section id="papers" class="chapter" aria-labelledby="papers-title">
     <header class="chapter-head">
       <h2 id="papers-title">Selected papers</h2>
-      <div class="view-mode" role="group" aria-label="Paper view" hidden>
-        <button type="button" data-view="chart" aria-pressed="true">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2v14h14"/><circle cx="6" cy="10" r="1.2"/><circle cx="11" cy="6" r="1.2"/><circle cx="15" cy="10" r="1.2"/></svg>
-          Chart
-        </button>
-        <button type="button" data-view="list" aria-pressed="false">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h2m3 0h11M1 9h2m3 0h11M1 14h2m3 0h11"/></svg>
-          List
-        </button>
-      </div>
       <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
     </header>
-    <div class="plot" role="group" aria-label="Papers by research area and year" hidden></div>
-    <div class="study-browser">
-      <div class="pager" hidden>
-        <button type="button" data-step="-1" aria-label="Previous paper">←</button>
-        <span class="position" aria-hidden="true"></span>
-        <button type="button" data-step="1" aria-label="Next paper">→</button>
-      </div>
-      <div class="studies">
-        {% for topic in page.topics %}
-        <section class="subject" aria-labelledby="subject-{{ topic.section }}">
-          <h3 id="subject-{{ topic.section }}"><a href="{{ '/research/' | relative_url }}#{{ topic.section }}">{{ topic.name | escape }}</a></h3>
-          {% for paper in topic.papers %}
-            {% include faculty-paper.html item=paper %}
-          {% endfor %}
-        </section>
-        {% endfor %}
-      </div>
+    <div class="area-dials" role="group" aria-label="Research directions" hidden>
+      {% for topic in page.topics %}
+      <button type="button" class="area-dial" data-area="{{ topic.section }}" aria-controls="subject-{{ topic.section }}" aria-expanded="false">
+        <span class="area-name">{{ topic.name | escape }}</span>
+        <span class="area-count">{{ topic.papers.size }} papers</span>
+        {% include area-art.html area=topic.section %}
+      </button>
+      {% endfor %}
     </div>
+    {% for topic in page.topics %}
+    <section class="subject" id="subject-{{ topic.section }}" data-area="{{ topic.section }}" aria-labelledby="label-{{ topic.section }}">
+      <h3 id="label-{{ topic.section }}"><a href="{{ '/research/' | relative_url }}#{{ topic.section }}">{{ topic.name | escape }} <span aria-hidden="true">↗</span></a></h3>
+      {% for paper in topic.papers %}
+        {% include faculty-paper.html item=paper group=topic.section %}
+      {% endfor %}
+    </section>
+    {% endfor %}
   </section>
 
   {% if site.posts.size > 0 %}

@@ -1,8 +1,14 @@
-<article class="study">
-  <img src="{{ '/assets/figures/papers/' | append: include.item.figure | append: '.svg' | relative_url }}" width="240" height="140" loading="lazy" alt="">
-  <div>
+<details class="study" name="papers-{{ include.group }}">
+  <summary>
     <span class="venue" lang="en" translate="no">{{ include.item.venue | escape }}</span>
-    <h4 translate="no" lang="en"><a href="{{ include.item.url | escape }}">{{ include.item.title | escape }}{% if include.item.subtitle %} · {{ include.item.subtitle | escape }}{% endif %}</a></h4>
-    <p>{{ include.item.summary | escape }}</p>
+    <span class="study-title" lang="en" translate="no">{{ include.item.title | escape }}{% if include.item.subtitle %} · {{ include.item.subtitle | escape }}{% endif %}</span>
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h14"/><path d="M10 3v14"/></svg>
+  </summary>
+  <div class="study-detail">
+    <img src="{{ '/assets/figures/papers/' | append: include.item.figure | append: '.svg' | relative_url }}" width="240" height="140" loading="lazy" alt="">
+    <div>
+      <p>{{ include.item.summary | escape }}</p>
+      <a href="{{ include.item.url | escape }}">Read paper <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-</article>
+</details>

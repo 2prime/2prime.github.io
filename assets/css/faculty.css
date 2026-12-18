@@ -55,7 +55,7 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
 .portrait-panel { padding-top: .4rem; }
 .contact-lines { margin-top: .85rem; color: var(--ink-soft); font-size: .85rem; font-style: normal; }
 .contact-lines div { display: flex; align-items: center; gap: .48rem; margin-top: .32rem; overflow-wrap: anywhere; }
-.contact-lines svg, .view-mode svg {
+.contact-lines svg {
   flex: none;
   width: 1rem;
   height: 1rem;
@@ -82,102 +82,6 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
 }
 .chapter .entry:hover { color: var(--pku); text-decoration: none; }
 .entry time, .entry small { font: .82rem/1.5 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
-#papers button { padding: 0; border: 0; background: none; color: var(--muted); }
-#papers button:hover, #papers button[aria-pressed=true] { color: var(--pku); }
-.view-mode {
-  display: flex;
-  gap: .95rem;
-  padding-right: 1.45rem;
-  border-right: 1px solid var(--line);
-  font-size: .86rem;
-}
-.view-mode button { display: flex; align-items: center; gap: .35rem; height: 1.85rem; }
-.view-mode button[aria-pressed=true] { font-weight: 600; }
-.plot-row, .studies .subject { --accent: var(--pku); }
-.plot-row:nth-child(3), .studies .subject:nth-child(2) { --accent: var(--green); }
-.plot-row:nth-child(4), .studies .subject:nth-child(3) { --accent: var(--orange); }
-.plot-row:nth-child(5), .studies .subject:nth-child(4) { --accent: var(--ink-soft); }
-.plot {
-  --label-width: clamp(12rem, 29%, 17.5rem);
-  margin: 1rem 0 0;
-  padding-bottom: .85rem;
-  border-bottom: 1px solid var(--line);
-}
-.plot-axis, .plot-row { display: grid; grid-template-columns: var(--columns); align-items: stretch; }
-.plot-axis, .plot-cell::before {
-  font-size: .78rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  text-align: center;
-}
-.plot-axis { padding-bottom: .35rem; }
-.plot-row { min-height: 42px; }
-#papers .plot-label {
-  font-size: .94rem;
-  line-height: 1.32;
-  text-align: left;
-  color: var(--ink-soft);
-  padding: .3rem 1rem .3rem 0;
-  text-wrap: balance;
-}
-#papers .plot-label[aria-pressed=true], #papers .plot-label:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-#papers .plot-label[aria-pressed=true] { font-weight: 600; }
-.plot-cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background:
-    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
-    linear-gradient(var(--cloud), var(--cloud)) center / 1px 100% no-repeat;
-}
-#papers .point { display: grid; place-items: center; width: 32px; min-height: 38px; border-radius: 50%; }
-.point::after {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--paper);
-}
-.point[aria-pressed=true]::after { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--accent); }
-.point:hover::after { width: 16px; height: 16px; }
-.study-browser { position: relative; }
-.pager {
-  display: flex;
-  position: absolute;
-  align-items: center;
-  top: .65rem;
-  right: 0;
-  color: var(--muted);
-  font-size: .81rem;
-  font-variant-numeric: tabular-nums;
-  gap: .35rem;
-}
-#papers .pager button { width: 38px; height: 38px; font-size: 1.28rem; color: var(--pku); }
-#papers .pager button:hover { background: var(--cloud); }
-.subject h3 { font-size: 1.38rem; margin: 1.6rem 0 0; }
-.subject h3 a { color: var(--accent); }
-.subject h3 a::after { content: " ↗"; font: .8rem var(--sans); }
-.study {
-  display: grid;
-  grid-template-columns: 17.8% minmax(0,1fr);
-  align-items: center;
-  gap: .3rem clamp(1.5rem,4vw,2.25rem);
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--line);
-  break-inside: avoid;
-}
-.study img { width: 100%; height: auto; mix-blend-mode: multiply; }
-.study .venue { color: var(--accent); font-size: .83rem; }
-.study h4 { margin: .15rem 0 .38rem; font: 400 clamp(1.18rem, 2.3vw, 1.36rem)/1.32 var(--serif); letter-spacing: -.01em; }
-.study h4 a { color: var(--ink); }
-.study h4 a:hover { color: var(--pku); }
-.study p { font-size: .95rem; line-height: 1.58; margin: 0; color: var(--ink-soft); }
-@media screen {
-  .is-chart .subject:not(.is-active), .is-chart .study:not(.is-active) { display: none; }
-  .is-chart .subject h3 { padding: 1.2rem 8rem 0 0; margin: 0; font: 500 .89rem/1.45 var(--sans); letter-spacing: 0; }
-  .is-chart .study { padding-top: .5rem; min-height: 140px; }
-}
 @media (max-width: 800px) {
   .introduction { gap: 1.65rem; grid-template-columns: minmax(0,1fr) 12rem; }
   .contact-lines { font-size: .78rem; }
@@ -186,9 +90,7 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
   .identity p span::after { content: none; }
   .personal { font-size: .96rem; }
   .panorama { aspect-ratio: 4 / 1; }
-  .plot { --label-width: 11rem; }
   .chapter-head { column-gap: 1rem; }
-  .view-mode { padding-right: 1rem; }
 }
 @media (max-width: 680px) {
   .home { padding-top: .85rem; padding-bottom: 2rem; }
@@ -208,29 +110,159 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
   .home .chapter { margin-top: 1.9rem; }
   .chapter-head { flex-wrap: wrap; column-gap: .5rem; }
   .chapter-head > a { font-size: .84rem; }
-  .view-mode { order: 2; width: 100%; padding: 0; gap: 1.4rem; border: 0; }
   .chapter .entry { flex-direction: column; font-size: 1.04rem; }
-  .plot { margin-top: .35rem; padding: 0; }
-  .plot-axis, .plot-cell:empty { display: none; }
-  .plot-row { display: flex; align-items: center; justify-content: space-between; padding: .45rem 0; }
-  .plot-row + .plot-row { border-top: 1px solid var(--cloud); }
-  #papers .plot-label { width: 38%; padding-right: .35rem; font-size: .86rem; hyphens: auto; }
-  .plot-cell { flex: 1; flex-wrap: wrap; background: none; }
-  .plot-cell::before { content: attr(data-year); flex: 100%; font-size: .68rem; line-height: 1.2; }
-  #papers .point { width: min(10.4vw,38px); min-height: 34px; }
-  .study { display: block; padding-block: 1rem; }
-  .study img { float: right; width: 28%; max-width: 125px; margin: .3rem 0 .4rem .9rem; }
-  .study p { clear: both; }
-  .study h4 { font-size: 1.15rem; }
-  .is-chart .subject h3 { font-size: .83rem; padding-right: 7.2rem; }
-  .pager { gap: .12rem; }
 }
 @media (max-width: 390px) {
-  #papers .point { width: 9.85vw; }
-  #papers .plot-label { width: 37%; font-size: .8rem; }
   .personal-links { font-size: .84rem; column-gap: .72rem; }
   .home-keywords span { width: 100%; }
 }
+
+/* Each research area is a paper disclosure. */
+#papers [data-area="optimization"] { --accent: var(--pku); }
+#papers [data-area="reasoning"] { --accent: var(--green); }
+#papers [data-area="sciml"] { --accent: var(--orange); }
+#papers [data-area="differential-equations"] { --accent: var(--ink-soft); }
+.area-dials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.15rem, 3vw, 2.5rem);
+  padding: clamp(1.3rem, 3vw, 2rem) .3rem .35rem;
+}
+.area-dial {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--paper));
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+  color: var(--accent);
+  outline-offset: 5px;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.area-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.area-name, .area-count {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.area-name {
+  top: 41.5%;
+  width: 84%;
+  font: 400 1.35rem/1.08 var(--serif);
+  font-size: 11.7cqi;
+  text-wrap: balance;
+  letter-spacing: -.022em;
+}
+[data-area="optimization"] .area-name { width: 75%; font-size: 11.35cqi; }
+[data-area="differential-equations"] .area-name { width: 87%; font-size: 8.35cqi; line-height: 1.18; }
+html[lang=zh-CN] .area-name { letter-spacing: .04em; font-size: 11.6cqi; }
+html[lang=zh-CN] [data-area="optimization"] .area-name,
+html[lang=zh-CN] [data-area="differential-equations"] .area-name {
+  width: 88%;
+  letter-spacing: 0;
+  font-size: 8.9cqi;
+}
+.area-count {
+  top: 20%;
+  display: inline-flex;
+  align-items: center;
+  gap: .56em;
+  white-space: nowrap;
+  font: 500 .82rem/1 var(--sans);
+  font-size: clamp(.71rem, 6.2cqi, .91rem);
+  font-variant-numeric: tabular-nums;
+}
+.area-count::after {
+  content: "";
+  width: .39em;
+  height: .39em;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: translateY(-.1em) rotate(45deg);
+}
+[data-area="sciml"] .area-name, [data-area="sciml"] .area-count, .subject[data-area="sciml"] { --label: color-mix(in srgb, var(--orange) 78%, var(--ink)); }
+.area-name, .area-count { color: var(--label, inherit); }
+.area-dial:focus-visible { outline: 2px solid var(--accent); }
+@media (hover: hover) {
+  .area-dial:not([aria-expanded=true]):hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  }
+}
+.area-dial[aria-expanded=true] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.area-dial[data-area="sciml"][aria-expanded=true] { background: color-mix(in srgb, var(--orange) 84%, var(--ink)); }
+.area-dial[aria-expanded=true] span { color: inherit; }
+.area-dial[aria-expanded=true] .area-count::after { transform: translateY(.1em) rotate(225deg); }
+
+/* Keep the title, illustration and explanation together, even when printed. */
+#papers .subject {
+  margin-top: 1.5rem;
+  --figure: clamp(8rem, 16%, 9.75rem);
+  --gutter: clamp(1rem, 3vw, 2rem);
+}
+.subject h3 {
+  margin: 0;
+  padding: 0 0 .7rem;
+  border-bottom: 1px solid var(--line);
+  font: 500 .92rem/1.45 var(--sans);
+  letter-spacing: 0;
+}
+.subject h3 a, .study .venue, .study summary svg { color: var(--label, var(--accent)); }
+.subject h3 a span { margin-left: .18em; }
+.study { border-bottom: 1px solid var(--line); break-inside: avoid; }
+.study summary, .study-detail {
+  display: grid;
+  grid-template-columns: var(--figure) minmax(0, 1fr) 1.35rem;
+  align-items: center;
+  column-gap: var(--gutter);
+}
+.study summary { list-style: none; cursor: pointer; padding: 1.05rem 0; }
+.study summary::-webkit-details-marker { display: none; }
+.study summary svg { stroke: currentColor; stroke-width: 1.4; justify-self: center; }
+.study[open] summary svg path + path { display: none; }
+.study .venue { font-size: .84rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.study-title {
+  font: 400 clamp(1.1rem, 2vw, 1.27rem)/1.32 var(--serif);
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+.study summary:hover, .study[open] summary { color: var(--label, var(--accent)); }
+.study-detail { padding: 0 0 1rem; }
+.study-detail img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.study-detail p { font-size: .96rem; margin: 0 0 .4rem; color: var(--ink-soft); line-height: 1.65; }
+.study-detail a { display: inline-block; font-size: .91rem; padding-block: .15rem; font-weight: 500; }
+@media (max-width: 780px) {
+  .area-dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 31rem;
+    margin: 0 auto;
+    gap: clamp(.95rem, 4.8vw, 1.8rem);
+    padding-inline: 0;
+  }
+}
+@media (max-width: 600px) {
+  #papers .subject { margin-top: 1.25rem; }
+  .study summary { grid-template-columns: 1fr 1.25rem; gap: .3rem .75rem; padding: .92rem 0; }
+  .study summary svg { grid-column: 2; grid-row: 1 / 3; }
+  .study-title { grid-column: 1; }
+  .study .venue { font-size: .8rem; }
+  .study-detail { grid-template-columns: minmax(0,1fr) 28%; align-items: start; column-gap: .9rem; }
+  .study-detail img { grid-column: 2; grid-row: 1; margin-top: .32rem; }
+  .study-detail > div { grid-column: 1; grid-row: 1; }
+  .study-detail p { font-size: .91rem; }
+}
+@media (prefers-reduced-motion: reduce) { .area-dial { transition: none; } }
 @media print {
-  .panorama, .plot, .view-mode, .pager, .selection-note { display: none; }
+  .panorama, .area-dials, .study summary svg { display: none; }
+  #papers .subject[hidden] { display: block !important; }
+  .study::details-content { content-visibility: visible; }
 }
