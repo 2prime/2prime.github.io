@@ -77,3 +77,82 @@ html { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .site-header, .site-footer { display: none; } }
 .page-research .page-intro, .page-talks .page-intro, .page-teaching .page-intro { padding-bottom: 0; }
+
+/* Pokémon artwork from https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/official-artwork
+   © Pokémon / Nintendo / Creatures / GAME FREAK. One 5 × 5 sheet, in reading order:
+    25, 137, 722,   1,  54
+    81, 147, 133, 149, 175
+   199, 151,  39, 131, 143
+     4,  94, 196,  65,   7
+   385, 148, 235,  37, 393 */
+@media screen {
+  /* Inline, nonbreaking space keeps the picture with the last word without
+     changing heading text, anchor targets, line height or generated outlines. */
+  main :is(h2, .course-content > h1):not(#diagram-title)::after {
+    --size: clamp(1.875rem, 3.4vw, 2.5rem);
+    content: "\00a0";
+    font-size: 0;
+    letter-spacing: 0;
+    line-height: 0;
+    vertical-align: middle;
+    position: relative;
+    bottom: .14rem;
+    margin-inline-start: .48rem;
+    padding: calc(var(--size) / 2);
+    background: url("../images/chapters/companions.webp") var(--companion, 0% 0%) / 500% 500% no-repeat;
+    pointer-events: none;
+  }
+  /* Leave the full title and its illustration together beside the plot. */
+  @media (min-width: 741px) {
+    .page-talks #overview-title:lang(en) { font-size: clamp(1.78rem, 3.88vw, 2.61rem); }
+  }
+  @media (max-width: 355px) {
+    .page-talks #overview-title:lang(zh) { font-size: 1.48rem; }
+  }
+
+  #papers-title   { --companion:   0% 0%; } /* Pikachu */
+  #blog-title     { --companion:  25% 0%; } /* Porygon */
+  #teaching-title { --companion:  50% 0%; } /* Rowlet */
+
+  #scaling-title   { --companion:  75%  0%; } /* Bulbasaur */
+  #reasoning-title { --companion: 100%  0%; } /* Psyduck */
+  #physical-title  { --companion:   0% 25%; } /* Magnemite */
+  #depth-title     { --companion:  25% 25%; } /* Dratini */
+
+  #join h2           { --companion:  50% 25%; } /* Eevee */
+  #doctoral h2       { --companion:  75% 25%; } /* Dragonite */
+  #undergraduates h2 { --companion: 100% 25%; } /* Togepi */
+  #committees h2     { --companion:   0% 50%; } /* Slowking */
+
+  #overview-title     { --companion:  25% 50%; } /* Mew */
+  #recent-heading     { --companion:  50% 50%; } /* Jigglypuff */
+  #scientific-heading { --companion:  75% 50%; } /* Lapras */
+  #algorithms-heading { --companion: 100% 50%; } /* Snorlax */
+
+  #peking-heading          { --companion:   0% 75%; } /* Charmander */
+  #northwestern-heading    { --companion:  25% 75%; } /* Gengar */
+  #nyu-heading             { --companion:  50% 75%; } /* Espeon */
+  #graduate-topics-heading { --companion:  75% 75%; } /* Alakazam */
+
+  #academic-path h2   { --companion: 100%  75%; } /* Squirtle */
+  #recognition h2     { --companion:   0% 100%; } /* Jirachi */
+  #selected-talks h2  { --companion:  25% 100%; } /* Dragonair */
+  #magi-archive-title { --companion:  50% 100%; } /* Smeargle */
+
+  /* Use the same sequence in both languages, including archived courses. */
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2) {
+    --companion: 75% 100%; /* Vulpix */
+  }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+2)  { --companion: 100% 100%; } /* Piplup */
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+3)  { --companion:  25%   0%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+4)  { --companion:  50%  25%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+5)  { --companion:  25%  75%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+6)  { --companion:   0%  25%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+7)  { --companion:  25%  50%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+8)  { --companion:  50% 100%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+9)  { --companion: 100%  50%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+10) { --companion:  75%  75%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+11) { --companion:  50%   0%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n+12) { --companion:   0% 100%; }
+  :is(.course-content, .reading-text, .blog-prose) :is(h1,h2):nth-of-type(13n)    { --companion:   0%  50%; }
+}
