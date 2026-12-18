@@ -132,6 +132,42 @@
 
     <main id="main-content">
       {{ content }}
+      {% unless page.nav_key == 'home' or page.url == '/' %}
+      <div class="shell page-endplate" aria-hidden="true">
+        <svg viewBox="0 0 120 65" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          {% case page.nav_key %}
+          {% when 'research', 'teaching' %}
+          <g data-motif="alchemy">
+            <circle cx="60" cy="32" r="24"/><circle cx="60" cy="32" r="20.5"/>
+            <path d="M60 12 77.5 42H42.5L60 12ZM60 52 42.5 22h35L60 52Z"/>
+            <path class="plate-accent" d="m60 24 7 8-7 8-7-8 7-8Zm0-20v4m0 48v4m28-28h-4m-48 0h-4"/>
+            <path d="M10 44h16m68 0h16M15 49h8m74 0h8" opacity=".48"/>
+          </g>
+          {% when 'publications', 'students' %}
+          <g data-motif="hunter">
+            <path d="M35 17h50l6 6v21l-6 6H35l-6-6V23l6-6Z"/>
+            <path d="M38 21h44l4 4v17l-4 4H38l-4-4V25l4-4Z" opacity=".55"/>
+            <path class="plate-accent" stroke-width="2" d="m46 27 12 13m0-13L46 40m16-13 12 13m0-13L62 40"/>
+            <path d="M14 33h9m74 0h9m-91 5h5m80 0h5m-57 17h24m-14 4h4" opacity=".55"/>
+          </g>
+          {% when 'talks', 'bio' %}
+          <g data-motif="dandadan">
+            <ellipse cx="60" cy="33" rx="45" ry="16" transform="rotate(-15 60 33)" opacity=".62"/>
+            <path d="M33 33c5-5 15-5 23 0l-2 8H37l-4-8Zm31 0c8-5 18-5 23 0l-4 8H66l-2-8Zm-8 1c2-3 6-3 8 0m-31-1-6-5m60 5 6-5"/>
+            <path class="plate-accent" d="M61 13v9m-4-4h8m27 5v6m-3-3h6m-70 19v6m-3-3h6M78 11l3-4m-47 13-4-2"/>
+            <circle cx="105" cy="22" r="3"/>
+          </g>
+          {% else %}
+          <g data-motif="eva">
+            <path d="m39 45-5-10 8-13 8-6 15 1 10 7 6 10-4 10-9 7H51l-12-6Z"/>
+            <path d="m50 16 4 15 7 8 11-5 5-10M45 24l-2 13 8 12m10-10 5 12m-12-20h17m-36 5 8 1"/>
+            <path class="plate-accent" stroke-width="1.8" d="m55 19 4-13 3 14m-7 13 5 3 9-4m14-14h17M88 22h9m-79 19h11m-8 4h7"/>
+            <path d="M30 57h60M20 12h12m-8 4h6m61 33h12" opacity=".48"/>
+          </g>
+          {% endcase %}
+        </svg>
+      </div>
+      {% endunless %}
     </main>
 
     <footer class="site-footer">
