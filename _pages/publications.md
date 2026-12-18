@@ -7,14 +7,9 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
 ---
 
 <header class="page-intro">
-  <div class="shell page-intro-grid">
-    <div>
-      <span class="page-number">02 · Publications</span>
-      <h1>Selected papers and preprints.</h1>
-    </div>
-    <div>
-      <p style="margin: 1.4rem 0 0"><a class="text-link" href="https://scholar.google.com/citations?user=NmhvVBgAAAAJ">Complete list on Google Scholar</a></p>
-    </div>
+  <div class="shell publication-heading">
+    <h1>Publications</h1>
+    <a href="https://scholar.google.com/citations?user=NmhvVBgAAAAJ">Complete list on Google Scholar <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -47,7 +42,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2611.28654">Stein Guidance without Gradients: Discretization Uniform Diffusion Inference Time Scaling beyond Particle SMC</a></h3>
           <p class="paper-authors">Youheng Zhu, Chenyang Wang, Minshuo Chen, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Value queries guide diffusion sampling, and a Metropolis–Hastings step corrects the entire trajectory. <a href="/blog/diffusion-urge-stein/">Blog post</a></p>
+          <p class="paper-note">Stein Guidance steers diffusion with as few as two value queries per step and corrects bias over the full path. <a href="/blog/diffusion-urge-stein/">Blog post</a></p>
         </div>
       </article>
 
@@ -62,7 +57,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="/files/QuadraticDikinwalk.pdf">Quadratic Mixing for the Lee–Sidford Dikin Walk</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, arxiv forever</p>
-          <p class="paper-note">High dimensional sampling and interior point geometry.</p>
+          <p class="paper-note">Up to logarithmic factors, the mixing time of this walk on a polytope is at most quadratic in its dimension.</p>
         </div>
       </article>
 
@@ -77,7 +72,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2607.09547">High Dimensional Interpolators Can Be Fragile: Heavy Tails and High Dimensional Large Deviations</a></h3>
           <p class="paper-authors">Youheng Zhu, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Fragility hidden by benign average case behavior.</p>
+          <p class="paper-note">Ridgeless regression can predict well on average yet make extreme errors far more often than ridge regression.</p>
         </div>
       </article>
 
@@ -92,7 +87,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2607.03639">An AI Assisted Solution to the Signed BAR Conjecture</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Youheng Zhu</p>
-          <p class="paper-note">Uniqueness in the Harrison–Reiman class and a completely S class obstruction.</p>
+          <p class="paper-note">We prove uniqueness for signed BAR solutions under the conditions of Harrison and Reiman and construct counterexamples beyond them.</p>
         </div>
       </article>
 
@@ -107,7 +102,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2603.09952">On the Width Scaling of Neural Optimizers Under Matrix Operator Norms I</a></h3>
           <p class="paper-authors">Ruihan Xu, Jiajin Li, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Row and column normalization, smoothness, and hyperparameter transfer. <a href="/files/MOGA.pdf">Slides</a></p>
+          <p class="paper-note">MOGA normalizes rows or columns so a learning rate tuned on a narrow network can transfer to a wider one. <a href="/files/MOGA.pdf">Slides</a></p>
         </div>
       </article>
 
@@ -122,7 +117,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2605.17850">Simple Unbiased Derivative Free Inference Time Scaling for Diffusion Models via Sequential Monte Carlo on Path Measures</a></h3>
           <p class="paper-authors">Chenyang Wang, Weizhong Wang, Yinuo Ren, Jose Blanchet, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Path space importance sampling and sequential Monte Carlo.</p>
+          <p class="paper-note">URGE assigns weights to entire diffusion paths and resamples them without computing gradients.</p>
         </div>
       </article>
 
@@ -137,7 +132,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2602.01381">On the Power of Approximate Reward Models for Inference Time Scaling</a></h3>
           <p class="paper-authors">Youheng Zhu, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Quantifying when approximate rewards can reliably guide additional computation.</p>
+          <p class="paper-note">For reasoning chains of length T, a Bellman error of order 1/T lets sequential Monte Carlo cut exponential cost to polynomial cost.</p>
         </div>
       </article>
 
@@ -152,7 +147,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2605.18745">SURGE: Unbiased Data Assimilation for Diffusion Models via Particle Filtering</a></h3>
           <p class="paper-authors">Lifu Wei, Yinuo Ren, Naichen Shi, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Particle filtering for unbiased diffusion model data assimilation.</p>
+          <p class="paper-note">SURGE uses noisy observations to guide a diffusion model, then reweights trajectories to correct the resulting bias.</p>
         </div>
       </article>
 
@@ -167,7 +162,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2504.16172">Physics Informed Inference Time Scaling via Simulation Calibrated Scientific Machine Learning</a></h3>
           <p class="paper-authors">Zexi Fan, Yan Sun, Shihao Yang, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Defect correction for high dimensional PDE learning. <a href="/files/scasml.pdf">Slides</a></p>
+          <p class="paper-note">SCaSML simulates a second PDE for the error of a trained solver and corrects its predictions without retraining. <a href="/files/scasml.pdf">Slides</a></p>
         </div>
       </article>
 
@@ -182,7 +177,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3>Unveiling the Scaling Law of PINNs under Non Euclidean Geometry</h3>
           <p class="paper-authors">Jasen Lai, Sifan Wang, Chunmei Wang, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">A geometric route toward predictable scaling in physics informed neural networks.</p>
+          <p class="paper-note">A descent rule inspired by Muon reveals how the prediction error of a PINN falls as the network widens.</p>
         </div>
       </article>
 
@@ -197,7 +192,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2502.07993">What Is a Sketch and Precondition Derivation for Low Rank Approximation?</a></h3>
           <p class="paper-authors">Ruihan Xu, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Inverse power error versus inverse power estimation. <a href="/files/sketchandprecondition.pdf">Slides</a></p>
+          <p class="paper-note">A random sketch preconditions inverse iteration so that larger sketches speed up convergence to the leading eigenspace. <a href="/files/sketchandprecondition.pdf">Slides</a></p>
         </div>
       </article>
 
@@ -212,7 +207,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="/files/SIRR.pdf">Randomized Iterative Solver as Iterative Refinement: A Simple Fix toward Backward Stability</a></h3>
           <p class="paper-authors">Ruihan Xu, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">A stability correction for randomized linear solvers.</p>
+          <p class="paper-note">SIRR combines iterative and recursive refinement to reduce the backward error of randomized least squares solvers.</p>
         </div>
       </article>
 
@@ -227,7 +222,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3>Orthogonal Bootstrap: Efficient Simulation of Input Uncertainty</h3>
           <p class="paper-authors">Kaizhao Liu, Jose Blanchet, Lexing Ying, <strong>Yiping Lu</strong></p>
-          <p class="paper-note">Sample efficient uncertainty quantification through orthogonalization.</p>
+          <p class="paper-note">Computing the linear contribution analytically leaves only the orthogonal remainder to estimate by simulation.</p>
         </div>
       </article>
 
@@ -242,7 +237,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2211.15241">Synthetic Principal Component Design: Fast Covariate Balancing with Synthetic Controls</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Jiajin Li, Lexing Ying, Jose Blanchet</p>
-          <p class="paper-note">Spectral structure for balanced experiment design.</p>
+          <p class="paper-note">A spectral algorithm uses outcomes observed before treatment to balance the treatment and control groups.</p>
         </div>
       </article>
 
@@ -257,7 +252,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://openreview.net/forum?id=tMzPZTvz2H">Generalization Guarantees of Deep ResNets in the Mean Field Regime</a></h3>
           <p class="paper-authors">Yihang Chen, Fanghui Liu, <strong>Yiping Lu</strong>, Grigorios Chrysos, Volkan Cevher</p>
-          <p class="paper-note">Mean field generalization theory for deep residual networks.</p>
+          <p class="paper-note">We bound the generalization error of deep ResNets by tracking how their Gram matrix changes during training.</p>
         </div>
       </article>
 
@@ -272,7 +267,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2305.16527">When Can Regression Adjusted Control Variates Help?</a></h3>
           <p class="paper-authors">Jose Blanchet, Haoxuan Chen, <strong>Yiping Lu</strong>, Lexing Ying</p>
-          <p class="paper-note">Rare events, Sobolev embedding, and minimax optimality.</p>
+          <p class="paper-note">Regression can accelerate Monte Carlo integration for smooth functions, but rare extremes can erase the gain.</p>
         </div>
       </article>
 
@@ -287,7 +282,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2209.14430">Minimax Optimal Kernel Operator Learning via Multilevel Training</a></h3>
           <p class="paper-authors">Jikai Jin, <strong>Yiping Lu</strong>, Jose Blanchet, Lexing Ying</p>
-          <p class="paper-note">Optimal rates for learning infinite dimensional operators. <a href="/files/oplearning.pdf">Slides</a></p>
+          <p class="paper-note">Learning different spectral components at different resolutions achieves the optimal rate for estimating linear operators between function spaces. <a href="/files/oplearning.pdf">Slides</a></p>
         </div>
       </article>
 
@@ -302,7 +297,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2205.07331">Sobolev Acceleration and Statistical Optimality for Learning Elliptic Equations via Gradient Descent</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Jose Blanchet, Lexing Ying</p>
-          <p class="paper-note">How derivative information changes optimization and statistical rates.</p>
+          <p class="paper-note">Including derivatives in the loss can reduce the number of training passes needed to reach optimal statistical accuracy.</p>
         </div>
       </article>
 
@@ -317,7 +312,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2110.06897">Machine Learning for Elliptic PDEs: Fast Rate Generalization Bound, Neural Scaling Law and Minimax Optimality</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Haoxuan Chen, Jianfeng Lu, Lexing Ying, Jose Blanchet</p>
-          <p class="paper-note">Sample complexity and optimality for learning PDE solutions. <a href="/files/mlpde.pdf">Slides</a></p>
+          <p class="paper-note">For a model Schrödinger equation, both PINNs and a modified Deep Ritz method attain the minimax error rate. <a href="/files/mlpde.pdf">Slides</a></p>
         </div>
       </article>
 
@@ -332,7 +327,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2110.02796">An Unconstrained Layer Peeled Perspective on Neural Collapse</a></h3>
           <p class="paper-authors">Wenlong Ji, <strong>Yiping Lu</strong>, Yiliang Zhang, Zhun Deng, Weijie J. Su</p>
-          <p class="paper-note">Optimization geometry behind neural collapse.</p>
+          <p class="paper-note">In a model of the final layer, every global optimum exhibits neural collapse and every other critical point is a strict saddle.</p>
         </div>
       </article>
 
@@ -347,7 +342,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2209.08745">Importance Tempering: Group Robustness for Overparameterized Models</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Wenlong Ji, Zachary Izzo, Lexing Ying</p>
-          <p class="paper-note">Learning under group imbalance in overparameterized models.</p>
+          <p class="paper-note">Choosing a separate temperature for each group can prevent minority classes from collapsing during training.</p>
         </div>
       </article>
 
@@ -362,7 +357,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/2003.05508">A Mean Field Analysis of Deep ResNet and Beyond</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Chao Ma, Yulong Lu, Jianfeng Lu, Lexing Ying</p>
-          <p class="paper-note">Provable optimization through overparameterization from depth.</p>
+          <p class="paper-note">In our continuum model of deep residual networks, every local minimum is also a global minimum.</p>
         </div>
       </article>
 
@@ -377,7 +372,22 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/1905.00877">You Only Propagate Once: Painless Adversarial Training Using Maximal Principle</a></h3>
           <p class="paper-authors">Dinghuai Zhang, Tianyuan Zhang, <strong>Yiping Lu</strong>, Zhanxing Zhu, Bin Dong</p>
-          <p class="paper-note">Control inspired acceleration for adversarial training.</p>
+          <p class="paper-note">YOPO reuses one backward pass through the full network to update an adversarial perturbation several times at the first layer.</p>
+        </div>
+      </article>
+
+      <article class="paper" data-category="sciml">
+        <a class="paper-figure" href="/assets/figures/papers/symbolic-pde.svg" title="Enlarge diagram">
+          <img src="/assets/figures/papers/symbolic-pde.svg" width="240" height="140" alt="A stencil estimates derivatives, which a symbolic network combines into the Burgers equation." loading="lazy" decoding="async">
+        </a>
+        <div class="paper-context">
+          <span class="paper-year">JCP 2019</span>
+          <span class="paper-tag">Scientific ML</span>
+        </div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/1812.04426">PDE-Net 2.0: Learning PDEs from Data with A Numeric-Symbolic Hybrid Deep Network</a></h3>
+          <p class="paper-authors">Zichao Long, <strong>Yiping Lu</strong>, Bin Dong</p>
+          <p class="paper-note">A symbolic network combines learned differential operators into an explicit equation that predicts how a system evolves.</p>
         </div>
       </article>
 
@@ -392,7 +402,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/1710.09668">PDE Net: Learning PDEs from Data</a></h3>
           <p class="paper-authors">Zichao Long, <strong>Yiping Lu</strong>, Xianzhong Ma, Bin Dong</p>
-          <p class="paper-note">Learning differential operators and nonlinear dynamics from observations.</p>
+          <p class="paper-note">Constrained convolution filters learn spatial derivatives from data and help identify the equation governing the observed dynamics.</p>
         </div>
       </article>
 
@@ -407,7 +417,7 @@ description: "Selected publications by Yiping Lu in machine learning, scientific
         <div>
           <h3><a href="https://arxiv.org/abs/1710.10121">Beyond Finite Layer Neural Networks: Bridging Deep Architectures and Numerical Differential Equations</a></h3>
           <p class="paper-authors"><strong>Yiping Lu</strong>, Aoxiao Zhong, Quanzheng Li, Bin Dong</p>
-          <p class="paper-note">A differential equation view of deep network architecture.</p>
+          <p class="paper-note">Viewing residual layers as time steps leads to new network architectures based on linear multistep methods.</p>
         </div>
       </article>
     </div>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A spatial stencil supplies u and its first two derivatives to a symbolic network for the equation uₜ = uₓₓ − u uₓ.</title>
+  <g fill="#526b60">
+    <rect x="6" y="38" width="19" height="19" rx="2" opacity=".17"/>
+    <rect x="28" y="38" width="19" height="19" rx="2" opacity=".32"/>
+    <rect x="50" y="38" width="19" height="19" rx="2" opacity=".48"/>
+    <rect x="6" y="82" width="19" height="19" rx="2" opacity=".46"/>
+    <rect x="28" y="82" width="19" height="19" rx="2" opacity=".28"/>
+    <rect x="50" y="82" width="19" height="19" rx="2" opacity=".15"/>
+  </g>
+  <g fill="#842c36">
+    <rect x="6" y="60" width="19" height="19" rx="2" opacity=".17"/>
+    <rect x="28" y="60" width="19" height="19" rx="2" opacity=".35"/>
+    <rect x="50" y="60" width="19" height="19" rx="2" opacity=".17"/>
+    <path d="M15.5 69.5H59.5" stroke="#842c36" stroke-width="2.2"/>
+    <circle cx="15.5" cy="69.5" r="3.8"/>
+    <circle cx="37.5" cy="69.5" r="5.2"/>
+    <circle cx="59.5" cy="69.5" r="3.8"/>
+  </g>
+  <g stroke="#526b60" stroke-width="1.9">
+    <path d="M69 69.5C82 69.5 72 25 86 25M69 69.5H86M69 69.5C82 69.5 72 114 86 114"/>
+    <path d="M126 25H139Q150 25 158 32L178 49"/>
+    <path d="M116 69.5H121Q127 69.5 132 74L141 82M119 114H122Q127 114 132 109L141 101"/>
+    <path d="M162 82L178 68"/>
+  </g>
+  <g fill="#526b60">
+    <path d="M89 25L82 21.4V28.6ZM89 69.5L82 65.9V73.1ZM89 114L82 110.4V117.6Z"/>
+  </g>
+  <g stroke="#292a28" stroke-width="2.4">
+    <path d="M92 19Q97 13 95 21L93 28Q92 35 99 31Q103 28 105 18L102 29Q101 35 107 30"/>
+    <path d="M96 64Q101 58 99 66L97 73Q96 80 103 76Q107 73 109 63L106 74Q105 80 111 75"/>
+    <path d="M94 108Q99 102 97 110L95 117Q94 124 101 120Q105 117 107 107L104 118Q103 124 109 119"/>
+    <path d="M109 33L114 40M108 40L115 33M118 33L123 40M117 40L124 33M111 122L116 129M110 129L117 122" stroke-width="1.65"/>
+  </g>
+  <g stroke="#842c36" stroke-width="2.1" fill="#fcfbf8">
+    <circle cx="152" cy="92" r="14"/>
+    <circle cx="188" cy="58" r="14"/>
+    <path d="M146.5 86.5L157.5 97.5M157.5 86.5L146.5 97.5M181 58H195" stroke-width="2.6"/>
+  </g>
+  <path stroke="#842c36" stroke-width="2.1" d="M202 58H209"/>
+  <path fill="#842c36" d="M214 58L207 54V62Z"/>
+  <g stroke="#842c36" stroke-width="2.35" transform="translate(-5 0)">
+    <path d="M220 52Q225 46 223 54L221 61Q220 68 227 64Q231 61 233 51L230 62Q229 68 235 63"/>
+    <path d="M237 63L235 70Q234 75 238 72M234 66H239" stroke-width="1.65"/>
+  </g>
+</svg>

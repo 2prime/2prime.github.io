@@ -9,6 +9,13 @@
       nav.classList.toggle('is-open', !open);
     });
 
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
         toggle.setAttribute('aria-expanded', 'false');

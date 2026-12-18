@@ -1,0 +1,13 @@
+---
+layout: modern
+---
+<article class="shell seminar-note" lang="zh-CN" translate="no" aria-labelledby="reading-title">
+  <header>
+    <a href="{{ '/teaching/2026-ML-Theory-Seminar' | relative_url }}"><span aria-hidden="true">←</span> 机器学习理论与算法讨论班</a>
+    <h1 id="reading-title">{{ page.title | escape }}</h1>
+  </header>
+  {{ content }}
+  <nav aria-label="课后阅读">
+    <a href="{{ page.related_url | relative_url }}">{{ page.related_label | escape }}</a>
+  </nav>
+</article>

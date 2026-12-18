@@ -10,157 +10,126 @@ redirect_from:
 ---
 
 <header class="page-intro">
-  <div class="shell page-intro-grid">
-    <div>
-      <span class="page-number">05 · Biography</span>
-      <h1>CV</h1>
-    </div>
-    <div>
-      <div class="button-row">
-        <a class="button button-outline" href="https://www.overleaf.com/read/swtsssgpcwnz#b5c621">Current CV</a>
-        <a class="button button-outline" href="/files/rs.pdf">Research statement</a>
+  <div class="shell">
+    <div class="people-lead">
+      <h1>Biography</h1>
+      <div class="people-links">
+        <a href="https://www.overleaf.com/read/swtsssgpcwnz#b5c621">Current CV</a>
+        <a href="/files/rs.pdf">Research statement</a>
       </div>
     </div>
+    <nav class="people-links people-nav" aria-label="Biography sections">
+      <a href="#academic-path">Appointments and education</a>
+      <a href="#recognition">Honors and service</a>
+      <a href="#selected-talks">Selected talks and tutorials</a>
+      <a href="#join">Join the group</a>
+    </nav>
   </div>
-  <nav class="shell bio-section-nav" aria-label="Biography sections">
-    <a href="#academic-path">Academic path</a>
-    <a href="#recognition">Honors and service</a>
-    <a href="#selected-talks">Selected talks and tutorials</a>
-  </nav>
 </header>
 
-<section class="section section-soft" id="academic-path">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Appointments and education</div>
-        <h2>Academic path</h2>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">2026 · Present</div>
+<section class="section" id="academic-path">
+  <div class="shell people-section">
+    <h2>Appointments and education</h2>
+    <ol class="people-list">
+      <li class="people-row">
+        <span class="people-date">2026 to present</span>
         <div>
-          <h3>Assistant Professor · Beijing International Center for Mathematical Research</h3>
-          <p>Peking University</p>
+          <h3>Peking University</h3>
+          <p>Assistant Professor · Beijing International Center for Mathematical Research</p>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2024 · 2026</div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2024 to 2026</span>
         <div>
-          <h3>Assistant Professor · Industrial Engineering and Management Sciences</h3>
-          <p>Northwestern University, with a courtesy appointment in Engineering Sciences and Applied Mathematics</p>
+          <h3>Northwestern University</h3>
+          <p>Assistant Professor · Industrial Engineering and Management Sciences</p>
+          <p class="people-detail">Courtesy appointment in Engineering Sciences and Applied Mathematics</p>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2023 · 2024</div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2023 to 2024</span>
         <div>
-          <h3>Courant Instructor · Courant Institute of Mathematical Sciences</h3>
-          <p>New York University</p>
+          <h3>New York University</h3>
+          <p>Courant Instructor · Courant Institute of Mathematical Sciences</p>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2019 · 2023</div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2019 to 2023</span>
         <div>
-          <h3>PhD · Computational and Mathematical Engineering</h3>
-          <p><span>Stanford University · Advisors:</span> <a href="https://web.stanford.edu/~lexing/" target="_blank" rel="noopener noreferrer">Lexing Ying</a>, <a href="https://joseblanchet.com/" target="_blank" rel="noopener noreferrer">Jose Blanchet</a></p>
+          <h3>Stanford University</h3>
+          <p>PhD in Computational and Mathematical Engineering</p>
+          <p class="people-detail"><span>Advisors</span> <a href="https://web.stanford.edu/~lexing/" target="_blank" rel="noopener noreferrer" translate="no">Lexing Ying</a>, <a href="https://joseblanchet.com/" target="_blank" rel="noopener noreferrer" translate="no">Jose Blanchet</a></p>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2015 · 2019</div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2015 to 2019</span>
         <div>
-          <h3>BS · Applied Mathematics</h3>
-          <p><span>School of Mathematical Sciences, Peking University · Advisors:</span> <a href="https://faculty.bicmr.pku.edu.cn/~dongbin/" target="_blank" rel="noopener noreferrer">Bin Dong</a>, <a href="http://www.liweiwang-pku.com/" target="_blank" rel="noopener noreferrer">Liwei Wang</a></p>
+          <h3>Peking University</h3>
+          <p>BS in Applied Mathematics · School of Mathematical Sciences</p>
+          <p class="people-detail"><span>Advisors</span> <a href="https://faculty.bicmr.pku.edu.cn/~dongbin/" target="_blank" rel="noopener noreferrer" translate="no">Bin Dong</a>, <a href="http://www.liweiwang-pku.com/" target="_blank" rel="noopener noreferrer" translate="no">Liwei Wang</a></p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="section" id="recognition">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Recognition</div>
-        <h2>Honors and service</h2>
-      </div>
-    </div>
-    <div class="fact-grid recognition-grid">
-      <article class="fact-card">
-        <div class="project-meta">Awards</div>
-        <h3>CPAL Rising Star Award</h3>
-        <p>Conference on Parsimony and Learning, 2024.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Awards</div>
-        <h3>Rising Star in Data Science</h3>
-        <p>University of Chicago, 2022.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Fellowship</div>
-        <h3>Stanford Interdisciplinary Graduate Fellowship</h3>
-        <p>Support for interdisciplinary doctoral research, 2021 to 2024.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Editorial service</div>
-        <h3>Associate Editor</h3>
-        <p>Mathematics of Operations Research.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Conference service</div>
-        <h3>Area Chair</h3>
-        <p>Service for major machine learning conferences including ICML, NeurIPS, ICLR, and AISTATS.</p>
-      </article>
-    </div>
+  <div class="shell people-section">
+    <h2>Honors and service</h2>
+    <ul class="people-list">
+      <li class="people-row">
+        <span class="people-date">2024</span>
+        <div><h3>CPAL Rising Star Award</h3><p>Conference on Parsimony and Learning</p></div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2022</span>
+        <div><h3>Rising Star in Data Science</h3><p>University of Chicago</p></div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">2021 to 2024</span>
+        <div><h3>Stanford Interdisciplinary Graduate Fellowship</h3><p>Funding for interdisciplinary doctoral research</p></div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">Editorial service</span>
+        <div><h3>Associate Editor</h3><p translate="no" lang="en">Mathematics of Operations Research</p></div>
+      </li>
+      <li class="people-row">
+        <span class="people-date">Conference service</span>
+        <div><h3>Area Chair</h3><p>ICML, NeurIPS, ICLR and AISTATS, among others</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="section section-soft" id="selected-talks">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Academic talks</div>
-        <h2>Selected talks and tutorials</h2>
-      </div>
+<section class="section" id="selected-talks">
+  <div class="shell people-section">
+    <div class="people-lead">
+      <h2>Selected talks and tutorials</h2>
+      <a href="/talks/">Slides and recordings</a>
     </div>
-    <div class="timeline bio-talk-list">
+    <ol class="people-list">
       {% for talk in site.data.bio_talks %}
-      <article class="timeline-item bio-talk">
-        <div class="timeline-date"><time datetime="{{ talk.date | escape }}">{{ talk.date_label | escape }}</time></div>
-        <div class="bio-talk-copy">
-          <h3>{{ talk.host | escape }}</h3>
-          <p class="bio-talk-series">{{ talk.series | escape }}</p>
-          <p class="bio-talk-title">{{ talk.title | escape }}</p>
-          <p class="bio-talk-location">{{ talk.location | escape }}</p>
+      <li class="people-row">
+        <time class="people-date" datetime="{{ talk.date | escape }}">{{ talk.date_label | escape }}</time>
+        <div>
+          <h3><a class="people-title" href="{{ talk.url | escape }}" target="_blank" rel="noopener noreferrer">{{ talk.title | escape }}</a></h3>
+          <p>{{ talk.host | escape }}</p>
+          <p class="people-detail"><span>{{ talk.series | escape }}</span> · <span>{{ talk.location | escape }}</span></p>
         </div>
-        <a class="text-link bio-talk-link" href="{{ talk.url | escape }}" target="_blank" rel="noopener noreferrer">Event details</a>
-      </article>
+      </li>
       {% endfor %}
-    </div>
-    <div class="section-action">
-      <a class="text-link" href="/talks/">Browse talk slides and recordings</a>
-    </div>
+    </ol>
   </div>
 </section>
 
-<section class="section section-soft" id="join">
-  <div class="shell">
-    <div class="join-panel">
-      <div>
-        <div class="eyebrow" style="color: #8fb2ff">Join the research group</div>
-        <h2>Students and postdocs</h2>
-        <p>
-          <strong style="color: #fff">I am actively recruiting undergraduate students, graduate students, and postdocs to join my research group.
-          Interested candidates are encouraged to email yipinglu [at] bicmr.pku.edu.cn.</strong>
-        </p>
-      </div>
-      <div>
-        <p style="margin-bottom: 1.5rem">
-          In your message, briefly describe your background, the questions you want to work on,
-          and one research direction from this site that genuinely interests you.
-        </p>
-        <a class="button" href="mailto:yipinglu@bicmr.pku.edu.cn">Email Yiping</a>
-      </div>
+<section class="section" id="join">
+  <div class="shell people-section people-invite">
+    <h2>Join the group</h2>
+    <p>I’m recruiting undergraduates, graduate students and postdocs.</p>
+    <p>Tell me about your background, a question you want to work on and which of my research directions interests you.</p>
+    <div class="people-links">
+      <a href="mailto:yipinglu@bicmr.pku.edu.cn">yipinglu@bicmr.pku.edu.cn</a>
+      <a href="/students/#join">Students and opportunities</a>
     </div>
   </div>
 </section>

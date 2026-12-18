@@ -3,239 +3,119 @@ layout: modern
 permalink: /research/
 title: "Research"
 nav_key: research
-description: "Research by Yiping Lu on inference time scaling, scientific machine learning, optimization, mathematical reasoning, differential equations for machine learning, probability, and randomized numerical algorithms."
+description: "Yiping Lu’s research on scaling laws for generative AI, reasoning, physical AI, and differential equations for deep learning."
 ---
 
 <header class="page-intro">
-  <div class="shell">
-    <span class="page-number">01 · Research</span>
-    <h1>Structure enables generative AI to scale.</h1>
-    <div class="research-intro-block">
-      <p>I study when more data, model capacity, optimization effort, or inference computation can be converted into predictable improvements in generative AI.</p>
-    </div>
+  <div class="shell research-heading">
+    <h1>Research</h1>
+    <a href="/publications/">Publications <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<section class="section section-soft" id="inference">
-  <div class="shell prose-grid">
-    <aside class="prose-sticky">
-      <div class="eyebrow">Direction 01</div>
-      <h2>Inference Time Scaling</h2>
-    </aside>
-    <div class="prose-main">
-      <div class="principle">
-        <h3>Trading computation for reliability after training</h3>
-        <p>
-          Can a fixed generative model become more accurate simply by spending more computation at inference time?
-          I approach this through sequential Monte Carlo, importance sampling, stochastic control, data assimilation, and reward twisting.
-          The goal is to make additional computation reduce error in a measurable and theoretically controlled way.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2605.17850">URGE · Path space SMC</a>
-          <a href="https://arxiv.org/abs/2605.18745">SURGE · Data assimilation</a>
-          <a href="https://arxiv.org/abs/2602.01381">Approximate reward models</a>
-        </div>
+<div class="shell research-index">
+  <section class="research-topic" id="optimization" aria-labelledby="scaling-title">
+    <header>
+      <h2 id="scaling-title">GenAI Scaling Laws</h2>
+      <img src="/assets/figures/papers/optimizer-width.svg" width="240" height="140" alt="A highlighted row and column show how the same normalization acts at two network widths.">
+    </header>
+    <div>
+      <h3>Will a learning rate tuned on a small network still work if I double its width?</h3>
+      <p>I use matrix operator norms to bound the effect of a weight update on a layer’s output and predict how step sizes should scale with width.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2603.09952">Width scaling</a>
+        <a href="/files/MOGA.pdf">MOGA slides</a>
+        <a href="/files/row_norm_pku.pdf">Dimension dependence of neural optimizers</a>
       </div>
-      <div class="principle">
-        <h3>Scientific inference as a second scaling axis</h3>
-        <p>
-          For PDE and inverse problems, a learned approximation can be calibrated through simulation without retraining.
-          The resulting defect equation turns model error into a new computational target and gives an end to end relation between extra simulation and improved accuracy.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2504.16172">Simulation Calibrated Scientific ML</a>
-          <a href="/files/scasml.pdf">Slides</a>
-        </div>
+      <p>I also study why features from the same class cluster together, and why a perfect fit to the training data can hide rare but large errors.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2110.02796">Neural collapse</a>
+        <a href="https://arxiv.org/abs/2607.09547">Heavy tails in interpolation</a>
+      </div>
+      <p>Random projections can speed up a linear solver at the cost of precision. I use iterative refinement to recover that precision.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2502.07993">Sketching and preconditioning</a>
+        <a href="/files/sketchandprecondition.pdf">Slides on sketching</a>
+        <a href="/files/SIRR.pdf">Randomized iterative refinement</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="sciml">
-  <div class="shell prose-grid">
-    <aside class="prose-sticky">
-      <div class="eyebrow">Direction 02</div>
-      <h2>Scientific Machine Learning</h2>
-    </aside>
-    <div class="prose-main">
-      <div class="principle">
-        <h3>Learning functions and operators with the right notion of error</h3>
-        <p>
-          Scientific learning problems are infinite dimensional. Their optimal algorithms depend on the geometry of function spaces,
-          regularity, multilevel structure, and the downstream quantity of interest. My work develops minimax theory and algorithms for PDE solution learning and operator learning.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2110.06897">Learning elliptic PDEs</a>
-          <a href="https://arxiv.org/abs/2209.14430">Multilevel operator learning</a>
-          <a href="https://arxiv.org/abs/2205.07331">Sobolev acceleration</a>
-        </div>
+  <section class="research-topic" id="reasoning" aria-labelledby="reasoning-title">
+    <header>
+      <h2 id="reasoning-title">Reasoning</h2>
+      <img src="/assets/figures/papers/reward-model.svg" width="240" height="140" loading="lazy" alt="Estimated rewards guide the choice of a branch in a tree of candidate solutions.">
+    </header>
+    <div>
+      <h3>Which unfinished solutions are worth pursuing?</h3>
+      <p>A language model can try several approaches in parallel. I study how accurately a reward model must score partial solutions to guide the search.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2602.01381">Approximate reward models</a>
       </div>
-      <div class="principle">
-        <h3>Discovering governing equations from data</h3>
-        <p>
-          PDE Net learns differential operators as constrained convolution filters, combining numerical structure with data to identify governing equations.
-          PDE Net 2.0 adds a symbolic network to recover nonlinear PDE expressions from observed dynamics.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/1710.09668">PDE Net</a>
-          <a href="https://arxiv.org/abs/1812.04426">PDE Net 2.0</a>
-        </div>
+      <p id="inference">A diffusion model faces a similar choice at each denoising step. We track several paths and correct for the bias introduced by favoring promising ones.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2605.17850" translate="no">URGE</a>
+        <a href="https://arxiv.org/abs/2605.18745" translate="no">SURGE</a>
+        <a href="https://arxiv.org/abs/2611.28654">Stein Guidance without Gradients</a>
+        <a data-blog-link href="/blog/diffusion-urge-stein/">Interactive notes</a>
       </div>
-      <div class="principle">
-        <h3>Uncertainty quantification and debiasing</h3>
-        <p>
-          Learned surrogates are useful only when their error can be detected and corrected. I combine approximation with Monte Carlo,
-          control variates, and orthogonal bootstrap ideas to obtain statistically efficient scientific estimators.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2305.16527">Regression adjusted control variates</a>
-          <a href="/files/debiasandprecondition.pdf">Debiasing and preconditioning</a>
-        </div>
+      <p>We used AI to search for identities and counterexamples in the signed BAR conjecture for reflected Brownian motion. We proved uniqueness in the Harrison–Reiman class.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2607.03639">The signed BAR conjecture</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section-soft" id="optimization">
-  <div class="shell prose-grid">
-    <aside class="prose-sticky">
-      <div class="eyebrow">Direction 03</div>
-      <h2>Optimization and Reliability</h2>
-    </aside>
-    <div class="prose-main">
-      <div class="principle">
-        <h3>Geometry that survives width and depth</h3>
-        <p>
-          Standard Euclidean smoothness often grows with model size and cannot explain learning rate transfer.
-          I study steepest descent under matrix operator norms and depth aware function space metrics to design optimizers with stable scaling laws.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2603.09952">Matrix operator geometry</a>
-          <a href="/files/MOGA.pdf">MOGA slides</a>
-          <a href="/files/row_norm_pku.pdf">Dimension dependence of neural optimizers</a>
-        </div>
+  <section class="research-topic" id="sciml" aria-labelledby="physical-title">
+    <header>
+      <h2 id="physical-title">Physical AI</h2>
+      <img src="/assets/figures/papers/elliptic-pde.svg" width="240" height="140" loading="lazy" alt="Interior samples lie on a solution surface with zero boundary values.">
+    </header>
+    <div>
+      <h3>How do you correct a neural solver when the exact solution is unknown?</h3>
+      <p>Substitute its prediction into the differential equation and measure the residual. We use simulation to turn that residual into a correction without retraining the model.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2504.16172" translate="no">SCaSML</a>
+        <a href="/files/scasml.pdf">SCaSML slides</a>
       </div>
-      <div class="principle">
-        <h3>Feature geometry and neural collapse</h3>
-        <p>
-          I study the implicit bias of gradient flow through an unconstrained model of final layer features and classifiers.
-          The analysis links neural collapse to a minimum norm separation problem and characterizes the associated optimization landscape.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2110.02796">Neural collapse · ICLR 2022</a>
-        </div>
+      <p>Sometimes the equation itself is unknown. We learn differential operators from observations using constrained convolutions, then combine them into a symbolic equation.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/1710.09668" translate="no">PDE-Net</a>
+        <a href="https://arxiv.org/abs/1812.04426" translate="no">PDE-Net 2.0</a>
       </div>
-      <div class="principle">
-        <h3>Reliable randomized numerical algorithms</h3>
-        <p>
-          Randomization accelerates matrix computation, but accuracy alone is not enough. My work asks when randomized solvers are backward stable,
-          how sketching interacts with preconditioning, and how spectral structure controls convergence.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2502.07993">Sketch and precondition</a>
-          <a href="/files/SIRR.pdf">Randomized iterative refinement</a>
-          <a href="/files/sketchandprecondition.pdf">Slides</a>
-        </div>
+      <p>How many samples do we need to learn a solution operator? The answer depends on the smoothness of the solutions and how we measure error.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2110.06897">Elliptic equations</a>
+        <a href="https://arxiv.org/abs/2209.14430">Multilevel operator learning</a>
+        <a href="https://arxiv.org/abs/2205.07331">Sobolev acceleration</a>
+      </div>
+      <p>For expensive simulations, I study when regression and control variates can reduce the cost of a Monte Carlo estimate at a given precision.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2305.16527">Control variates</a>
+        <a href="/files/debiasandprecondition.pdf">Debiasing and preconditioning</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="reasoning">
-  <div class="shell prose-grid">
-    <aside class="prose-sticky">
-      <div class="eyebrow">Direction 04</div>
-      <h2>Agentic Mathematical Reasoning</h2>
-    </aside>
-    <div class="prose-main">
-      <div class="principle">
-        <h3>Making mathematical structure searchable</h3>
-        <p>
-          AI systems are most useful for mathematics when the problem is represented in a form that supports exact search, verification,
-          and compositional reuse. I study how apparently analytic or probabilistic arguments can be converted into algebraic objects and correction circuits.
-        </p>
+  <section class="research-topic" id="differential-equations" aria-labelledby="depth-title">
+    <header>
+      <h2 id="depth-title">Differential Equations for Deep Learning</h2>
+      <img src="/assets/figures/papers/network-ode.svg" width="240" height="140" loading="lazy" alt="Discrete network layers follow an ODE trajectory. Arcs connect states two steps apart.">
+    </header>
+    <div>
+      <h3>What can a neural network borrow from a numerical solver?</h3>
+      <p>Think of a residual layer as one time step. A multistep method then suggests a network that uses several earlier layers to compute the next one.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/1710.10121">Beyond Finite Layer Neural Networks</a>
       </div>
-      <div class="principle">
-        <h3>AI assisted discovery with proof responsibility</h3>
-        <p>
-          The signed basic adjoint relationship problem illustrates the workflow: use AI to explore transformations and counterexamples,
-          isolate an invariant algebraic mechanism, and then turn it into a human verifiable theorem with a precisely stated boundary of validity.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2607.03639">Signed BAR paper</a>
-        </div>
+      <p>In adversarial training, we use Pontryagin’s maximum principle to reuse one backward pass for several updates at the first layer.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/1905.00877">You Only Propagate Once</a>
+      </div>
+      <p>As depth grows, I use a mean field model to track the distribution of network parameters and study when gradient descent converges.</p>
+      <div class="research-sources">
+        <a href="https://arxiv.org/abs/2003.05508">Deep ResNet mean field analysis</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="differential-equations">
-  <div class="shell prose-grid">
-    <aside class="prose-sticky">
-      <div class="eyebrow">Direction 05</div>
-      <h2>Differential Equations for ML</h2>
-    </aside>
-    <div class="prose-main">
-      <p>Numerical differential equations, optimal control, and mean field limits provide principles for neural network architecture, efficient training, and optimization theory.</p>
-      <div class="principle">
-        <h3>Numerical methods for architecture design</h3>
-        <p>
-          Neural networks can be interpreted as numerical discretizations of differential equations.
-          Our work uses this connection to design linear multistep architectures and to explain their behavior through modified equations.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/1710.10121">Neural differential equations</a>
-        </div>
-      </div>
-      <div class="principle">
-        <h3>Optimal control for efficient adversarial training</h3>
-        <p>
-          YOPO formulates adversarial training as a differential game and uses Pontryagin's maximum principle to organize adversarial updates.
-          Reusing information from a full network pass allows many updates to focus on the first layer, reducing the cost of adversarial training.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/1905.00877">YOPO · NeurIPS 2019</a>
-        </div>
-      </div>
-      <div class="principle">
-        <h3>Continuous limits and optimization theory</h3>
-        <p>
-          I study optimization in deep residual networks through continuous limits and mean field descriptions of their parameters.
-          These tools provide conditions for convergence and clarify how overparameterization from depth changes the training problem.
-        </p>
-        <div class="principle-links">
-          <a href="https://arxiv.org/abs/2003.05508">Deep ResNet mean field analysis</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Foundations</div>
-        <h2>Mathematics beneath the applications</h2>
-      </div>
-      <p>The applications vary, but the toolkit is intentionally coherent.</p>
-    </div>
-    <div class="fact-grid">
-      <article class="fact-card">
-        <div class="project-meta">Probability</div>
-        <h3>Stochastic processes and sampling</h3>
-        <p>Reflected Brownian motion, Markov chains, rare events, Monte Carlo, and high dimensional sampling.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Analysis</div>
-        <h3>PDEs and function spaces</h3>
-        <p>Sobolev and reproducing kernel spaces, operator approximation, multilevel structure, and regularity.</p>
-      </article>
-      <article class="fact-card">
-        <div class="project-meta">Computation</div>
-        <h3>Optimization and linear algebra</h3>
-        <p>Geometric optimization, eigenvalue methods, randomized solvers, preconditioning, and numerical stability.</p>
-      </article>
-    </div>
-  </div>
-</section>
+  </section>
+</div>

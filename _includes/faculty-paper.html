@@ -1,4 +1,8 @@
-<a class="entry publication" lang="en" translate="no" href="{{ include.item.url | escape }}">
-  <span>{{ include.item.title | escape }}{% if include.item.subtitle %} · {{ include.item.subtitle | escape }}{% endif %}</span>
-  <small>{{ include.item.venue | escape }}</small>
-</a>
+<article class="study">
+  <img src="{{ '/assets/figures/papers/' | append: include.item.figure | append: '.svg' | relative_url }}" width="240" height="140" loading="lazy" alt="">
+  <div>
+    <span class="venue" lang="en" translate="no">{{ include.item.venue | escape }}</span>
+    <h4 translate="no" lang="en"><a href="{{ include.item.url | escape }}">{{ include.item.title | escape }}{% if include.item.subtitle %} · {{ include.item.subtitle | escape }}{% endif %}</a></h4>
+    <p>{{ include.item.summary | escape }}</p>
+  </div>
+</article>

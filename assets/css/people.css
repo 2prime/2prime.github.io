@@ -1,0 +1,105 @@
+/* Shared typography for the biography and mentoring directories. */
+.people-lead,
+.people-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.4rem;
+}
+.people-lead { justify-content: space-between; }
+.people-links,
+.people-lead > a { font-size: 0.92rem; }
+.people-links a,
+.people-lead > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.45rem;
+  max-width: 100%;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.people-links a:hover,
+.people-lead > a:hover,
+.people-title:hover { color: var(--pku); text-decoration: underline; }
+.people-nav { margin-top: 0.95rem; gap: 0 1.6rem; font-size: 0.875rem; }
+.people-nav a { color: var(--ink-soft); }
+.people-section { --date-column: clamp(9.5rem, 19%, 11.5rem); }
+.people-section h2 { margin: 0; text-wrap: balance; }
+.people-section h3 {
+  margin: 0;
+  font-size: clamp(1.16rem, 1.8vw, 1.32rem);
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+}
+.people-section p { margin: 0; color: var(--ink-soft); line-height: 1.65; }
+.people-section h3 + p,
+.people-section p + p { margin-top: 0.24rem; }
+.people-section .people-detail {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.people-section .people-intro { margin-top: 0.7rem; }
+.people-list {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+}
+.people-row {
+  display: grid;
+  grid-template-columns: var(--date-column) minmax(0, 1fr);
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.people-row + .people-row { border-top: 1px solid var(--line); }
+.people-row:last-child { padding-bottom: 0; }
+.people-date {
+  color: var(--pku);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+.people-row p { font-size: 0.94rem; }
+.people-title { color: var(--ink); text-decoration: none; }
+.people-title::after { content: "↗"; margin-left: 0.34em; font: 0.78em var(--sans); color: var(--pku); white-space: nowrap; }
+.people-invite p { max-width: 72ch; }
+.people-invite h2 + p { margin-top: 0.8rem; }
+.people-invite .people-links { margin-top: 0.45rem; }
+.people-advisee {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.45fr);
+  gap: 1rem 2rem;
+  margin-top: 1.4rem;
+}
+.people-advisee .people-links { margin-top: 0.3rem; gap: 0 1.05rem; font-size: 0.88rem; }
+.people-advisee > div + div p + p { margin-top: 0.5rem; }
+.people-mentee { grid-template-columns: var(--date-column) minmax(0, 0.72fr) minmax(0, 1.75fr); }
+.people-committee { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.4fr); }
+.people-committee dt { font: 1.18rem/1.45 var(--serif); }
+.people-committee dd { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+
+@media (max-width: 760px) {
+  .people-advisee { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .people-mentee { grid-template-columns: var(--date-column) minmax(0, 1fr); row-gap: 0.2rem; }
+  .people-mentee > div { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .people-nav { margin-top: 0.6rem; gap: 0 1.1rem; }
+  .people-links a,
+  .people-lead > a { min-height: 44px; }
+  .people-lead { align-items: flex-start; flex-direction: column; }
+  .people-list { margin-top: 1rem; }
+  .people-row { grid-template-columns: minmax(0, 1fr); row-gap: 0.28rem; }
+  .people-mentee > div { grid-column: auto; }
+  .people-advisee { margin-top: 1rem; }
+}
+@media print {
+  .people-nav { display: none; }
+  .people-title::after { content: none; }
+}

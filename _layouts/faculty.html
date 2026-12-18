@@ -1,197 +1,107 @@
-<!doctype html>
-<html lang="en" id="top">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }}</title>
-  <meta name="description" content="{{ page.description | escape }}">
-  {% assign keywords = page.topics | where_exp: "topic", "topic.papers_only != true" %}
-  <meta name="keywords" content="{{ keywords | map: 'name' | join: ', ' | escape }}">
-  <meta name="theme-color" content="#842c36">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" type="image/png" href="{{ '/images/bicmr-favicon.png' | relative_url }}" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
-  {% assign revision = site.time | date: '%s' %}
-  <link rel="stylesheet" href="{{ '/assets/css/faculty.css' | relative_url }}?v={{ revision }}">
-  <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ revision }}"></script>
-  <script defer src="{{ '/assets/js/i18n.js' | relative_url }}?v={{ revision }}"></script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Yiping Lu",
-      "alternateName": "陆一平",
-      "url": "{{ page.url | absolute_url }}",
-      "image": "{{ '/images/profile-photo.webp' | absolute_url }}",
-      "jobTitle": "Assistant Professor",
-      "email": "mailto:yipinglu@bicmr.pku.edu.cn",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Beijing International Center for Mathematical Research, Peking University",
-        "url": "https://bicmr.pku.edu.cn/"
-      },
-      "sameAs": [
-        "https://scholar.google.com/citations?user=NmhvVBgAAAAJ",
-        "https://github.com/2prime",
-        "https://www.researchgate.net/profile/Yiping-Lu-5"
-      ]
-    }
-  </script>
-</head>
-<body>
-  <a class="skip" href="#main-content">Skip to content</a>
-  <header class="mast">
-    <div class="measure bar">
-      <a class="seal" href="{{ '/' | relative_url }}" aria-label="Home">
-        <img src="{{ '/images/pku_bicmr_logo.png' | relative_url }}" alt="Peking University and Beijing International Center for Mathematical Research" width="580" height="100">
-      </a>
-      <div class="language-switch" role="group" aria-label="Choose language" data-language-ui hidden>
-        <button type="button" data-site-lang="zh" lang="zh-CN" aria-label="切换为中文" aria-pressed="false">中文</button>
-        <button type="button" data-site-lang="en" lang="en" aria-label="Switch to English" aria-pressed="true">EN</button>
-      </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation">
-        <svg aria-hidden="true" width="23" height="22" viewBox="0 0 23 22"><path d="M1 5H22M1 11H22M1 17H22"/></svg>
-      </button>
-      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="{{ '/research/' | relative_url }}">Research</a>
-        <a href="{{ '/publications/' | relative_url }}">Publications</a>
-        <a href="{{ '/students/' | relative_url }}">Students</a>
-        <a href="{{ '/talks/' | relative_url }}">Talks</a>
-        <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
-        <a href="{{ '/blog/' | relative_url }}" data-blog-link>Blog</a>
-        <a href="{{ '/bio/' | relative_url }}">Biography</a>
-      </nav>
-    </div>
-  </header>
+---
+layout: modern
+---
+{% assign keywords = page.topics | where_exp: "topic", "topic.papers_only != true" %}
+<div class="shell home">
+  <img class="panorama" src="{{ '/assets/images/tokyo3.webp' | relative_url }}" width="2172" height="724" alt="Evangelion Unit 02 overlooking Tokyo 3 from a wooded hillside." fetchpriority="high">
 
-  <main id="main-content" class="measure spread">
-    <section class="profile" aria-labelledby="home-name">
-      <img class="portrait" src="{{ '/images/profile-photo.webp' | relative_url }}" width="640" height="640" alt="Portrait of Yiping Lu" fetchpriority="high">
-      <div class="identity">
+  <section class="introduction" aria-labelledby="home-name">
+    <div class="portrait-copy">
+      <header class="identity">
         <h1 id="home-name" translate="no"><span lang="en">Yiping Lu</span> <span lang="zh-CN">陆一平</span></h1>
-        <p class="role">Assistant Professor</p>
-        <a class="institute" href="https://bicmr.pku.edu.cn/">BICMR, Peking University</a>
-      </div>
-      <div class="coordinates">
-        <address>
-          <a href="mailto:yipinglu@bicmr.pku.edu.cn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-            yipinglu@bicmr.pku.edu.cn
-          </a>
-          <span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-            <span class="sr-only">Office:</span>78 Jingchunyuan, 78105W-1
-          </span>
-        </address>
-        <div class="profile-links">
-          <a href="https://www.overleaf.com/read/swtsssgpcwnz#b5c621" target="_blank" rel="noopener noreferrer">CV</a>
-          <a href="https://scholar.google.com/citations?user=NmhvVBgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <p><span>Assistant Professor</span><a href="https://bicmr.pku.edu.cn/">BICMR, Peking University</a></p>
+      </header>
+      <div class="personal" id="research-directions">
+        {{ content }}
+        <p>One question I keep coming back to is how to spend an extra hour of GPU time. Should we train a larger model, let a smaller one reason longer, or check its answers more carefully?</p>
+        <p>I first came to Peking University to study applied mathematics. I did my PhD at Stanford with <a href="https://web.stanford.edu/~lexing/" translate="no">Lexing Ying</a> and <a href="https://joseblanchet.com/" translate="no">Jose Blanchet</a>. I then taught at NYU’s Courant Institute and Northwestern before returning to PKU.</p>
+        <div class="home-keywords">
+          <span>Keywords</span>
+          {% for topic in keywords %}<a href="{{ '/research/' | relative_url }}#{{ topic.section }}">{{ topic.name | escape }}</a>{% endfor %}
+        </div>
+        <div class="personal-links">
+          <a href="https://www.overleaf.com/read/swtsssgpcwnz#b5c621">CV</a>
+          <a href="https://scholar.google.com/citations?user=NmhvVBgAAAAJ">Google Scholar</a>
           <a href="https://github.com/2prime" translate="no">GitHub</a>
+          <a href="{{ '/students/' | relative_url }}#join">Join the group <span aria-hidden="true">→</span></a>
         </div>
       </div>
-    </section>
-
-    <div class="column">
-      <section class="intro" id="research-directions" aria-labelledby="research-directions-title">
+    </div>
+    <div class="portrait-panel">
+      <img class="headshot" src="{{ '/images/profile-photo.webp' | relative_url }}" width="640" height="640" alt="Portrait of Yiping Lu">
+      <address class="contact-lines">
         <div>
-          <h2 id="research-directions-title"><a href="{{ '/research/' | relative_url }}">Research</a></h2>
-          {{ content }}
-          <dl class="research-keywords">
-            <dt>Keywords</dt>
-            <dd>
-              {% for topic in keywords %}
-              <span>{{ topic.name | escape }}</span>
-              {% endfor %}
-            </dd>
-          </dl>
-          <div class="group-links">
-            <a href="{{ '/students/' | relative_url }}#join" aria-label="Join the group as an undergraduate, graduate student or postdoc">Join the group <span aria-hidden="true">→</span></a>
-          </div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          <a href="mailto:yipinglu@bicmr.pku.edu.cn">yipinglu@bicmr.pku.edu.cn</a>
         </div>
-        <img class="density" src="{{ '/assets/figures/density.svg' | relative_url }}" width="350" height="212" alt="" aria-hidden="true">
-      </section>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          <span class="sr-only">Office:</span><span>78 Jingchunyuan, 78105W-1</span>
+        </div>
+      </address>
+    </div>
+  </section>
 
-      <section id="papers" class="chapter" aria-labelledby="papers-title">
-        <header class="chapter-head">
-          <h2 id="papers-title">Selected papers</h2>
-          <a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
-        </header>
+  <section id="papers" class="chapter" aria-labelledby="papers-title">
+    <header class="chapter-head">
+      <h2 id="papers-title">Selected papers</h2>
+      <div class="view-mode" role="group" aria-label="Paper view" hidden>
+        <button type="button" data-view="chart" aria-pressed="true">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2v14h14"/><circle cx="6" cy="10" r="1.2"/><circle cx="11" cy="6" r="1.2"/><circle cx="15" cy="10" r="1.2"/></svg>
+          Chart
+        </button>
+        <button type="button" data-view="list" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h2m3 0h11M1 9h2m3 0h11M1 14h2m3 0h11"/></svg>
+          List
+        </button>
+      </div>
+      <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="plot" role="group" aria-label="Papers by research area and year" hidden></div>
+    <div class="study-browser">
+      <div class="pager" hidden>
+        <button type="button" data-step="-1" aria-label="Previous paper">←</button>
+        <span class="position" aria-hidden="true"></span>
+        <button type="button" data-step="1" aria-label="Next paper">→</button>
+      </div>
+      <div class="studies">
         {% for topic in page.topics %}
-        <article class="subject" aria-labelledby="subject-{{ topic.section }}">
+        <section class="subject" aria-labelledby="subject-{{ topic.section }}">
           <h3 id="subject-{{ topic.section }}"><a href="{{ '/research/' | relative_url }}#{{ topic.section }}">{{ topic.name | escape }}</a></h3>
-          {% assign first_paper = topic.papers | first %}
-          {% include faculty-paper.html item=first_paper %}
-          {% if topic.papers.size > 1 %}
-          <details>
-            <summary aria-describedby="subject-{{ topic.section }}">
-              <span class="extra">{{ topic.papers.size | minus: 1 }} more</span>
-              <span class="less">Show less</span>
-            </summary>
-            {% for paper in topic.papers offset: 1 %}
-              {% include faculty-paper.html item=paper %}
-            {% endfor %}
-          </details>
-          {% endif %}
-        </article>
+          {% for paper in topic.papers %}
+            {% include faculty-paper.html item=paper %}
+          {% endfor %}
+        </section>
         {% endfor %}
-      </section>
-
-      {% if site.posts.size > 0 %}
-      <section id="blog" class="chapter" aria-labelledby="blog-title">
-        <header class="chapter-head">
-          <h2 id="blog-title"><span translate="no">MAGI</span> Blog</h2>
-          <a data-blog-link href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">→</span></a>
-        </header>
-        {% for post in site.posts limit: 3 %}
-        <a class="entry note" data-blog-link href="{{ post.url | relative_url }}" translate="no">
-          <span lang="{% if post.title_en %}en{% else %}{{ post.lang | default: 'en' }}{% endif %}"{% if post.title_en %} data-blog-en="{{ post.title_en | escape }}" data-blog-zh="{{ post.title | escape }}"{% endif %}>{{ post.title_en | default: post.title | escape }}</span>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-        </a>
-        {% endfor %}
-      </section>
-      {% endif %}
-
-      <section id="teaching" class="chapter" aria-labelledby="teaching-title">
-        <header class="chapter-head">
-          <h2 id="teaching-title">Teaching</h2>
-          <a href="{{ '/teaching/' | relative_url }}">All courses <span aria-hidden="true">→</span></a>
-        </header>
-        {% for course in page.courses %}
-        <a class="entry course" href="{{ course.url | relative_url }}">
-          <span>{{ course.name | escape }}</span>
-          <small>{{ course.label | escape }}</small>
-        </a>
-        {% endfor %}
-      </section>
-    </div>
-  </main>
-
-  <footer class="colophon">
-    <div class="measure">
-      <div class="institutes">
-        <div>
-          <p>Peking University</p>
-          <a href="https://bicmr.pku.edu.cn/">Beijing International Center for Mathematical Research</a>
-          <a href="https://math.pku.edu.cn/">School of Mathematical Sciences</a>
-          <a href="https://cmlr.pku.edu.cn/">Center for Machine Learning Research</a>
-        </div>
-        {% include visitor-map.html %}
-      </div>
-      <div class="end">
-        <span>© {{ 'now' | date: '%Y' }} Yiping Lu</span>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
-  </footer>
-  <script>
-    const menuButton = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('site-navigation');
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-        menuButton.click();
-        menuButton.focus();
-      }
-    });
-  </script>
-</body>
-</html>
+  </section>
+
+  {% if site.posts.size > 0 %}
+  <section id="blog" class="chapter" aria-labelledby="blog-title">
+    <header class="chapter-head">
+      <h2 id="blog-title"><span translate="no">MAGI</span> Blog</h2>
+      <a data-blog-link href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">→</span></a>
+    </header>
+    {% for post in site.posts limit: 3 %}
+    <a class="entry note" data-blog-link href="{{ post.url | relative_url }}" translate="no">
+      <span lang="{% if post.title_en %}en{% else %}{{ post.lang | default: 'en' }}{% endif %}"{% if post.title_en %} data-blog-en="{{ post.title_en | escape }}" data-blog-zh="{{ post.title | escape }}"{% endif %}>{{ post.title_en | default: post.title | escape }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+    </a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section id="teaching" class="chapter" aria-labelledby="teaching-title">
+    <header class="chapter-head">
+      <h2 id="teaching-title">Teaching</h2>
+      <a href="{{ '/teaching/' | relative_url }}">All courses <span aria-hidden="true">→</span></a>
+    </header>
+    {% for course in page.courses %}
+    <a class="entry course" href="{{ course.url | relative_url }}">
+      <span>{{ course.name | escape }}</span>
+      <small>{{ course.label | escape }}</small>
+    </a>
+    {% endfor %}
+  </section>
+</div>

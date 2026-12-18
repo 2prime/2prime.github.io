@@ -1,0 +1,91 @@
+/* A shared reading width and masthead for the academic site. */
+:root { --max: 980px; }
+html { scroll-padding-top: 88px; }
+.site-header { border-top: 0; }
+.header-inner { min-height: 68px; gap: clamp(1rem, 2.4vw, 2rem); }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: .55rem;
+  color: var(--ink);
+  font: 1.48rem/1.1 var(--serif);
+  letter-spacing: -.032em;
+  text-decoration: none;
+}
+.wordmark svg { color: var(--pku); }
+.wordmark:hover { color: var(--pku); }
+html[lang=zh-CN] .wordmark { letter-spacing: .07em; font-size: 1.32rem; }
+.site-nav a { font-size: .9rem; }
+.language-switch { gap: .12rem; padding: 0; border: 0; }
+.language-switch button { padding: .3rem; min-width: 34px; color: var(--muted); }
+.language-switch button[aria-pressed=true] { background: none; box-shadow: none; font-weight: 700; }
+.language-switch button + button { position: relative; }
+.language-switch button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: .85rem;
+  border-left: 1px solid var(--line-strong);
+}
+.page-intro { padding: clamp(1.6rem,4vw,2.65rem) 0 1.45rem; border-bottom: 0; }
+.page-intro > .shell { padding-bottom: 1.35rem; border-bottom: 1px solid var(--line-strong); }
+.page-intro h1 { font-size: clamp(2.1rem,4vw,2.7rem); }
+.section { padding: 2rem 0; }
+.page-intro + .section { padding-top: 0; }
+.missing { min-height: 55vh; padding-block: 5rem; }
+.missing > span { color: var(--pku); }
+.missing h1 { margin: .6rem 0 1.8rem; }
+.site-footer { background: var(--cloud); padding-block: 2rem 1.25rem; }
+.footer-grid { grid-template-columns: 1.4fr 1fr 250px; gap: 2rem; }
+.footer-grid .footer-mark { width: min(100%,230px); margin-bottom: .95rem; }
+.footer-mark img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.footer-grid .footer-name { margin-bottom: .95rem; }
+.footer-grid .footer-visitor { margin: 0; }
+.footer-grid .footer-label { text-transform: none; letter-spacing: 0; font-size: .84rem; }
+.footer-bottom a { color: var(--ink-soft); text-decoration: none; }
+.footer-bottom a:hover { color: var(--pku); }
+.publication-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .55rem; }
+.publication-heading a { font-size: .92rem; text-decoration: none; }
+.publication-heading a:hover { text-decoration: underline; }
+.publication-tools { gap: .85rem 2rem; margin-bottom: 1.25rem; }
+.publication-search { min-height: 40px; padding: .45rem .7rem; border-color: var(--line); border-radius: 4px; }
+.filter-row { gap: .15rem 1.25rem; }
+.filter-button { border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: .3rem 0; font-size: .87rem; }
+.filter-button[aria-pressed=true] { color: var(--pku); background: none; }
+.paper-list { border-color: var(--line); }
+.paper-figure { border: none; padding: .1rem; }
+.paper-figure img { mix-blend-mode: multiply; }
+.paper-figure:hover { background: var(--cloud); }
+.paper h3 { font-size: clamp(1.2rem,2.15vw,1.38rem); }
+.paper-note { color: var(--ink-soft); font-size: .94rem; }
+.paper-authors { color: var(--muted); font-size: .86rem; }
+.course-hero { padding-block: 2.1rem; }
+.course-hero h1 { font-size: clamp(2rem,4vw,2.7rem); }
+.course-section { padding-top: 2rem; }
+.course-toc a { font-size: .87rem; }
+.course-content { color: var(--ink); }
+.course-content a { text-decoration-thickness: 1px; }
+@media (min-width: 1021px) {
+  .site-nav { gap: clamp(1.05rem,1.85vw,1.5rem); }
+}
+@media (max-width: 900px) {
+  .header-inner { min-height: 60px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .footer-grid > div:first-child { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .wordmark { gap: .35rem; font-size: 1.28rem; }
+  .wordmark svg { width: 30px; }
+  .header-inner { gap: .3rem; }
+  .page-intro { padding-bottom: 1rem; }
+  .page-intro > .shell { padding-bottom: 1rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: row; }
+  .filter-row { column-gap: 1rem; }
+  .publication-search { font-size: 1rem; }
+  .paper { padding: 1.25rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .site-header, .site-footer { display: none; } }
+.page-research .page-intro, .page-talks .page-intro, .page-teaching .page-intro { padding-bottom: 0; }
