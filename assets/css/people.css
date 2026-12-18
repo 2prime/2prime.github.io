@@ -185,3 +185,47 @@
   .people-nav { display: none; }
   .people-title::after { content: none; }
 }
+
+/* Recruiting panel: a short invitation and one clear point of contact. */
+.page-students #join { scroll-margin-top: .85rem; }
+.page-students .people-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.1rem, 3vw, 1.85rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.people-invite .invite-copy h2 + p { margin-top: .55rem; }
+.people-invite .invite-copy p + p { margin-top: .35rem; }
+.people-invite .invite-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  min-width: 0;
+}
+.people-invite .invite-button {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .42rem .85rem;
+  border: 1px solid var(--pku);
+  border-radius: 5px;
+  color: var(--pku-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+.people-invite .invite-button:hover { background: #fbf6f6; }
+.people-invite .invite-address {
+  color: var(--muted);
+  font-size: .83rem;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (max-width: 660px) {
+  .page-students .people-invite { grid-template-columns: minmax(0, 1fr); }
+}
