@@ -3,8 +3,8 @@
   --ink: #292a28;
   --ink-soft: #4f5551;
   --muted: #696b65;
-  --paper: #fcfbf8;
-  --cloud: #f3f1ec;
+  --paper: #fff;
+  --cloud: #fff;
   --line: #dedcd5;
   --line-strong: #babbb2;
   --pku: #842c36;
@@ -543,7 +543,7 @@ p { margin-bottom: 1rem; }
   align-items: start;
   padding: 1.6rem 1.8rem;
   color: var(--ink);
-  background: #f4efeb;
+  background: var(--paper);
   border-left: 2px solid var(--pku);
 }
 .join-panel h2 { margin-bottom: 0.85rem; }
@@ -597,7 +597,7 @@ p { margin-bottom: 1rem; }
 .site-footer {
   padding: 2.5rem max(2rem, calc((100% - var(--max)) / 2)) 1.5rem;
   color: var(--ink-soft);
-  background: #f2f0e9;
+  background: var(--paper);
   border-top: 1px solid var(--line);
 }
 .footer-grid { display: grid; grid-template-columns: 1.1fr 1fr 0.95fr; gap: 2.5rem; padding-bottom: 1.75rem; }
@@ -733,3 +733,23 @@ p { margin-bottom: 1rem; }
   .section, .page-intro { padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .project-card, .paper, .timeline-item, .student-paper-row { break-inside: avoid; }
 }
+
+/* Small decorative endplates, outside the reading column. */
+.page-endplate {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .85rem;
+  margin-block: .75rem 1.65rem;
+  color: #696873;
+  pointer-events: none;
+}
+.page-endplate::before {
+  content: "";
+  width: clamp(2rem, 10vw, 5.5rem);
+  height: 1px;
+  background: var(--line);
+}
+.page-endplate svg { width: clamp(4.7rem, 10vw, 7.25rem); height: auto; }
+.page-endplate .plate-accent { color: var(--pku); }
+@media print { .page-endplate { display: none; } }
