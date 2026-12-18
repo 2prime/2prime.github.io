@@ -5,9 +5,9 @@
 .panorama {
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 1;
+  aspect-ratio: 3.8 / 1;
   object-fit: cover;
-  object-position: center 53%;
+  object-position: center 78%;
   border-radius: 4px;
 }
 .introduction {
@@ -89,7 +89,7 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
   .identity p a { display: block; }
   .identity p span::after { content: none; }
   .personal { font-size: .96rem; }
-  .panorama { aspect-ratio: 4 / 1; }
+  .panorama { aspect-ratio: 3.4 / 1; }
   .chapter-head { column-gap: 1rem; }
 }
 @media (max-width: 680px) {
