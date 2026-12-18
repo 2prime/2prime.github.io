@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
-  <meta name="keywords" content="{{ page.keywords | join: ', ' | escape }}">
+  <meta name="keywords" content="{{ page.topics | map: 'name' | join: ', ' | escape }}">
   <meta name="theme-color" content="#842c36">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" href="{{ '/images/bicmr-favicon.png' | relative_url }}" sizes="48x48">
@@ -98,8 +98,8 @@
           <dl class="research-keywords">
             <dt>Keywords</dt>
             <dd>
-              {% for keyword in page.keywords %}
-              <span>{{ keyword | escape }}</span>
+              {% for topic in page.topics %}
+              <span>{{ topic.name | escape }}</span>
               {% endfor %}
             </dd>
           </dl>

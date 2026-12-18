@@ -4,14 +4,13 @@ permalink: /
 title: "Yiping Lu"
 nav_key: home
 description: "Yiping Lu, tenure-track Assistant Professor at BICMR, Peking University. Scaling laws for generative AI, reasoning algorithms and physical AI."
-keywords: ["GenAI", "Scaling laws", "Reasoning", "Physical AI"]
 redirect_from:
   - /about/
   - /about.html
 
 # Each topic starts with the paper visitors see before expanding the list.
 topics:
-  - name: "Neural network optimization"
+  - name: "GenAI Scaling Laws"
     section: optimization
     papers:
       - title: "On the Width Scaling of Neural Optimizers Under Matrix Operator Norms I"
@@ -23,17 +22,29 @@ topics:
       - title: "An Unconstrained Layer Peeled Perspective on Neural Collapse"
         url: "https://arxiv.org/abs/2110.02796"
         venue: "ICLR 2022"
-  - name: "Inference and sampling"
-    section: inference
+      - title: "A Mean Field Analysis of Deep ResNet and Beyond"
+        url: "https://proceedings.mlr.press/v119/lu20b.html"
+        venue: "ICML 2020"
+      - title: "You Only Propagate Once (YOPO)"
+        url: "https://arxiv.org/abs/1905.00877"
+        venue: "NeurIPS 2019"
+      - title: "Beyond Finite Layer Neural Networks"
+        url: "https://proceedings.mlr.press/v80/lu18d.html"
+        venue: "ICML 2018"
+  - name: "Reasoning"
+    section: reasoning
     papers:
+      - title: "On the Power of Approximate Reward Models for Inference Time Scaling"
+        url: "https://arxiv.org/abs/2602.01381"
+        venue: "ICML 2026"
       - title: "URGE"
         url: "https://arxiv.org/abs/2605.17850"
         venue: "ICML 2026"
         subtitle: "Sequential Monte Carlo for Diffusion Models"
-      - title: "On the Power of Approximate Reward Models for Inference Time Scaling"
-        url: "https://arxiv.org/abs/2602.01381"
-        venue: "ICML 2026"
-  - name: "Scientific machine learning"
+      - title: "An AI Assisted Solution to the Signed BAR Conjecture"
+        url: "https://arxiv.org/abs/2607.03639"
+        venue: "2026"
+  - name: "Physical AI"
     section: sciml
     papers:
       - title: "Simulation Calibrated Scientific Machine Learning"
@@ -51,24 +62,6 @@ topics:
       - title: "Minimax Optimal Kernel Operator Learning via Multilevel Training"
         url: "https://arxiv.org/abs/2209.14430"
         venue: "ICLR 2023 Spotlight"
-  - name: "AI and mathematical reasoning"
-    section: reasoning
-    papers:
-      - title: "An AI Assisted Solution to the Signed BAR Conjecture"
-        url: "https://arxiv.org/abs/2607.03639"
-        venue: "2026"
-  - name: "Differential equations and deep learning"
-    section: differential-equations
-    papers:
-      - title: "Beyond Finite Layer Neural Networks"
-        url: "https://proceedings.mlr.press/v80/lu18d.html"
-        venue: "ICML 2018"
-      - title: "You Only Propagate Once (YOPO)"
-        url: "https://arxiv.org/abs/1905.00877"
-        venue: "NeurIPS 2019"
-      - title: "A Mean Field Analysis of Deep ResNet and Beyond"
-        url: "https://proceedings.mlr.press/v119/lu20b.html"
-        venue: "ICML 2020"
 
 courses:
   - name: "Seminar on Machine Learning Theory and Algorithms"
