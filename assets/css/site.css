@@ -733,23 +733,3 @@ p { margin-bottom: 1rem; }
   .section, .page-intro { padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .project-card, .paper, .timeline-item, .student-paper-row { break-inside: avoid; }
 }
-
-/* Small decorative endplates, outside the reading column. */
-.page-endplate {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: .85rem;
-  margin-block: .75rem 1.65rem;
-  color: #696873;
-  pointer-events: none;
-}
-.page-endplate::before {
-  content: "";
-  width: clamp(2rem, 10vw, 5.5rem);
-  height: 1px;
-  background: var(--line);
-}
-.page-endplate svg { width: clamp(4.7rem, 10vw, 7.25rem); height: auto; }
-.page-endplate .plate-accent { color: var(--pku); }
-@media print { .page-endplate { display: none; } }
