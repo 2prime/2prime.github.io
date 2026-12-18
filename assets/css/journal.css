@@ -89,7 +89,7 @@ html { scroll-padding-top: 88px; }
   /* Inline, nonbreaking space keeps the picture with the last word without
      changing heading text, anchor targets, line height or generated outlines. */
   main :is(h2, .course-content > h1):not(#diagram-title)::after {
-    --size: clamp(1.875rem, 3.4vw, 2.5rem);
+    --size: clamp(2.25rem, 4.08vw, 3rem);
     content: "\00a0";
     font-size: 0;
     letter-spacing: 0;
