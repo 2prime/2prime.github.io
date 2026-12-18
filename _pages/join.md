@@ -18,12 +18,17 @@ description: "Current students, supervised undergraduate researchers, thesis com
   </div>
 </header>
 
-<section class="section" id="join">
+<section class="section" id="join" aria-labelledby="join-heading">
   <div class="shell people-section people-invite">
-    <h2>Join the group</h2>
-    <p>I’m recruiting undergraduates, graduate students and postdocs.</p>
-    <p>Send me a short email about your background, your research interests and one question you would like to explore.</p>
-    <div class="people-links"><a href="mailto:yipinglu@bicmr.pku.edu.cn">yipinglu@bicmr.pku.edu.cn</a></div>
+    <div class="invite-copy">
+      <h2 id="join-heading">Join the group</h2>
+      <p>I’m recruiting undergraduates, graduate students and postdocs.</p>
+      <p>Send me a short email about your background, your research interests and one question you would like to explore.</p>
+    </div>
+    <div class="invite-contact">
+      <a class="invite-button" href="mailto:yipinglu@bicmr.pku.edu.cn">Email about joining <span aria-hidden="true">↗</span></a>
+      <span class="invite-address" translate="no">yipinglu@bicmr.pku.edu.cn</span>
+    </div>
   </div>
 </section>
 
