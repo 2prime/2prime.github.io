@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
-  <meta name="keywords" content="{{ page.topics | map: 'name' | join: ', ' | escape }}">
+  {% assign keywords = page.topics | where_exp: "topic", "topic.papers_only != true" %}
+  <meta name="keywords" content="{{ keywords | map: 'name' | join: ', ' | escape }}">
   <meta name="theme-color" content="#842c36">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/png" href="{{ '/images/bicmr-favicon.png' | relative_url }}" sizes="48x48">
@@ -98,7 +99,7 @@
           <dl class="research-keywords">
             <dt>Keywords</dt>
             <dd>
-              {% for topic in page.topics %}
+              {% for topic in keywords %}
               <span>{{ topic.name | escape }}</span>
               {% endfor %}
             </dd>
