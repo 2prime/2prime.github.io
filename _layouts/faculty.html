@@ -49,8 +49,8 @@ layout: modern
       {% for topic in page.topics %}
       <button type="button" class="area-dial" data-area="{{ topic.section }}" aria-controls="subject-{{ topic.section }}" aria-expanded="false">
         <span class="area-name">{{ topic.name | escape }}</span>
-        <span class="area-count">{{ topic.papers.size }} papers</span>
-        {% include area-art.html area=topic.section %}
+        <span class="area-action"><span class="area-expand">View papers</span><span class="area-collapse">Hide papers</span></span>
+        <span class="area-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 6 4 4 4-4"/></svg></span>
       </button>
       {% endfor %}
     </div>
