@@ -1,4 +1,4 @@
-/* Small, decorative chapter illustrations. The home panorama is independent. */
+/* The home panorama is independent of the inner page illustrations. */
 .page-research     { --scene: url("../images/chapters/hyrule.webp"); }
 .page-publications { --scene: url("../images/chapters/study.webp"); }
 .page-students     { --scene: url("../images/chapters/hunters.webp"); }
@@ -9,20 +9,20 @@
 .page-error, .seminar-note, #main { --scene: url("../images/chapters/sword.webp"); }
 
 @media screen {
-  /* The artwork owns a grid cell, so headings and links can wrap freely. */
-  body:not(.page-blog) .page-intro {
-    padding-top: clamp(1.1rem, 2.8vw, 1.95rem);
-  }
+  /* Give the illustration its own column and use the existing white margins. */
+  body:not(.page-blog) .page-intro { padding-top: 1.1rem; }
+  .page-research, .page-publications { --art-width: 50%; }
+  .page-talks { --art-width: 42%; }
   body:not(.page-blog) .page-intro > .shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) min(31%, 18rem);
-    gap: .3rem 1.25rem;
+    grid-template-columns: minmax(0, 1fr) var(--art-width, 47%);
+    gap: .35rem 1.5rem;
     align-items: center;
-    padding-bottom: 1rem;
+    padding-bottom: .8rem;
   }
   body:not(.page-blog) .page-intro > .shell > :is(h1, .people-lead) { align-self: end; }
   .page-intro > .shell > :is(nav, a) { justify-self: start; align-self: start; }
-  .page-intro .people-lead { justify-content: flex-start; gap: .25rem 2rem; }
+  .page-intro .people-lead { justify-content: flex-start; gap: .25rem 1.5rem; }
   .page-intro .people-nav { margin-top: 0; }
   body:not(.page-blog) .page-intro > .shell::after {
     content: "";
@@ -33,10 +33,25 @@
     background: var(--scene) center / contain no-repeat;
     pointer-events: none;
   }
-  .page-talks .lecture-index::after { max-width: 14.5rem; }
 
-  /* A smaller illustration next to the blog masthead and inner reading links. */
-  .edition-lead h1::before,
+  /* Keep longer English link groups balanced alongside the picture. */
+  @media (min-width: 961px) {
+    .page-intro:lang(en) nav:has(> a:nth-child(4)) {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 0 1.5rem;
+    }
+    .page-intro:lang(en) .people-nav a { min-height: 2.1rem; }
+  }
+
+  /* Keep the MAGI category map in its original column. */
+  .edition-lead h1 {
+    display: flex;
+    align-items: center;
+    gap: .22em;
+    white-space: nowrap;
+  }
+  .edition-lead h1::after,
   .page-blog .page-intro:not(.edition-intro) > .shell::before,
   .course-hero > .shell::before,
   .seminar-note header::before,
@@ -44,30 +59,34 @@
   #main .page__title::before {
     content: "";
     float: right;
-    width: min(36%, 12rem);
+    width: min(46%, 21rem);
     aspect-ratio: 3;
     margin-left: .8rem;
     background: var(--scene) center / contain no-repeat;
     pointer-events: none;
   }
-  .edition-lead h1::before { width: min(39%, 11rem); }
-  .edition-lead h1 { display: flow-root; }
-  .edition-name, .course-hero-grid, .seminar-note h1, .edition-post h1 { clear: both; }
-  .edition-post-nav { align-items: center; min-height: 3.6rem; }
-  .course-back, .seminar-note header > a { display: inline-flex; align-items: center; min-height: 3.4rem; }
-  .course-back { margin-bottom: 1.25rem; }
-  .missing::before { width: min(45%, 18rem); }
+  .edition-lead h1::after { width: min(55%, 19rem); margin-left: auto; }
+  .page-blog .page-intro:not(.edition-intro), .course-hero { padding-top: 1.1rem; }
+  .course-hero-grid, .seminar-note h1, .edition-post h1, .page-blog .blog-intro { clear: both; }
+  .edition-post-nav { align-items: center; min-height: clamp(4rem, 14vw, 7rem); }
+  .course-back, .seminar-note header > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: clamp(4rem, 14vw, 7rem);
+    max-width: calc(54% - 1rem);
+  }
+  .course-back { margin-bottom: .75rem; }
+  .missing::before { width: 50%; }
+  #main .page__title { display: flow-root; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
+    /* Links take the full row below the heading on narrower screens. */
     body:not(.page-blog) .page-intro > .shell {
-      grid-template-columns: minmax(0, 1fr) min(39%, 13rem);
-      gap: .45rem .85rem;
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, var(--mobile-art, min(54%, 22rem)));
+      gap: .45rem .75rem;
       padding-bottom: .75rem;
     }
-    body:not(.page-blog) .page-intro > .shell::after {
-      grid-row: 1;
-      max-width: 13rem;
-    }
+    body:not(.page-blog) .page-intro > .shell::after { grid-row: 1; }
     body:not(.page-blog) .page-intro > .shell > h1 { align-self: center; }
     .page-intro .people-lead { display: contents; }
     .page-intro .people-lead h1 { align-self: center; }
@@ -76,12 +95,15 @@
     .page-intro :is(.people-nav, .lecture-index nav) { gap: .05rem 1.1rem; }
     .page-intro .people-links a { min-height: 2.2rem; }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 540px) {
     .page-intro:not(.edition-post) .shell h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); }
+    body { --mobile-art: 50%; }
+    .page-publications:lang(en) { --mobile-art: 43%; }
+    .page-publications:lang(en) .page-intro .shell h1 { font-size: clamp(1.55rem, 7.2vw, 2.1rem); }
+    body:lang(zh) { --mobile-art: 60%; }
+    .page-bio:lang(zh) { --mobile-art: 55%; }
     .page-intro .lecture-index nav a { padding-block: .32rem; }
     .page-intro .people-links { font-size: .84rem; }
     .page-intro :is(.people-nav, .lecture-index nav) { gap: .05rem .95rem; }
-    .edition-lead h1::before { width: 35%; }
-    .seminar-note header > a { max-width: 58%; }
   }
 }
