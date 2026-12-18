@@ -1,4 +1,9 @@
 {
   "We use applied probability, stochastic simulation, and computational mathematics to accelerate and improve generative AI algorithms.": "我们运用应用概率、随机模拟与计算数学，研究如何加速并改进生成式人工智能算法。",
-  "Personal homepage": "个人主页"
+  "Personal homepage": "个人主页",
+  "PhD students": "博士生",
+  "View papers": "查看论文",
+  "Hide papers": "收起论文",
+  "Applied probability, statistical learning and sequential Monte Carlo": "应用概率、统计学习与序贯蒙特卡洛",
+  "For the Gibbs algorithm, summing the symmetrized KL information for individual samples asymptotically recovers the value for the full dataset.": "对吉布斯算法，单个样本的对称 KL 信息量之和与整个训练集的对称 KL 信息量渐近等价。"
 }

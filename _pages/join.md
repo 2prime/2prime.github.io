@@ -11,7 +11,7 @@ description: "Current students, supervised undergraduate researchers, thesis com
     <h1>Students</h1>
     <nav class="people-links people-nav" aria-label="Students page sections">
       <a href="#join">Join the group</a>
-      <a href="#doctoral">PhD student</a>
+      <a href="#doctoral">PhD students</a>
       <a href="#undergraduates">Undergraduate researchers</a>
       <a href="#committees">Thesis committees</a>
     </nav>
@@ -29,52 +29,59 @@ description: "Current students, supervised undergraduate researchers, thesis com
 
 <section class="section" id="doctoral">
   <div class="shell people-section">
-    <h2>PhD student</h2>
-    <div class="people-advisee">
-      <div>
-        <h3 translate="no">Youheng Zhu</h3>
-        <p>Northwestern University</p>
-        <p class="people-detail">Since September 2025</p>
-        <div class="people-links">
-          <a href="https://zhuyouheng.github.io/" target="_blank" rel="noopener noreferrer">Personal homepage</a>
-          <a href="https://scholar.google.com/citations?user=wJdhKGoAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        </div>
-      </div>
-      <div>
-        <p>We use applied probability, stochastic simulation and computational mathematics to make generative models faster and more accurate.</p>
-        <p>How much does extra computation improve reasoning? We study this question using sequential Monte Carlo.</p>
-      </div>
+    <h2>PhD students</h2>
+    <div class="doctoral-directory">
+      {% for student in site.data.doctoral_students %}
+      <article class="doctoral-card" id="{{ student.id | escape }}" aria-labelledby="name-{{ student.id | escape }}">
+        <header class="doctoral-profile">
+          <div class="doctoral-mark" aria-hidden="true" translate="no">
+            <span>{{ student.initials | escape }}</span>
+            <svg viewBox="0 0 112 48" fill="none" stroke="currentColor" stroke-linecap="round" focusable="false">
+              <path opacity=".44" d="M0 10C22 4 33 48 63 27S86 6 112 13M0 4C29 2 42 55 72 28S101 13 112 15M0 22C24 9 52 55 83 28S105 24 112 19"/>
+              <path stroke-width="1.6" d="M0 19C18 10 42 38 60 22S84 1 112 7"/>
+              <circle cx="60" cy="22" r="2.7" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="doctoral-identity">
+            <h3 id="name-{{ student.id | escape }}" translate="no">{{ student.name | escape }}</h3>
+            <p class="doctoral-affiliation">
+              <span>{{ student.institution | escape }} <span translate="no">{{ student.department | escape }}</span></span>
+              <span>{{ student.since | escape }}</span>
+            </p>
+          </div>
+          <p class="doctoral-interests">{{ student.interests | escape }}</p>
+          <div class="people-links">
+            {% if student.homepage %}<a href="{{ student.homepage | escape }}" target="_blank" rel="noopener noreferrer">Personal homepage <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if student.scholar %}<a href="{{ student.scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </header>
+        {% if student.papers.size > 0 %}
+        <details class="doctoral-papers">
+          <summary>
+            <span class="show-papers">View papers</span><span class="hide-papers">Hide papers</span>
+            <span class="paper-count">({{ student.papers.size }})</span>
+            <span class="sr-only" translate="no">{{ student.name | escape }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </summary>
+          <ul class="people-list" aria-label="Research papers">
+            {% for paper in student.papers %}
+            <li class="people-row">
+              <span class="people-date" translate="no">{{ paper.venue | escape }}</span>
+              <div>
+                <h4 lang="en" translate="no"><a class="people-title" href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h4>
+                <p class="people-detail" translate="no">{{ paper.authors | escape }}</p>
+                <p>{{ paper.summary | escape }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+      </article>
+      {% endfor %}
     </div>
-    <ul class="people-list" aria-label="Research papers">
-      <li class="people-row">
-        <span class="people-date" translate="no">AISTATS 2026</span>
-        <div>
-          <h3><a class="people-title" href="https://arxiv.org/abs/2603.03191" aria-label="Read A Covering Framework for Offline POMDPs Learning using Belief Space Metric">Offline POMDP Learning</a></h3>
-          <p>A covering of the belief space helps evaluate a new policy from past data, even over long horizons or with long memory.</p>
-        </div>
-      </li>
-      <li class="people-row">
-        <span class="people-date" translate="no">ICML 2026</span>
-        <div>
-          <h3><a class="people-title" href="https://arxiv.org/abs/2602.01381" aria-label="Read On the Power of Approximate Reward Models for Inference Time Scaling">LLM Reasoning Theory</a></h3>
-          <p>We show when approximate rewards let sequential Monte Carlo reduce the cost of reasoning.</p>
-        </div>
-      </li>
-      <li class="people-row">
-        <span class="people-date">AI for Mathematics</span>
-        <div>
-          <h3><a class="people-title" href="https://arxiv.org/abs/2607.03639" aria-label="Read An AI Assisted Solution to the Signed BAR Conjecture">Stochastic Networks and the Signed BAR Conjecture</a></h3>
-          <p>AI guided the search for an algebraic proof of uniqueness and an obstruction to extending it.</p>
-        </div>
-      </li>
-      <li class="people-row">
-        <span class="people-date">High Dimensional Probability</span>
-        <div>
-          <h3><a class="people-title" href="https://arxiv.org/abs/2607.09547" aria-label="Read High Dimensional Interpolators Can Be Fragile">Large Deviations and Heavy Tail Fragility</a></h3>
-          <p>Large deviations reveal when an interpolator with small average error can still make extreme errors.</p>
-        </div>
-      </li>
-    </ul>
   </div>
 </section>
 

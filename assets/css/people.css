@@ -71,21 +71,103 @@
 .people-invite p { max-width: 72ch; }
 .people-invite h2 + p { margin-top: 0.8rem; }
 .people-invite .people-links { margin-top: 0.45rem; }
-.people-advisee {
+.doctoral-directory {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.45fr);
-  gap: 1rem 2rem;
-  margin-top: 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  margin-top: 1.25rem;
 }
-.people-advisee .people-links { margin-top: 0.3rem; gap: 0 1.05rem; font-size: 0.88rem; }
-.people-advisee > div + div p + p { margin-top: 0.5rem; }
+.doctoral-card {
+  --inset: clamp(1.35rem, 3vw, 1.85rem);
+  position: relative;
+  padding: var(--inset);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scroll-margin-top: 1rem;
+}
+.doctoral-profile {
+  display: grid;
+  grid-template-columns: 7rem minmax(0,1fr);
+  grid-template-rows: auto auto auto;
+  gap: .42rem clamp(1.45rem, 3.1vw, 2.1rem);
+  align-items: center;
+}
+.doctoral-mark {
+  grid-row: 1 / 4;
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  color: var(--pku);
+  background: color-mix(in srgb, var(--pku) 4%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--pku) 45%, var(--paper));
+  border-radius: 50%;
+  overflow: hidden;
+  font: 2.27rem/1 var(--serif);
+  letter-spacing: -.045em;
+}
+.doctoral-mark span { margin-bottom: 14%; }
+.doctoral-mark svg { position: absolute; bottom: 0; left: 0; width: 100%; }
+.doctoral-identity { padding-right: 11.25rem; }
+.doctoral-identity h3 { font: 400 clamp(1.6rem,3.2vw,1.96rem)/1.14 var(--serif); }
+.doctoral-affiliation { display: flex; flex-wrap: wrap; align-items: baseline; gap: .06rem .8rem; font-size: .94rem; }
+.doctoral-affiliation > span + span { color: var(--muted); font-size: .84rem; }
+.doctoral-profile .doctoral-interests { color: var(--green); font-size: .96rem; }
+.doctoral-profile .people-links { gap: .1rem 1.35rem; font-size: .88rem; }
+.doctoral-profile .people-links a { min-height: 1.85rem; gap: .32rem; align-items: center; }
+.doctoral-profile .people-links a span { font-size: .8rem; }
+.doctoral-papers summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  position: absolute;
+  right: var(--inset);
+  top: var(--inset);
+  min-height: 44px;
+  padding: .55rem 1rem;
+  color: var(--paper);
+  background: var(--pku);
+  border-radius: 6px;
+  font: 500 .88rem/1.4 var(--sans);
+  list-style: none;
+  cursor: pointer;
+}
+.doctoral-papers summary::-webkit-details-marker { display: none; }
+.doctoral-papers summary:hover { background: var(--pku-deep); }
+.doctoral-papers summary svg { margin-left: .35rem; }
+.doctoral-papers .paper-count { font-variant-numeric: tabular-nums; }
+.doctoral-papers:not([open]) .hide-papers, .doctoral-papers[open] .show-papers { display: none; }
+.doctoral-papers[open] summary svg { transform: rotate(180deg); }
+.doctoral-papers .people-list { --date-column: 7rem; margin-top: 1.3rem; border-color: var(--line); }
+.doctoral-papers .people-row { column-gap: clamp(1.45rem, 3.1vw, 2.1rem); padding-block: 1.25rem; }
+.doctoral-papers .people-row:last-child { padding-bottom: 0; }
+.doctoral-papers h4 { margin: 0; font: 400 1.18rem/1.35 var(--serif); text-wrap: pretty; }
+.doctoral-papers .people-detail { margin-top: .28rem; font-size: .83rem; }
+@media (max-width: 760px) {
+  .doctoral-card { --inset: 1.15rem; }
+  .doctoral-profile { grid-template-columns: 4.5rem minmax(0,1fr); gap: .65rem 1rem; }
+  .doctoral-identity { padding-right: 0; }
+  .doctoral-mark { grid-row: 1; font-size: 1.52rem; }
+  .doctoral-profile .doctoral-interests, .doctoral-profile .people-links { grid-column: 1 / -1; }
+  .doctoral-affiliation { font-size: .86rem; }
+  .doctoral-profile .people-links { gap: .2rem 1.1rem; }
+  .doctoral-profile .people-links a { min-height: 2.2rem; }
+  .doctoral-papers summary { display: flex; position: static; margin-top: .85rem; }
+  .doctoral-papers .people-row { column-gap: 1rem; }
+}
+@media print {
+  .doctoral-papers summary { display: none; }
+  .doctoral-papers::details-content { content-visibility: visible; }
+}
 .people-mentee { grid-template-columns: var(--date-column) minmax(0, 0.72fr) minmax(0, 1.75fr); }
 .people-committee { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.4fr); }
 .people-committee dt { font: 1.18rem/1.45 var(--serif); }
 .people-committee dd { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
 
 @media (max-width: 760px) {
-  .people-advisee { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .people-mentee { grid-template-columns: var(--date-column) minmax(0, 1fr); row-gap: 0.2rem; }
   .people-mentee > div { grid-column: 2; }
 }
@@ -97,7 +179,6 @@
   .people-list { margin-top: 1rem; }
   .people-row { grid-template-columns: minmax(0, 1fr); row-gap: 0.28rem; }
   .people-mentee > div { grid-column: auto; }
-  .people-advisee { margin-top: 1rem; }
 }
 @media print {
   .people-nav { display: none; }

@@ -1,0 +1,40 @@
+- id: youheng-zhu
+  name: Youheng Zhu
+  initials: YZ
+  institution: Northwestern University
+  department: IEMS
+  since: Since September 2025
+  interests: Applied probability, statistical learning and sequential Monte Carlo
+  homepage: https://zhuyouheng.github.io/
+  scholar: https://scholar.google.com/citations?user=wJdhKGoAAAAJ
+  papers:
+    - title: "Stein Guidance without Gradients: Discretization Uniform Diffusion Inference Time Scaling beyond Particle SMC"
+      venue: arXiv 2026
+      authors: Youheng Zhu, Chenyang Wang, Minshuo Chen, Yiping Lu
+      url: https://arxiv.org/abs/2611.28654
+      summary: Stein Guidance steers diffusion with as few as two value queries per step and corrects bias over the full path.
+    - title: "High-Dimensional Interpolators Can Be Fragile: Heavy Tails and High-Dimensional Large Deviations"
+      venue: arXiv 2026
+      authors: Youheng Zhu, Yiping Lu
+      url: https://arxiv.org/abs/2607.09547
+      summary: Large deviations reveal when an interpolator with small average error can still make extreme errors.
+    - title: "An AI-Assisted Solution to the Signed BAR Conjecture: Uniqueness in the Harrison–Reiman Class and a Completely-𝒮 Class Obstruction"
+      venue: arXiv 2026
+      authors: Yiping Lu, Youheng Zhu
+      url: https://arxiv.org/abs/2607.03639
+      summary: AI guided the search for an algebraic proof of uniqueness and an obstruction to extending it.
+    - title: "A Covering Framework for Offline POMDPs Learning using Belief Space Metric"
+      venue: AISTATS 2026
+      authors: Youheng Zhu, Yiping Lu
+      url: https://arxiv.org/abs/2603.03191
+      summary: A covering of the belief space helps evaluate a new policy from past data, even over long horizons or with long memory.
+    - title: "On the Power of (Approximate) Reward Models for Inference-Time Scaling"
+      venue: ICML 2026
+      authors: Youheng Zhu, Yiping Lu
+      url: https://arxiv.org/abs/2602.01381
+      summary: We show when approximate rewards let sequential Monte Carlo reduce the cost of reasoning.
+    - title: "Information-theoretic Analysis of the Gibbs Algorithm: An Individual Sample Approach"
+      venue: ITW 2024
+      authors: Youheng Zhu, Yuheng Bu
+      url: https://arxiv.org/abs/2410.12623
+      summary: For the Gibbs algorithm, summing the symmetrized KL information for individual samples asymptotically recovers the value for the full dataset.
