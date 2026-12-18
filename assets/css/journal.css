@@ -110,64 +110,82 @@ html { scroll-padding-top: 88px; }
     .page-talks #overview-title:lang(zh) { font-size: 1.48rem; }
   }
 
-  #papers-title, .paper[data-pokemon="Pikachu"] { --companion:   0% 0%; }
-  #blog-title, .paper[data-pokemon="Porygon"] { --companion:  25% 0%; }
-  #teaching-title, .paper[data-pokemon="Rowlet"] { --companion:  50% 0%; }
+  #papers-title { --companion:   0% 0%; } /* Pikachu */
+  #blog-title { --companion:  25% 0%; } /* Porygon */
+  #teaching-title { --companion:  50% 0%; } /* Rowlet */
 
-  #scaling-title, .paper[data-pokemon="Bulbasaur"] { --companion:  75%  0%; }
-  #reasoning-title, .paper[data-pokemon="Psyduck"] { --companion: 100%  0%; }
-  #physical-title, .paper[data-pokemon="Magnemite"] { --companion:   0% 25%; }
-  #depth-title, .paper[data-pokemon="Dratini"] { --companion:  25% 25%; }
+  #scaling-title { --companion:  75%  0%; } /* Bulbasaur */
+  #reasoning-title { --companion: 100%  0%; } /* Psyduck */
+  #physical-title { --companion:   0% 25%; } /* Magnemite */
+  #depth-title { --companion:  25% 25%; } /* Dratini */
 
-  #join h2, .paper[data-pokemon="Eevee"] { --companion:  50% 25%; }
-  #doctoral h2, .paper[data-pokemon="Dragonite"] { --companion:  75% 25%; }
-  #undergraduates h2, .paper[data-pokemon="Togepi"] { --companion: 100% 25%; }
-  #committees h2, .paper[data-pokemon="Slowking"] { --companion:   0% 50%; }
+  #join h2 { --companion:  50% 25%; } /* Eevee */
+  #doctoral h2 { --companion:  75% 25%; } /* Dragonite */
+  #undergraduates h2 { --companion: 100% 25%; } /* Togepi */
+  #committees h2 { --companion:   0% 50%; } /* Slowking */
 
-  #overview-title, .paper[data-pokemon="Mew"] { --companion:  25% 50%; }
-  #recent-heading, .paper[data-pokemon="Jigglypuff"] { --companion:  50% 50%; }
-  #scientific-heading, .paper[data-pokemon="Lapras"] { --companion:  75% 50%; }
-  #algorithms-heading, .paper[data-pokemon="Snorlax"] { --companion: 100% 50%; }
+  #overview-title { --companion:  25% 50%; } /* Mew */
+  #recent-heading { --companion:  50% 50%; } /* Jigglypuff */
+  #scientific-heading { --companion:  75% 50%; } /* Lapras */
+  #algorithms-heading { --companion: 100% 50%; } /* Snorlax */
 
-  #peking-heading, .paper[data-pokemon="Charmander"] { --companion:   0% 75%; }
-  #northwestern-heading, .paper[data-pokemon="Gengar"] { --companion:  25% 75%; }
-  #nyu-heading, .paper[data-pokemon="Espeon"] { --companion:  50% 75%; }
-  #graduate-topics-heading, .paper[data-pokemon="Alakazam"] { --companion:  75% 75%; }
+  #peking-heading { --companion:   0% 75%; } /* Charmander */
+  #northwestern-heading { --companion:  25% 75%; } /* Gengar */
+  #nyu-heading { --companion:  50% 75%; } /* Espeon */
+  #graduate-topics-heading { --companion:  75% 75%; } /* Alakazam */
 
-  #academic-path h2, .paper[data-pokemon="Squirtle"] { --companion: 100%  75%; }
-  #recognition h2, .paper[data-pokemon="Jirachi"] { --companion:   0% 100%; }
-  #selected-talks h2, .paper[data-pokemon="Dragonair"] { --companion:  25% 100%; }
-  #magi-archive-title, .paper[data-pokemon="Smeargle"] { --companion:  50% 100%; }
+  #academic-path h2 { --companion: 100%  75%; } /* Squirtle */
+  #recognition h2 { --companion:   0% 100%; } /* Jirachi */
+  #selected-talks h2 { --companion:  25% 100%; } /* Dragonair */
+  #magi-archive-title { --companion:  50% 100%; } /* Smeargle */
 
-  .paper[data-pokemon="Vulpix"] { --companion: 75% 100%; }
-  .paper[data-pokemon="Piplup"] { --companion: 100% 100%; }
+  /* PokéAPI official artwork, in National Pokédex order, six per row.
+     387, 393, 405, 417, 448, 470, 471, 479, 494, 495, 496, 497, 501, 570, 571, 587, 906, 907, 909, 945, 959, 963, 980, 999, 1007, 1008. */
+  .paper[data-pokemon="Turtwig"] { --paper-icon: 0% 0%; }
+  .paper[data-pokemon="Piplup"] { --paper-icon: 20% 0%; }
+  .paper[data-pokemon="Luxray"] { --paper-icon: 40% 0%; }
+  .paper[data-pokemon="Pachirisu"] { --paper-icon: 60% 0%; }
+  .paper[data-pokemon="Lucario"] { --paper-icon: 80% 0%; }
+  .paper[data-pokemon="Leafeon"] { --paper-icon: 100% 0%; }
+  .paper[data-pokemon="Glaceon"] { --paper-icon: 0% 25%; }
+  .paper[data-pokemon="Rotom"] { --paper-icon: 20% 25%; }
+  .paper[data-pokemon="Victini"] { --paper-icon: 40% 25%; }
+  .paper[data-pokemon="Snivy"] { --paper-icon: 60% 25%; }
+  .paper[data-pokemon="Servine"] { --paper-icon: 80% 25%; }
+  .paper[data-pokemon="Serperior"] { --paper-icon: 100% 25%; }
+  .paper[data-pokemon="Oshawott"] { --paper-icon: 0% 50%; }
+  .paper[data-pokemon="Zorua"] { --paper-icon: 20% 50%; }
+  .paper[data-pokemon="Zoroark"] { --paper-icon: 40% 50%; }
+  .paper[data-pokemon="Emolga"] { --paper-icon: 60% 50%; }
+  .paper[data-pokemon="Sprigatito"] { --paper-icon: 80% 50%; }
+  .paper[data-pokemon="Floragato"] { --paper-icon: 100% 50%; }
+  .paper[data-pokemon="Fuecoco"] { --paper-icon: 0% 75%; }
+  .paper[data-pokemon="Grafaiai"] { --paper-icon: 20% 75%; }
+  .paper[data-pokemon="Tinkaton"] { --paper-icon: 40% 75%; }
+  .paper[data-pokemon="Finizen"] { --paper-icon: 60% 75%; }
+  .paper[data-pokemon="Clodsire"] { --paper-icon: 80% 75%; }
+  .paper[data-pokemon="Gimmighoul"] { --paper-icon: 100% 75%; }
+  .paper[data-pokemon="Koraidon"] { --paper-icon: 0% 100%; }
+  .paper[data-pokemon="Miraidon"] { --paper-icon: 20% 100%; }
 
-  /* Phones stack the mark with venue and subject, leaving the title full width. */
-  .paper[data-pokemon] { --mark-size: clamp(2.75rem, 5vw, 3.5rem); }
-  .paper[data-pokemon] .paper-context::before {
-    content: "";
-    width: var(--mark-size);
-    height: var(--mark-size);
-    flex: none;
-    background: url("../images/chapters/companions.webp") var(--companion, 0% 0%) / 500% 500% no-repeat;
+  /* Keep each icon with the last word, including titles without a link.
+     Extra leading leaves room for the icon below a wrapped title line. */
+  .paper[data-pokemon] h3 {
+    line-height: 1.5;
+    margin-bottom: .62rem;
+  }
+  .paper[data-pokemon] h3::after {
+    content: "\2060\00a0";
+    font-size: 0;
+    letter-spacing: 0;
+    line-height: 0;
+    vertical-align: middle;
+    padding: clamp(1.25rem, 2.1vw, 1.5rem);
+    margin-inline-start: .4rem;
+    position: relative;
+    bottom: .1rem;
+    background: url("../images/chapters/paper-pokemon.webp") var(--paper-icon) / 600% 500% no-repeat;
     pointer-events: none;
-  }
-  /* PokéAPI official artwork 132, in addition to the 25 on the shared sheet. */
-  .paper[data-pokemon="Ditto"] .paper-context::before {
-    background-image: url("../images/chapters/ditto.webp");
-    background-size: contain;
-  }
-  @media (min-width: 601px) {
-    .paper[data-pokemon] .paper-context,
-    .paper[data-pokemon] h3 {
-      padding-inline-end: calc(var(--mark-size) + 1rem);
-    }
-    .paper[data-pokemon] .paper-context { position: relative; }
-    .paper[data-pokemon] .paper-context::before {
-      position: absolute;
-      inset-inline-end: 0;
-      top: 0;
-    }
   }
 
   /* Use the same sequence in both languages, including archived courses. */
