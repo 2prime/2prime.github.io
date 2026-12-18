@@ -33,6 +33,9 @@
     {% if extra_style %}
     <link rel="stylesheet" href="{{ '/assets/css/' | append: extra_style | append: '.css' | relative_url }}?v={{ revision }}">
     {% endif %}
+    {% unless page.nav_key == 'home' %}
+    <link rel="stylesheet" href="{{ '/assets/css/chapters.css' | relative_url }}?v={{ revision }}">
+    {% endunless %}
     <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ revision }}"></script>
     <script defer src="{{ '/assets/js/i18n.js' | relative_url }}?v={{ revision }}"></script>
     {% if page.nav_key == 'home' %}

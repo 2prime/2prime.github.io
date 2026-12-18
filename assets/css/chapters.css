@@ -1,0 +1,87 @@
+/* Small, decorative chapter illustrations. The home panorama is independent. */
+.page-research     { --scene: url("../images/chapters/hyrule.webp"); }
+.page-publications { --scene: url("../images/chapters/study.webp"); }
+.page-students     { --scene: url("../images/chapters/hunters.webp"); }
+.page-talks        { --scene: url("../images/chapters/turbo.webp"); }
+.page-teaching     { --scene: url("../images/chapters/elrics.webp"); }
+.page-bio          { --scene: url("../images/chapters/station.webp"); }
+.page-blog         { --scene: url("../images/chapters/eva.webp"); }
+.page-error, .seminar-note, #main { --scene: url("../images/chapters/sword.webp"); }
+
+@media screen {
+  /* The artwork owns a grid cell, so headings and links can wrap freely. */
+  body:not(.page-blog) .page-intro {
+    padding-top: clamp(1.1rem, 2.8vw, 1.95rem);
+  }
+  body:not(.page-blog) .page-intro > .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(31%, 18rem);
+    gap: .3rem 1.25rem;
+    align-items: center;
+    padding-bottom: 1rem;
+  }
+  body:not(.page-blog) .page-intro > .shell > :is(h1, .people-lead) { align-self: end; }
+  .page-intro > .shell > :is(nav, a) { justify-self: start; align-self: start; }
+  .page-intro .people-lead { justify-content: flex-start; gap: .25rem 2rem; }
+  .page-intro .people-nav { margin-top: 0; }
+  body:not(.page-blog) .page-intro > .shell::after {
+    content: "";
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: end;
+    width: 100%;
+    aspect-ratio: 3;
+    background: var(--scene) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .page-talks .lecture-index::after { max-width: 14.5rem; }
+
+  /* A smaller illustration next to the blog masthead and inner reading links. */
+  .edition-lead h1::before,
+  .page-blog .page-intro:not(.edition-intro) > .shell::before,
+  .course-hero > .shell::before,
+  .seminar-note header::before,
+  .missing::before,
+  #main .page__title::before {
+    content: "";
+    float: right;
+    width: min(36%, 12rem);
+    aspect-ratio: 3;
+    margin-left: .8rem;
+    background: var(--scene) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .edition-lead h1::before { width: min(39%, 11rem); }
+  .edition-lead h1 { display: flow-root; }
+  .edition-name, .course-hero-grid, .seminar-note h1, .edition-post h1 { clear: both; }
+  .edition-post-nav { align-items: center; min-height: 3.6rem; }
+  .course-back, .seminar-note header > a { display: inline-flex; align-items: center; min-height: 3.4rem; }
+  .course-back { margin-bottom: 1.25rem; }
+  .missing::before { width: min(45%, 18rem); }
+
+  @media (max-width: 860px) {
+    body:not(.page-blog) .page-intro > .shell {
+      grid-template-columns: minmax(0, 1fr) min(39%, 13rem);
+      gap: .45rem .85rem;
+      padding-bottom: .75rem;
+    }
+    body:not(.page-blog) .page-intro > .shell::after {
+      grid-row: 1;
+      max-width: 13rem;
+    }
+    body:not(.page-blog) .page-intro > .shell > h1 { align-self: center; }
+    .page-intro .people-lead { display: contents; }
+    .page-intro .people-lead h1 { align-self: center; }
+    .page-intro .people-links,
+    .page-intro > .shell > :is(nav, a) { grid-column: 1 / -1; }
+    .page-intro :is(.people-nav, .lecture-index nav) { gap: .05rem 1.1rem; }
+    .page-intro .people-links a { min-height: 2.2rem; }
+  }
+  @media (max-width: 480px) {
+    .page-intro:not(.edition-post) .shell h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); }
+    .page-intro .lecture-index nav a { padding-block: .32rem; }
+    .page-intro .people-links { font-size: .84rem; }
+    .page-intro :is(.people-nav, .lecture-index nav) { gap: .05rem .95rem; }
+    .edition-lead h1::before { width: 35%; }
+    .seminar-note header > a { max-width: 58%; }
+  }
+}

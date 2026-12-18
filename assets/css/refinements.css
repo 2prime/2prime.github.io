@@ -189,42 +189,52 @@
 .featured-talk .featured-talk-primary { color: #fff; background: var(--pku); border-color: var(--pku); }
 .featured-talk .featured-talk-primary:hover { color: #fff; background: var(--pku-deep); border-color: var(--pku-deep); }
 .featured-talk .button, .featured-talk .text-link { min-height: 44px; }
-.talk-overview { border-bottom: 1px solid var(--line); }
+.talk-overview {
+  border-bottom: 1px solid var(--line-strong);
+  padding-block: clamp(1.75rem, 4.2vw, 3rem);
+  break-inside: avoid;
+}
 .talk-overview-spread {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 40%;
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
-  padding-block: clamp(3.25rem, 5.7vw, 5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 .talk-overview-kicker {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  margin: 0 0 1.15rem;
+  gap: 0.7rem;
+  margin: 0 0 0.8rem;
   color: var(--pku);
-  font: 600 0.875rem/1.4 var(--sans);
-  letter-spacing: 0.13em;
+  font: 600 0.82rem/1.4 var(--sans);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .talk-overview-kicker::before { content: ""; width: 1.8rem; border-top: 2px solid; }
-.talk-overview h1 {
-  margin: 0 0 1.2rem;
-  font-size: clamp(2rem, 4.3vw, 3.35rem);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+.talk-overview h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 3.9vw, 2.7rem);
+  line-height: 1.18;
+  text-wrap: balance;
 }
-.talk-overview h1 em { color: var(--pku); }
-.talk-overview h1 em:lang(zh) { font-style: normal; }
-.talk-overview-summary { max-width: 60ch; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
-.talk-overview .button { min-height: 44px; padding-inline: 1.2rem; border-color: var(--pku); border-radius: 3px; background: var(--pku); color: #fff; font-size: 0.95rem; }
+.talk-overview h2:lang(zh) { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.4; }
+.talk-overview h2 a { color: inherit; text-decoration: none; }
+.talk-overview h2 a:hover, .talk-overview-download:hover { color: var(--pku); }
+.talk-overview-summary { max-width: 54ch; margin: 0 0 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--ink-soft); text-wrap: pretty; }
+.talk-overview .button { gap: 0.65rem; min-height: 44px; padding-inline: 1.2rem; border-color: var(--pku); border-radius: 3px; background: var(--pku); color: #fff; font-size: 0.95rem; }
 .talk-overview .button:hover { background: var(--pku-deep); }
 .talk-overview-download { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 0.95rem; }
-.talk-overview-plate { display: block; width: 100%; height: auto; }
-@media (max-width: 700px) {
-  .talk-overview-spread { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 2.2rem 1.65rem; }
-  .talk-overview h1 { font-size: clamp(1.35rem, 6.85vw, 2.9rem); }
-  .talk-overview-plate { width: min(88%, 23rem); margin-inline: auto; }
+.talk-overview-plate { display: block; }
+.talk-overview-plate img { width: 100%; height: auto; filter: contrast(1.06); }
+.talk-overview-plate:hover img { filter: contrast(1.15); }
+@media (max-width: 740px) {
+  .talk-overview-spread { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .talk-overview h2 { font-size: clamp(1.95rem, 6.5vw, 2.35rem); }
+  .talk-overview h2:lang(zh) { font-size: clamp(1.55rem, 7vw, 2.1rem); }
+  .talk-overview-plate { width: min(88%, 21rem); margin-inline: auto; }
+}
+@media print {
+  .talk-overview .button-row { display: none; }
 }
 @media (max-width: 760px) {
   .page-talks .featured-talk { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.4rem; }

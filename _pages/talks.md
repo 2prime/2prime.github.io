@@ -17,21 +17,24 @@ description: "Selected research talks, tutorials, and lecture slides by Yiping L
   </div>
 </header>
 
+<article class="shell talk-overview talk-overview-spread" id="genai" aria-labelledby="overview-title">
+  <div>
+    <p class="talk-overview-kicker">Featured</p>
+    <h2 id="overview-title"><a href="/files/numerical_analysis_for_genai.pdf?v=14">Numerical Analysis for GenAI</a></h2>
+    <p class="talk-overview-summary">How do neural optimizers scale during training, and how can we correct diffusion samples at inference time?</p>
+    <div class="button-row">
+      <a class="button" aria-describedby="overview-title" href="/files/numerical_analysis_for_genai.pdf?v=14">View slides <span aria-hidden="true">↗</span></a>
+      <a class="talk-overview-download" aria-describedby="overview-title" href="/files/numerical_analysis_for_genai.pdf?v=14" download>Download PDF</a>
+    </div>
+  </div>
+  <a class="talk-overview-plate" aria-labelledby="overview-title" href="/files/numerical_analysis_for_genai.pdf?v=14">
+    <img src="/assets/images/genai_density_surface.webp" width="1400" height="651" alt="" fetchpriority="high">
+  </a>
+</article>
+
 <section class="section lecture-group" id="recent" aria-labelledby="recent-heading">
   <div class="shell">
     <h2 id="recent-heading">Recent talks</h2>
-    <article class="lecture-entry lecture-preview" aria-labelledby="overview-title">
-      <div class="lecture-label">Research overview</div>
-      <div class="lecture-copy">
-        <h3 id="overview-title">Numerical Analysis for GenAI</h3>
-        <p>How do neural optimizers scale during training, and how can we correct diffusion samples at inference time?</p>
-        <div class="lecture-links">
-          <a aria-describedby="overview-title" href="/files/numerical_analysis_for_genai.pdf?v=14">View slides</a>
-          <a aria-describedby="overview-title" href="/files/numerical_analysis_for_genai.pdf?v=14" download>Download PDF</a>
-        </div>
-      </div>
-      <img class="lecture-cover" src="/assets/images/genai_density_surface.webp" width="1400" height="651" alt="">
-    </article>
     <article class="lecture-entry lecture-preview" id="bellman-defect-correction" aria-labelledby="bellman-talk-title">
       <div class="lecture-label">Inference algorithms<time datetime="2026-10">October 2026</time></div>
       <div class="lecture-copy">
