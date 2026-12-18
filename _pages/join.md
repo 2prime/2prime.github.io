@@ -187,7 +187,7 @@ description: "Current students, supervised undergraduate researchers, thesis com
       <article class="timeline-item">
         <div class="timeline-date">2025 · PKU</div>
         <div>
-          <h3>Weizhong Wang</h3>
+          <h3>Chenyang Wang</h3>
           <p class="student-placement"><span>Next position</span> Northwestern IEMS PhD</p>
           <p class="student-result">First author paper published at ICML 2026</p>
         </div>
