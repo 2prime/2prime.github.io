@@ -132,10 +132,14 @@ html { scroll-padding-top: 88px; }
   #undergraduates h2 { --companion: 100% 25%; } /* Wooloo #831 */
   #committees h2 { --companion: 0% 50%; } /* Oranguru #765 */
 
-  #overview-title { --companion: 25% 50%; } /* ChiYu #1004 */
-  #recent-heading { --companion: 50% 50%; } /* Oricorio #741 */
-  #scientific-heading { --companion: 75% 50%; } /* Cosmog #789 */
-  #algorithms-heading { --companion: 100% 50%; } /* Zacian #888 */
+  .page-talks main {
+    --companion-sheet: url("../images/chapters/talk-pokemon.webp");
+    --companion-grid: 200% 200%;
+  }
+  .page-talks #overview-title { --companion: 0% 0%; } /* Yveltal #717 */
+  .page-talks #recent-heading { --companion: 100% 0%; } /* Rayquaza #384 */
+  .page-talks #scientific-heading { --companion: 0% 100%; } /* Lugia #249 */
+  .page-talks #algorithms-heading { --companion: 100% 100%; } /* Giratina #487 */
 
   #peking-heading { --companion: 0% 75%; } /* Litten #725 */
   #northwestern-heading { --companion: 25% 75%; } /* Toxel #848 */
