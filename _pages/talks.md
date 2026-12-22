@@ -42,13 +42,13 @@ description: "Selected research talks, tutorials, and lecture slides by Yiping L
         <div class="lecture-subtitle">Inference Time Algorithms for SciML and GenAI</div>
         <p>I show how to refine an initial prediction in scientific computing, diffusion sampling, scientific discovery and LLM reasoning.</p>
         <div class="lecture-links">
-          <a aria-describedby="bellman-talk-title" href="/files/bellman_defect_correction.pdf?v=20261204">60 min · 57 pages</a>
+          <a aria-describedby="bellman-talk-title" href="/files/bellman_defect_correction.pdf?v=20261222">60 min · 59 pages</a>
           <a aria-describedby="bellman-talk-title" href="/files/diffusion_models_30min.pdf?v=20261204">30 min · 40 pages</a>
-          <a aria-describedby="bellman-talk-title" href="/files/bellman_defect_correction.pdf?v=20261204" download="Bellman_Defect_Correction_60min.pdf">Download 60 min PDF</a>
+          <a aria-describedby="bellman-talk-title" href="/files/bellman_defect_correction.pdf?v=20261222" download="Bellman_Defect_Correction_60min.pdf">Download 60 min PDF</a>
         </div>
         <small>English PDF</small>
       </div>
-      <a class="lecture-cover" href="/files/bellman_defect_correction.pdf?v=20261204" aria-label="View Bellman Defect Correction slides">
+      <a class="lecture-cover" href="/files/bellman_defect_correction.pdf?v=20261222" aria-label="View Bellman Defect Correction slides">
         <img src="/assets/images/bellman_defect_correction_cover.webp?v=20261204" alt="Title slide: Bellman Defect Correction, by Yiping Lu at Peking University" width="1200" height="675" decoding="async">
       </a>
     </article>
