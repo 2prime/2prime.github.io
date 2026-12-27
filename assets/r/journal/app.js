@@ -189,7 +189,7 @@ el('compose').onclose=()=>{el('files').value='';el('files').onchange();el('needs
 function brief(){
  const needs=el('needs').value.trim()
  if(!needs){el('feedback').textContent='请先写下目的地或旅行偏好。';el('needs').focus();return ''}
- return '请将这趟旅行加入我的「旅行手记」应用，使用独立密码，按北海道模板制作并保留其他行程。根据随附机票核对日期和航班，提供每天的真实地图、交通时间、住宿、餐饮预约、支付、备选和共享反馈。机票上的姓名、订单号、证件和条码不要写入应用。我的需求是'+needs
+ return '请将这趟旅行加入我的「旅行手记」应用，使用独立密码，按北海道模板制作并保留其他行程。根据随附机票核对日期和航班，提供每天的真实地图、交通时间、住宿、餐饮预约、支付、备选、共享反馈、双人账本、相册和回忆明信片。机票上的姓名、订单号、证件和条码不要写入应用。我的需求是'+needs
 }
 el('copy').onclick=async()=>{const t=brief();if(t){await copy(t,el('copy'));el('feedback').textContent='请粘贴到聊天，并在聊天里另附机票。'}}
 el('share').onclick=async()=>{
@@ -242,13 +242,91 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   const opened=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:associated},key,buf.slice(12))
   return new Response(new Blob([opened]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  }
+ let dialog
+ function offer(msg){
+  if(!Array.isArray(msg.files)||!msg.files.length||msg.files.length>30)throw Error()
+  const files=msg.files.map(({data,name})=>{
+   if(!(data instanceof Blob)||!/^image\/(jpeg|webp|png|heic|heif)$/i.test(data.type))throw Error()
+   return new File([data],String(name).replace(/[\\/:*?"<>|]/g,'_'),{type:data.type})
+  })
+  dialog?.close()
+  const box=dialog=document.createElement('dialog'),urls=[]
+  const add=(tag,label,cls='')=>{const el=document.createElement(tag);el.textContent=label;el.className=cls;box.append(el);return el}
+  add('h2','保存 '+files.length+' 张照片')
+  add('p','点分享，在系统菜单里选择 Google Drive，再选择目标文件夹并确认上传。'+(book==='hokkaido'?'可以选择「旅行手记 · 北海道」。':'')+(msg.original?'原图可能包含拍摄位置。':''))
+  const status=add('small','')
+  const share=add('button','分享至 Google Drive 或其他应用','solid')
+  if(navigator.share&&navigator.canShare?.({files})){
+   share.onclick=async()=>{try{await navigator.share({files});status.textContent='请在目标应用中确认是否保存成功。'}catch(e){status.textContent=e.name==='AbortError'?'已取消分享。':'请改用下方的单张保存。'}}
+  }else{share.hidden=true;share.style.display='none';status.textContent='当前浏览器不支持直接分享这组图片，可先下载，再从 Google Drive 上传。'}
+  if(window.showDirectoryPicker){
+   const folder=add('button','保存到电脑上的 Drive 同步文件夹','pick')
+   folder.onclick=async()=>{
+    let n=0
+    try{
+     const handle=await window.showDirectoryPicker({mode:'readwrite'})
+     for(const file of files){
+      const out=await handle.getFileHandle(crypto.randomUUID().slice(0,8)+'_'+file.name,{create:true})
+      const w=await out.createWritable()
+      await w.write(file);await w.close();n++
+     }
+     status.textContent=n+' 张已写入所选文件夹，请在 Drive 中检查同步。'
+    }catch{status.textContent='已写入 '+n+' 张。其余图片可单独下载。'}
+   }
+  }
+  add('small','点图片下载，或长按图片保存。')
+  const grid=add('div','')
+  grid.style.cssText='display:grid;grid-template-columns:repeat('+Math.min(3,files.length)+',1fr);gap:6px'
+  for(const f of files){
+    const a=document.createElement('a'),img=new Image(),url=URL.createObjectURL(f)
+    urls.push(url);a.href=url;a.download=f.name;img.src=url;img.alt=f.name;img.style.cssText='width:100%;border-radius:8px;max-height:43vh;object-fit:contain'
+    a.append(img);grid.append(a)
+  }
+  add('button','完成','soft').onclick=()=>box.close()
+  box.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));box.remove();if(dialog===box)dialog=null}
+  document.body.append(box);box.showModal()
+ }
+ async function media(msg,signal){
+  const url=new URL(endpoint);url.pathname='/api/media'
+  const headers={'Authorization':'Bearer '+token}
+  const enc=new TextEncoder()
+  function alg(uid,label,iv){return {name:'AES-GCM',iv,additionalData:enc.encode(['travel-v1',book,label,uid].join('/'))}}
+  async function seal(uid,label,data){
+   const iv=crypto.getRandomValues(new Uint8Array(12))
+   return new Blob([iv,await crypto.subtle.encrypt(alg(uid,label,iv),key,data)])
+  }
+  const open=(uid,label,buf)=>crypto.subtle.decrypt(alg(uid,label,buf.slice(0,12)),key,buf.slice(12))
+  const {op,uid,seq,entry,photo}=msg
+  let body
+  if(op==='put'||op==='remove'){
+   body=new FormData()
+   body.set('uid',uid);body.set('seq',String(seq))
+   let cipher=''
+   if(op==='put'){
+    const buf=new Uint8Array(await (await seal(uid,'item',enc.encode(JSON.stringify(entry)))).arrayBuffer())
+    for(let j=0;j<buf.length;j+=8192)cipher+=String.fromCharCode(...buf.subarray(j,j+8192))
+    if(photo)body.set('photo',await seal(uid,'photo',await photo.arrayBuffer()),'file')
+   }
+   body.set('body',btoa(cipher))
+  }else if(op==='get')url.searchParams.set('uid',uid)
+  else if(op==='list')url.searchParams.set('after',msg.after||0)
+  else throw Error()
+  const res=await fetch(url.href,{headers,method:body?'POST':'GET',body,signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
+  if(!res.ok)return {error:({409:'同行人已修改这条记录，请刷新后重新编辑。',413:'图片过大，请换一张较小的照片。',404:'照片已移除。',401:'请重新解锁。'})[res.status]||'同步失败，请稍后重试。'}
+  if(op==='get')return {value:new Blob([await open(uid,'photo',new Uint8Array(await res.arrayBuffer()))],{type:'image/jpeg'})}
+  const data=await res.json()
+  if(body)return {value:data}
+  return {value:await Promise.all(data.map(async r=>({uid:r.uid,seq:r.seq,entry:r.body?JSON.parse(new TextDecoder().decode(await open(r.uid,'item',bytes(r.body)))):null})))}
+ }
  async function receive(event){
   if(frame!==target||attempt!==session||event.source!==target.contentWindow)return
   const msg=event.data
-  if(!msg||!msg.id||!['local','hideLocal','load','save'].includes(msg.action))return
+  if(!msg||!msg.id||!['local','hideLocal','load','save','media','exportFiles'].includes(msg.action))return
   const reply=(value,error)=>{if(session===attempt&&frame===target)target.contentWindow.postMessage({receipt:msg.id,value,error},'*')}
-  const control=new AbortController(),timer=setTimeout(()=>control.abort(),15000)
+  const control=new AbortController(),timer=setTimeout(()=>control.abort(),msg.action==="media"?90000:15000)
   try{
+   if(msg.action==='exportFiles'){offer(msg);return reply(true)}
+   if(msg.action==='media'){const r=await media(msg,control.signal);return reply(r.value,r.error)}
    if(msg.action==='local')return reply(await readLocal())
    if(msg.action==='hideLocal'){if(slot)localStorage.setItem(id+".hidden","1");return reply(true)}
    const save=msg.action==='save'
@@ -271,5 +349,5 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   }catch{if(book&&msg.action==='load'){try{if(!history.length)history=await readCache();return reply({cached:history})}catch{}}reply(null,"未收到同步确认，请检查网络和版本记录后再试。")}finally{clearTimeout(timer)}
  }
  window.addEventListener('message',receive)
- return ()=>window.removeEventListener('message',receive)
+ return ()=>{dialog?.close();window.removeEventListener('message',receive)}
 }
