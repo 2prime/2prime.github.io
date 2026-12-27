@@ -11,6 +11,24 @@ dialog{color:inherit;padding:26px;width:min(440px,92vw);max-height:92dvh;border-
 @media(max-width:700px){header{height:63px}.brand{font-size:19px}.brand img{width:32px;border-radius:9px}.tool{font-size:14px;padding:8px 11px}.hero{aspect-ratio:2.12;border-radius:16px;background-position:69% center}.hero>div{position:relative;margin:0 0 1% 5%}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e5f2f4ee,#e5f2f4a8 27%,transparent 51%)}.hero p{display:none}.tag{font-size:10px;letter-spacing:.13em}.tag:before{width:14px;margin-right:6px}h1{font-size:clamp(27px,7.2vw,40px);letter-spacing:.015em;margin:5px 0}.line{margin:22px 0 13px}.line h2{font-size:20px}.cards{grid-template-columns:1fr;gap:15px}.cover{height:clamp(128px,40vw,205px);background-position:80% center;padding:12px}.row{padding:13px 15px}.card,.add{min-height:0}.row b,.add b{font-size:19px}.add{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:1px 14px;text-align:left;padding:18px}.plus{grid-row:1/3;margin:0;width:42px;height:42px}.add span{font-size:14px}.foot{line-height:1.6;padding:0 5%}dialog{padding:21px}.row small{font-size:11px}}
 @media(display-mode:standalone){#install{display:none}}
 .memory{display:flex;gap:9px;align-items:center;padding:13px 0 0;cursor:pointer}.memory input{width:19px;height:19px;accent-color:#135165;margin:0}.privacy{padding-left:28px;margin:4px 0 6px}#deviceStatus{position:fixed;bottom:max(26px,env(safe-area-inset-bottom));z-index:50;background:#103e53;color:white;border-radius:16px;padding:13px 18px;left:50%;transform:translateX(-50%);width:max-content;max-width:89vw;font-size:15px}#forget{color:#275b70;font-size:14px;padding:7px;text-decoration:underline;text-underline-offset:4px}.foot{margin-bottom:2px}
+.bookSlot{position:relative;min-width:0;border-radius:18px;overflow:hidden;box-shadow:0 4px 15px #17394c09;isolation:isolate}
+.slideFront{position:relative;height:100%;touch-action:pan-y pinch-zoom;transition:transform .19s ease;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.slideFront .card{width:100%;height:100%;box-shadow:none;display:block;touch-action:pan-y pinch-zoom}
+.slideFront .card:hover{transform:none}
+.slideFront :focus-visible{outline:3px solid #19728f;outline-offset:-4px}
+.moreBook{position:absolute;right:14px;top:12px;width:43px;height:38px;background:#fffffff2;color:#163d51;border-radius:13px;letter-spacing:2px;font-size:17px;box-shadow:0 1px 6px #12405010}
+.moreBook:hover{background:white}
+.bookSlot.revealed .slideFront{transform:translateX(-96px)}
+.slideDelete{position:absolute;inset:0 0 0 auto;width:115px;padding-left:19px;background:#bc392d;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:-1}
+.redText{color:#b23829;margin-top:12px}
+#deleteNow{background:#ba3829}
+#deleteLabel{color:#184967;font-size:18px;font-weight:bold}
+#recent{color:#24627c;padding:12px 0;font-size:15px}
+#recoverList>div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d7e3e7;padding:12px 0}
+#backupPulse{position:fixed;z-index:12;right:16px;bottom:max(17px,env(safe-area-inset-bottom));max-width:88vw;border-radius:16px;padding:10px 16px;background:#123e54;color:white;box-shadow:0 4px 16px #123e5430;font-size:14px}
+#driveStatus{overflow-wrap:anywhere}
+@media(max-width:700px){.moreBook{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.slideFront{transition:none}}
 </style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></g></symbol></svg>
 <main class="wrap" id="home">
@@ -19,7 +37,47 @@ dialog{color:inherit;padding:26px;width:min(440px,92vw);max-height:92dvh;border-
 <div class="line"><h2>我的旅行</h2><small id="count"></small></div>
 <section class="cards" id="cards"><button id="new" class="add"><i class="plus"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></i><b>新旅行</b><span>准备需求和机票，沿用这套行程模板</span></button></section>
 <p class="foot"><svg width="16" height="16"><use href="#lock"/></svg>每趟旅行使用独立密码。点「锁定」可取消本次旅行的免密。</p>
-<center><button id="forget" hidden>清除本机免密记录</button></center></main>
+<center><button id="recent" hidden>最近删除</button></center><center><button id="forget" hidden>清除本机免密记录</button></center></main>
+<dialog id="manageBook">
+ <div class="line"><h2 id="manageTitle">管理旅行</h2><button class="exit" aria-label="关闭">×</button></div>
+ <button class="soft" id="configureBackup">照片自动备份</button>
+ <small id="backupHint"></small>
+ <button class="soft redText" id="askDelete">从本机删除</button>
+</dialog>
+<dialog id="deleteBook">
+ <div class="line"><h2>从本机删除旅行？</h2><button class="exit" aria-label="取消">×</button></div>
+ <p id="deleteLabel"></p>
+ <p>移出首页，清除本机免密记录和行程缓存，并停止本机自动备份。可以从「最近删除」恢复。</p>
+ <p>同行人的列表、共享数据和已备份的照片会保留。</p>
+ <button class="solid" id="deleteNow">确认从本机删除</button>
+ <button class="soft" id="cancelDelete">取消</button>
+ <small id="deleteError" role="alert"></small>
+</dialog>
+<dialog id="restoreBooks">
+ <div class="line"><h2>最近删除</h2><button class="exit" aria-label="关闭">×</button></div>
+ <p>恢复到本机首页后，需重新输入旅行密码。</p>
+ <div id="recoverList"></div>
+</dialog>
+<dialog id="driveSettings">
+ <div class="line"><h2>照片自动备份</h2><button class="exit" aria-label="关闭">×</button></div>
+ <p id="driveTrip"></p>
+ <div id="driveUnsupported" hidden>
+ <p>此浏览器不能持续写入文件夹。两部手机只要把照片加进共享相册即可。</p>
+ <p>请在电脑上安装 Google Drive 桌面版，用 Chrome 打开同一个网址，点旅行卡片右上角的「•••」，选择「照片自动备份」。电脑打开并解锁这趟旅行时，会自动补齐两个人的照片。</p>
+ <button class="soft" id="driveCopy">复制应用地址</button>
+ </div>
+ <div id="driveSupported" hidden>
+ <p>先登录 Google Drive 桌面版，选一个仅供这趟旅行使用的同步文件夹。浏览器询问时可选「每次访问都允许」。</p>
+ <p>本机打开并解锁旅行时，会自动写入两人共享相册里已有和新增的高清 JPEG 副本。文件夹中的照片不再加密，删除相册照片不会删除备份。</p>
+ <div class="preview" id="driveStatus" role="status"></div>
+ <button id="driveResume" class="solid" hidden>重新授权此文件夹</button>
+ <button id="driveChoose" class="solid">选择同步文件夹并开启</button>
+ <button id="driveRetry" class="soft" hidden>立即检查</button>
+ <button id="driveStop" class="soft redText" hidden>停止备份并忘记文件夹</button>
+ <small>应用只确认文件已写入电脑。云端同步进度请在 Google Drive 桌面版查看。</small>
+ </div>
+</dialog>
+<button id="backupPulse" hidden aria-live="polite"></button>
 <dialog id="forgetDialog"><div class="line"><h2>清除本机免密记录？</h2><button class="exit" aria-label="取消">×</button></div><p>下次打开任何旅行都需要重新输入密码。行程、反馈和同行人的设备不受影响。</p><button id="forgetAll" class="solid">确认清除</button></dialog>
 <p id="deviceStatus" role="status" hidden></p>
 <dialog id="login"><form id="gate"><div class="line"><h2 id="title">解锁行程</h2><button type="button" aria-label="关闭" class="exit">×</button></div><p>输入这趟旅行的密码，查看和编辑行程。</p><div class="pw"><input aria-label="旅行密码" id="passcode" type="password" required autocomplete="current-password" placeholder="旅行密码"><button type="button" id="eye">显示</button></div><label class="memory"><input id="remember" type="checkbox" checked>在此设备上记住我</label><small class="privacy">下次点开这趟旅行即可进入。共用设备请取消勾选。</small><p id="notice" role="alert"></p><button class="solid" id="go">进入行程</button></form></dialog>

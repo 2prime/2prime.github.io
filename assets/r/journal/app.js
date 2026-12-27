@@ -69,7 +69,7 @@ el('forget').onclick=()=>el('forgetDialog').showModal()
 el('forgetAll').onclick=()=>{el('forgetDialog').close();forget()}
 async function show(){
  reset()
- selected=books.find(x=>x.id===location.hash.slice(1))
+ selected=books.find(x=>x.id===location.hash.slice(1)&&!removed(x))
  if(!selected){if(login.open)login.close();labels();return}
  const run=attempt,book=selected
  let saved=null
@@ -85,9 +85,139 @@ async function show(){
  pw.focus()
 }
 function leave(){
+ pendingSettings=""
  if(location.hash)history.replaceState(null,'',location.pathname)
  show()
 }
+const deletedKey='journal.removed.v1/'
+const slots=new Map()
+let revealed=null,managing=null,pendingSettings=''
+function removed(book){
+ try{return !!localStorage.getItem(deletedKey+book.id)}catch{return false}
+}
+function reveal(slot){
+ if(revealed&&revealed!==slot)revealed.classList.remove('revealed')
+ revealed=slot
+ if(slot)slot.classList.add('revealed')
+}
+function updateList(){
+ const gone=books.filter(removed)
+ for(const b of books)slots.get(b.id).hidden=gone.includes(b)
+ el('count').textContent=(books.length-gone.length)+' 本手记'
+ el('recent').hidden=!gone.length
+ el('recent').textContent='最近删除（'+gone.length+'）'
+ el('recoverList').replaceChildren()
+ for(const b of gone){
+  const row=document.createElement('div'),restore=document.createElement('button')
+  row.textContent=b.name
+  restore.className='tool';restore.textContent='恢复'
+  restore.onclick=()=>{
+    try{localStorage.removeItem(deletedKey+b.id)}catch{return banner('请允许本机存储后重试。')}
+    el('restoreBooks').close();updateList();labels();banner('已恢复到首页')
+  }
+  row.append(restore);el('recoverList').append(row)
+ }
+}
+function askDelete(book){
+ managing=book
+ reveal(null);el('manageBook').close()
+ el('deleteLabel').textContent=book.name
+ el('deleteError').textContent=''
+ el('deleteBook').showModal()
+}
+el('recent').onclick=()=>el('restoreBooks').showModal()
+el('cancelDelete').onclick=()=>el('deleteBook').close()
+el('askDelete').onclick=()=>askDelete(managing)
+el('deleteNow').onclick=async()=>{
+ const b=managing
+ if(!b)return
+ el('deleteNow').disabled=true
+ try{
+  if(window.indexedDB){
+   await vault('delete',b.id)
+   await backupStore('delete',b.id)
+  }
+  localStorage.removeItem('journey.cache.'+b.id)
+  localStorage.setItem(deletedKey+b.id,'1')
+  el('deleteBook').close()
+  updateList();labels();banner('已从本机删除，可在「最近删除」恢复。')
+ }catch{el('deleteError').textContent='未完成删除，请检查浏览器的本机存储权限。'}
+ finally{el('deleteNow').disabled=false}
+}
+el('configureBackup').onclick=()=>{
+ const b=managing
+ el('manageBook').close()
+ if(!window.showDirectoryPicker){showUnsupported(b);return}
+ pendingSettings=b.id;enter(b)
+}
+function enter(b){
+ if(removed(b))return
+ history.pushState(null,'','#'+b.id);show()
+}
+function decorate(card,book){
+ const slot=document.createElement('div'),front=document.createElement('div'),del=document.createElement('button'),more=document.createElement('button')
+ slot.className='bookSlot';slots.set(book.id,slot)
+ front.className='slideFront'
+ del.className='slideDelete';del.tabIndex=-1;del.setAttribute('aria-label','删除'+book.name)
+ del.innerHTML='<svg width="23" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></svg>删除'
+ del.onclick=()=>askDelete(book)
+ more.className='moreBook';more.innerHTML='<svg width="22" height="8" viewBox="0 0 22 8" fill="currentColor"><circle cx="3" cy="4" r="2"/><circle cx="11" cy="4" r="2"/><circle cx="19" cy="4" r="2"/></svg>';more.setAttribute('aria-label','管理'+book.name)
+ more.onclick=async()=>{
+  reveal(null);managing=book;el('manageTitle').textContent=book.name
+  const hint=el('backupHint')
+  hint.textContent=window.showDirectoryPicker?'将双人相册自动保存到电脑上的 Drive 同步文件夹。':'查看如何用电脑自动备份两部手机的照片。'
+  el('manageBook').showModal()
+  if(window.showDirectoryPicker){
+   const rec=await backupStore('get',book.id).catch(()=>null)
+   if(rec&&managing===book)hint.textContent='此电脑已设置备份。解锁后可查看进度或停止备份。'
+  }
+ }
+ let p=null,suppress=0
+ function finish(e,cancel=false){
+  if(!p||p.id!==e.pointerId)return
+  if(p.horizontal){
+   suppress=Date.now()+360
+   reveal((cancel?p.start:p.shift)<-40?slot:null)
+  }
+  front.style.transform='';front.style.transition='';p=null
+ }
+ front.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   if(revealed!==slot)reveal(null)
+   p={id:e.pointerId,x:e.clientX,y:e.clientY,start:revealed===slot?-96:0}
+ }
+ front.onpointermove=e=>{
+   if(!p||p.id!==e.pointerId)return
+   const dx=e.clientX-p.x,dy=e.clientY-p.y
+   if(!p.horizontal){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<8)return
+    if(Math.abs(dx)<=Math.abs(dy)){p=null;return}
+    p.horizontal=true;front.setPointerCapture(e.pointerId);front.style.transition='none'
+   }
+   p.shift=Math.max(-96,Math.min(0,p.start+dx))
+   front.style.transform='translateX('+p.shift+'px)'
+ }
+ front.onpointerup=e=>finish(e)
+ front.onpointercancel=e=>finish(e,true)
+ front.onlostpointercapture=e=>finish(e,true)
+ front.addEventListener('click',e=>{
+  if((e.detail&&Date.now()<suppress)||revealed===slot){
+   e.preventDefault();e.stopPropagation()
+   if(Date.now()>=suppress)reveal(null)
+  }
+ },true)
+ card.onclick=()=>enter(book)
+ front.append(card,more);slot.append(del,front)
+ el('cards').insertBefore(slot,el('new'))
+}
+document.addEventListener('pointerdown',e=>{if(revealed&&!revealed.contains(e.target))reveal(null)},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')reveal(null)})
+window.addEventListener('storage',e=>{
+ if(!e.key||e.key.startsWith(deletedKey)){
+  if(selected&&removed(selected))leave()
+  updateList();labels()
+ }
+})
 for(const book of books){
  const card=document.createElement('button')
  card.className='card'
@@ -96,10 +226,9 @@ for(const book of books){
  card.querySelector('b').textContent=book.name
  card.querySelector('small').textContent=book.label
  savedLabels.set(book.id,card.querySelector('.access'))
- card.onclick=()=>{history.pushState(null,'','#'+book.id);show()}
- el('cards').insertBefore(card,el('new'))
+ decorate(card,book)
 }
-el('count').textContent=books.length+' 本手记'
+updateList()
 document.querySelectorAll('.exit').forEach(b=>b.onclick=()=>b.closest('dialog')===login?leave():b.closest('dialog').close())
 login.oncancel=e=>{e.preventDefault();leave()}
 el('eye').onclick=()=>{const hide=pw.type==='text';pw.type=hide?'password':'text';el('eye').textContent=hide?'显示':'隐藏'}
@@ -211,6 +340,200 @@ if('serviceWorker' in navigator){
  window.addEventListener('message',e=>{if(e.data==='close-book')update()})
 }
 
+// A user-picked local directory, scoped to this browser profile and trip.
+// No Google credentials or directory information are sent to the sync server.
+function backupStore(action,book,value){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open('journal.folder.v1',1)
+  r.onerror=()=>reject(r.error)
+  r.onupgradeneeded=()=>r.result.createObjectStore('folders')
+  r.onsuccess=()=>{
+   const db=r.result
+   try{
+    const tx=db.transaction('folders',action==='get'?'readonly':'readwrite')
+    const table=tx.objectStore('folders')
+    const op=action==='put'?table.put(value,book):table[action](book)
+    tx.oncomplete=()=>{db.close();resolve(op.result)}
+    tx.onabort=()=>{db.close();reject(tx.error)}
+   }catch(e){db.close();reject(e)}
+  }
+ })
+}
+function showUnsupported(book){
+ el('driveTrip').textContent=book.name+' · Google Drive 桌面版'
+ el('driveSupported').hidden=true;el('driveUnsupported').hidden=false
+ el('driveCopy').textContent='复制应用地址'
+ el('driveCopy').onclick=()=>copy(new URL('./',location.href).href,el('driveCopy'))
+ el('driveSettings').showModal()
+}
+function albumBackup(book,media,active){
+ const trip=books.find(b=>b.id===book)
+ const popup=el('driveSettings'),pulse=el('backupPulse'),status=el('driveStatus')
+ const choose=el('driveChoose'),resume=el('driveResume'),retry=el('driveRetry'),stop=el('driveStop')
+ const prefs={mode:'readwrite'}
+ let rec=null,controller=null,finished=false,timer,after=0,hideTimer,checking=false,repeat=false,epoch=0
+ const queue=new Set()
+ const alive=()=>!finished&&active()
+ const valid=rev=>alive()&&rev===epoch
+ function signal(message,temporary=false){
+  if(!alive())return
+  clearTimeout(hideTimer)
+  pulse.hidden=!message||popup.open
+  pulse.textContent=message
+  if(temporary)hideTimer=setTimeout(()=>{if(alive())pulse.hidden=true},4200)
+ }
+ function display(message,reauthorize=false){
+  if(!alive())return
+  status.textContent=message
+  choose.textContent=rec?'更换同步文件夹':'选择同步文件夹并开启'
+  resume.hidden=!reauthorize
+  retry.hidden=!rec||reauthorize
+  stop.hidden=!rec
+ }
+ function settings(){
+  if(!alive())return
+  if(!window.showDirectoryPicker){showUnsupported(trip);return}
+  pulse.hidden=true
+  el('driveTrip').textContent=trip.name+' · Google Drive 桌面版'
+  el('driveSupported').hidden=false;el('driveUnsupported').hidden=true
+  if(!popup.open)popup.showModal()
+ }
+ function resetScan(){
+  epoch++;controller?.abort();queue.clear();after=0;signal('')
+ }
+ async function api(req,rev){
+  const t=setTimeout(()=>{if(valid(rev))controller.abort()},90000)
+  try{
+   const result=await media(req,controller.signal)
+   if(!valid(rev)||result.error)throw Error('unavailable')
+   return result.value
+  }finally{clearTimeout(t)}
+ }
+ async function scan(){
+  if(!alive()||!rec)return
+  if(checking){repeat=true;return}
+  checking=true
+  const rev=epoch,dir=rec.handle
+  controller=new AbortController()
+  let count=0,failed=0
+  try{
+   if(await dir.queryPermission(prefs)!=='granted'){
+    if(valid(rev)){
+     display('浏览器需要再次确认文件夹访问权限。',true)
+     signal('照片备份已暂停，点此授权')
+    }
+    return
+   }
+   if(!valid(rev))return
+   while(valid(rev)){
+    const rows=await api({op:'list',after},rev)
+    for(const row of rows){
+     if(row.entry?.kind==='snap'&&/^[0-9a-f-]{36}$/.test(row.uid))queue.add(row.uid)
+     else queue.delete(row.uid)
+     after=row.seq
+    }
+    if(rows.length<30)break
+   }
+   for(const uid of [...queue]){
+    if(!valid(rev))return
+    try{
+     // Stable immutable media IDs allow resumption even after a browser restart.
+     const fileName='journey_'+book+'_'+uid+'.jpg'
+     const existing=await dir.getFileHandle(fileName).catch(e=>{if(e.name!=='NotFoundError')throw e})
+     if(existing&&(await existing.getFile()).size>0){queue.delete(uid);continue}
+     if(!valid(rev))return
+     display('正在写入「'+dir.name+'」，还剩 '+queue.size+' 张。')
+     signal('备份照片 · 剩余 '+queue.size+' 张')
+     const data=await api({op:'get',uid},rev)
+     if(!valid(rev))return
+     const out=existing||await dir.getFileHandle(fileName,{create:true})
+     if(!valid(rev)||(await out.getFile()).size)continue
+     const file=await out.createWritable()
+     try{
+      if(!valid(rev)){await file.abort();return}
+      await file.write(data)
+      if(!valid(rev)){await file.abort();return}
+      await file.close()
+     }catch(e){await file.abort().catch(()=>{});throw e}
+     if(!valid(rev))return
+     queue.delete(uid);count++
+    }catch{failed++;if(controller.signal.aborted||!valid(rev))break}
+   }
+   if(!valid(rev))return
+   if(failed){
+    display('还有 '+queue.size+' 张未写入，请检查网络、文件夹与可用空间。旅行打开时会自动重试。')
+    signal('照片备份待重试 · '+queue.size+' 张')
+   }else{
+    display('已开启 · '+dir.name+'。'+(count?'本次写入 '+count+' 张。':'没有待写入的照片。')+'上次检查 '+new Date().toLocaleTimeString('zh-CN'))
+    signal(count?count+' 张照片已写入同步文件夹':'',true)
+   }
+  }catch{
+   if(valid(rev)){display('暂时无法备份，恢复连接后将重试。');signal('照片备份暂停 · 点此检查')}
+  }finally{
+   checking=false
+   if(repeat&&alive()){repeat=false;void scan()}
+  }
+ }
+ function changed(){
+  if(!alive()||!rec||document.hidden)return
+  void scan()
+ }
+ async function restore(){
+  const rev=epoch
+  try{
+   const stored=await backupStore('get',book)
+   if(!valid(rev))return
+   resetScan();rec=stored
+   if(rec){display('正在检查同步文件夹…');void scan()}
+   else display('此电脑尚未开启自动备份。')
+  }catch{if(valid(rev))display('无法读取本机设置，请允许此网站使用本机存储。')}
+ }
+ function notify(){try{localStorage.setItem('journal.folder.change.'+book,crypto.randomUUID())}catch{}}
+ function onStorage(e){if(e.key==='journal.folder.change.'+book)void restore()}
+ pulse.onclick=settings
+ choose.onclick=async()=>{
+  const rev=epoch
+  try{
+   const handle=await window.showDirectoryPicker(prefs)
+   if(!valid(rev))return
+   if(await handle.queryPermission(prefs)!=='granted')throw Error()
+   if(!valid(rev))return
+   const value={handle}
+   await backupStore('put',book,value)
+   if(!valid(rev))return
+   resetScan();rec=value;notify();display('正在检查共享相册…');void scan()
+  }catch(e){if(valid(rev)&&e.name!=='AbortError')display('未能保存文件夹权限。请选择可写的本地同步文件夹。')}
+ }
+ resume.onclick=async()=>{
+  const rev=epoch
+  try{if(rec&&await rec.handle.requestPermission(prefs)==='granted'&&valid(rev))void scan()}
+  catch{if(valid(rev))display('请重新选择同步文件夹。',true)}
+ }
+ retry.onclick=()=>{resetScan();display('正在检查共享相册…');void scan()}
+ stop.onclick=async()=>{
+  resetScan();rec=null
+  try{await backupStore('delete',book);notify();display('已停止自动备份。已写入的文件会保留。')}
+  catch{display('未能删除文件夹设置，请清除此网站的本机数据。')}
+ }
+ display('正在读取设置…')
+ if(window.showDirectoryPicker){
+  void restore()
+  timer=setInterval(changed,30000)
+  window.addEventListener('online',changed)
+  window.addEventListener('storage',onStorage)
+  document.addEventListener('visibilitychange',changed)
+ }
+ if(pendingSettings===book){pendingSettings='';settings()}
+ return {settings,changed,close(){
+  finished=true;epoch++;controller?.abort();clearInterval(timer);clearTimeout(hideTimer)
+  window.removeEventListener('online',changed);window.removeEventListener('storage',onStorage)
+  document.removeEventListener('visibilitychange',changed)
+  pulse.hidden=true;popup.close()
+  choose.onclick=resume.onclick=retry.onclick=stop.onclick=pulse.onclick=null
+  status.textContent=''
+ }}
+}
+
 function connectBook(target,key,session,slot,token,endpoint,book){
  const id='private.book.'+slot,aad=new TextEncoder().encode(id)
  async function readLocal(){
@@ -274,6 +597,10 @@ function connectBook(target,key,session,slot,token,endpoint,book){
     }catch{status.textContent='已写入 '+n+' 张。其余图片可单独下载。'}
    }
   }
+  if(backup){
+   const config=add('button','设置照片自动备份','soft')
+   config.onclick=()=>{box.close();backup.settings()}
+  }
   add('small','点图片下载，或长按图片保存。')
   const grid=add('div','')
   grid.style.cssText='display:grid;grid-template-columns:repeat('+Math.min(3,files.length)+',1fr);gap:6px'
@@ -318,6 +645,7 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   if(body)return {value:data}
   return {value:await Promise.all(data.map(async r=>({uid:r.uid,seq:r.seq,entry:r.body?JSON.parse(new TextDecoder().decode(await open(r.uid,'item',bytes(r.body)))):null})))}
  }
+ const backup=book?albumBackup(book,media,()=>frame===target&&attempt===session):null
  async function receive(event){
   if(frame!==target||attempt!==session||event.source!==target.contentWindow)return
   const msg=event.data
@@ -326,7 +654,11 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   const control=new AbortController(),timer=setTimeout(()=>control.abort(),msg.action==="media"?90000:15000)
   try{
    if(msg.action==='exportFiles'){offer(msg);return reply(true)}
-   if(msg.action==='media'){const r=await media(msg,control.signal);return reply(r.value,r.error)}
+   if(msg.action==='media'){
+    const r=await media(msg,control.signal)
+    if(msg.photo&&!r.error)backup?.changed()
+    return reply(r.value,r.error)
+   }
    if(msg.action==='local')return reply(await readLocal())
    if(msg.action==='hideLocal'){if(slot)localStorage.setItem(id+".hidden","1");return reply(true)}
    const save=msg.action==='save'
@@ -349,5 +681,5 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   }catch{if(book&&msg.action==='load'){try{if(!history.length)history=await readCache();return reply({cached:history})}catch{}}reply(null,"未收到同步确认，请检查网络和版本记录后再试。")}finally{clearTimeout(timer)}
  }
  window.addEventListener('message',receive)
- return ()=>{dialog?.close();window.removeEventListener('message',receive)}
+ return ()=>{backup?.close();dialog?.close();window.removeEventListener('message',receive)}
 }
