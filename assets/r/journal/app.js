@@ -1,0 +1,181 @@
+'use strict';
+const el=id=>document.getElementById(id),home=el('home'),login=el('login'),pw=el('passcode')
+const books=[{"id":"hokkaido","name":"北海道","label":"HOKKAIDO","cover":"snow.webp"}]
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+const enc=new TextEncoder()
+let frame=null,attempt=0,unlink=null,hiddenSince=0,selected=null,installEvent
+function reset(){
+ attempt++
+ if(unlink)unlink()
+ unlink=null
+ if(frame)frame.remove()
+ frame=null;home.hidden=false
+ pw.value='';pw.type='password';el('eye').textContent='显示';el('notice').textContent=''
+ el('go').textContent='进入行程';el('go').disabled=false
+}
+function show(){
+ reset()
+ selected=books.find(x=>x.id===location.hash.slice(1))
+ if(!selected){if(login.open)login.close();return}
+ el('title').textContent=selected.name
+ if(!login.open)login.showModal()
+ pw.focus()
+}
+function leave(){
+ if(location.hash)history.replaceState(null,'',location.pathname)
+ show()
+}
+for(const book of books){
+ const card=document.createElement('button')
+ card.className='card'
+ card.innerHTML='<span class="cover"><span class="badge"><svg width="16" height="16"><use href="#lock"/></svg>需密码</span></span><span class="row"><span><b></b><small></small></span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></i></span>'
+ card.querySelector('.cover').style.backgroundImage='url('+book.cover+')'
+ card.querySelector('b').textContent=book.name
+ card.querySelector('small').textContent=book.label
+ card.onclick=()=>{history.pushState(null,'','#'+book.id);show()}
+ el('cards').insertBefore(card,el('new'))
+}
+el('count').textContent=books.length+' 本手记'
+document.querySelectorAll('.exit').forEach(b=>b.onclick=()=>b.closest('dialog')===login?leave():b.closest('dialog').close())
+login.oncancel=e=>{e.preventDefault();leave()}
+el('eye').onclick=()=>{const hide=pw.type==='text';pw.type=hide?'password':'text';el('eye').textContent=hide?'显示':'隐藏'}
+el('gate').onsubmit=async e=>{
+ e.preventDefault()
+ if(!selected||frame||el('go').disabled)return
+ const book=selected,run=++attempt
+ el('go').disabled=true;el('go').textContent='正在解锁…';el('notice').textContent=''
+ let reason='行程加载失败，请联网后重试。'
+ try{
+  const material=await crypto.subtle.importKey('raw',enc.encode(pw.value.trim()),'PBKDF2',false,['deriveKey','deriveBits'])
+  const res=await fetch('./'+book.id+'.bin',{cache:'no-cache',referrerPolicy:'no-referrer'})
+  if(!res.ok)throw Error()
+  const raw=new Uint8Array(await res.arrayBuffer())
+  if(raw.length<1000||run!==attempt)throw Error()
+  const salt=new Uint8Array(32);salt.set(raw.subarray(0,16))
+  const spec={name:'PBKDF2',hash:'SHA-256',iterations:600000}
+  const key=await crypto.subtle.deriveKey({...spec,salt},material,{name:'AES-GCM',length:256},false,['decrypt','encrypt'])
+  reason='密码不正确，请确认是这趟旅行的密码。'
+  const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.subarray(16,28)},key,raw.subarray(28))
+  reason='无法读取手记，请更新浏览器后重试。'
+  const payload=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  if(payload.id!==book.id)throw Error()
+  const proof=await crypto.subtle.deriveBits({...spec,salt:enc.encode(payload.context)},material,256)
+  const token=Array.from(new Uint8Array(proof),b=>b.toString(16).padStart(2,'0')).join('')
+  if(run!==attempt)return
+  pw.value='';login.close();home.hidden=true
+  frame=document.createElement('iframe')
+  frame.title=book.name
+  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-to-custom-protocols')
+  frame.referrerPolicy='no-referrer'
+  unlink=connectBook(frame,key,run,null,token,payload.endpoint,book.id)
+  frame.srcdoc=payload.html
+  document.body.append(frame)
+ }catch{
+  if(run===attempt){el('notice').textContent=reason;pw.value='';pw.focus()}
+ }finally{if(run===attempt){el('go').disabled=false;el('go').textContent='进入行程'}}
+}
+window.addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data==='close-book')leave()})
+window.addEventListener('popstate',show)
+window.addEventListener('hashchange',()=>{if(selected?.id!==location.hash.slice(1))show()})
+window.addEventListener('pagehide',()=>{reset();el('files').value=''})
+window.addEventListener('pageshow',e=>{if(e.persisted)show()})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){hiddenSince=Date.now();return}
+ if(hiddenSince&&Date.now()-hiddenSince>600000)show()
+ hiddenSince=0
+})
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+window.addEventListener('appinstalled',()=>el('install').hidden=true)
+el('install').onclick=async()=>{if(installEvent){const ev=installEvent;installEvent=null;await ev.prompt()}else el('help').showModal()}
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='已复制'}catch{window.prompt('请复制以下内容',t)}}
+el('copyLink').onclick=()=>copy(new URL('./',location.href).href,el('copyLink'))
+el('new').onclick=()=>{el('compose').showModal();el('feedback').textContent='';el('copy').textContent='复制给 ChatGPT 的需求'}
+el('files').onchange=()=>{el('chosen').textContent=el('files').files.length?'已选 '+el('files').files.length+' 份机票，请先遮住个人信息。':'可直接在聊天里附上机票。'}
+el('compose').onclose=()=>{el('files').value='';el('files').onchange();el('needs').value=''}
+function brief(){
+ const needs=el('needs').value.trim()
+ if(!needs){el('feedback').textContent='请先写下目的地或旅行偏好。';el('needs').focus();return ''}
+ return '请将这趟旅行加入我的「旅行手记」应用，使用独立密码，按北海道模板制作并保留其他行程。根据随附机票核对日期和航班，提供每天的真实地图、交通时间、住宿、餐饮预约、支付、备选和共享反馈。机票上的姓名、订单号、证件和条码不要写入应用。我的需求是'+needs
+}
+el('copy').onclick=async()=>{const t=brief();if(t){await copy(t,el('copy'));el('feedback').textContent='请粘贴到聊天，并在聊天里另附机票。'}}
+el('share').onclick=async()=>{
+ const text=brief();if(!text)return
+ const files=Array.from(el('files').files)
+ const data=files.length?{text,files}:{text}
+ if(!navigator.share||!navigator.canShare?.(data)){el('feedback').textContent='此浏览器不支持直接分享，请复制需求并在聊天里附上机票。';return}
+ try{await navigator.share(data);el('feedback').textContent='请在 ChatGPT 中确认需求和机票已一同发送。'}catch(e){if(e.name!=='AbortError')el('feedback').textContent='分享未完成，请复制需求并在聊天里附上机票。'}
+}
+show()
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>el('count').textContent='仅在线浏览')
+if('serviceWorker' in navigator){
+ const existing=!!navigator.serviceWorker.controller
+ let newer=false
+ const update=()=>{if(newer&&!frame&&!document.querySelector('dialog[open]'))location.reload()}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{newer=existing;update()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})})
+ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!selected)update()}))
+ window.addEventListener('message',e=>{if(e.data==='close-book')update()})
+}
+
+function connectBook(target,key,session,slot,token,endpoint,book){
+ const id='private.book.'+slot,aad=new TextEncoder().encode(id)
+ async function readLocal(){
+   if(!slot)return []
+   const saved=localStorage.getItem(id)
+   if(!saved||localStorage.getItem(id+".hidden"))return []
+   const raw=bytes(saved)
+   const opened=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:aad},key,raw.slice(12))
+   const value=await new Response(new Blob([opened]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+   if(!Array.isArray(value)||value.some((v,i)=>v.rev!==i+1))throw Error()
+   return value
+ }
+ const cacheKey='journey.cache.'+book, associated=new TextEncoder().encode(cacheKey)
+ let history=[]
+ async function remember(values){
+  if(!book||!values.length)return
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const zipped=await new Response(new Blob([JSON.stringify(values)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+  const result=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:associated},key,zipped))
+  let str=String.fromCharCode(...iv)
+  for(let i=0;i<result.length;i+=8192)str+=String.fromCharCode(...result.subarray(i,i+8192))
+  if(values.length===history.length)localStorage.setItem(cacheKey,btoa(str))
+ }
+ async function readCache(){
+  if(!book)return []
+  const src=localStorage.getItem(cacheKey)
+  if(!src)return []
+  const buf=bytes(src)
+  const opened=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:associated},key,buf.slice(12))
+  return new Response(new Blob([opened]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ }
+ async function receive(event){
+  if(frame!==target||attempt!==session||event.source!==target.contentWindow)return
+  const msg=event.data
+  if(!msg||!msg.id||!['local','hideLocal','load','save'].includes(msg.action))return
+  const reply=(value,error)=>{if(session===attempt&&frame===target)target.contentWindow.postMessage({receipt:msg.id,value,error},'*')}
+  const control=new AbortController(),timer=setTimeout(()=>control.abort(),15000)
+  try{
+   if(msg.action==='local')return reply(await readLocal())
+   if(msg.action==='hideLocal'){if(slot)localStorage.setItem(id+".hidden","1");return reply(true)}
+   const save=msg.action==='save'
+   const headers={'Authorization':'Bearer '+token}
+   if(save)headers['Content-Type']='application/json'
+   const res=await fetch(endpoint+(save?'':(endpoint.includes('?')?'&':'?')+'after='+Number(msg.after)),{method:save?'POST':'GET',headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:control.signal,body:save?JSON.stringify({...msg.entry,base:msg.base}):undefined})
+   if(!res.ok){
+    const why={401:"请重新解锁后同步。",409:"同行人刚更新了行程，请按最新版本重新编辑。",400:"请检查填写内容和时间。",413:"本次修改内容过长，请缩短备注。"}
+    return reply(null,why[res.status]||"暂时无法同步，请稍后重试。")
+   }
+   const value=await res.json()
+   if(book){
+     const up=save?[value]:value
+     if(Array.isArray(up)&&up.length){
+       history=history.concat(up.filter(r=>r.rev>history.length))
+       remember(history).catch(()=>{})
+     }
+   }
+   reply(value)
+  }catch{if(book&&msg.action==='load'){try{if(!history.length)history=await readCache();return reply({cached:history})}catch{}}reply(null,"未收到同步确认，请检查网络和版本记录后再试。")}finally{clearTimeout(timer)}
+ }
+ window.addEventListener('message',receive)
+ return ()=>window.removeEventListener('message',receive)
+}
