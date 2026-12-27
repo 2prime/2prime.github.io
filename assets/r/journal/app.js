@@ -575,6 +575,15 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   })
   dialog?.close()
   const box=dialog=document.createElement('dialog'),urls=[]
+  function display(){
+   box.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));box.remove();if(dialog===box)dialog=null}
+   document.body.append(box);box.showModal()
+  }
+  if(msg.postcards){
+   if(![1,6,9].includes(files.length)||files.some(f=>f.type!=='image/jpeg'||!f.name.endsWith('.jpg')))throw Error()
+   postcardSheet(box,files,msg,()=>offer({...msg,postcards:false}),urls)
+   display();return
+  }
   const add=(tag,label,cls='')=>{const el=document.createElement(tag);el.textContent=label;el.className=cls;box.append(el);return el}
   add('h2','保存 '+files.length+' 张照片')
   add('p','点分享，在系统菜单里选择 Google Drive，再选择目标文件夹并确认上传。'+(book==='hokkaido'?'可以选择「旅行手记 · 北海道」。':'')+(msg.original?'原图可能包含拍摄位置。':''))
@@ -611,8 +620,7 @@ function connectBook(target,key,session,slot,token,endpoint,book){
     a.append(img);grid.append(a)
   }
   add('button','完成','soft').onclick=()=>box.close()
-  box.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));box.remove();if(dialog===box)dialog=null}
-  document.body.append(box);box.showModal()
+  display()
  }
  async function media(msg,signal){
   const url=new URL(endpoint);url.pathname='/api/media'
@@ -654,7 +662,10 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   const reply=(value,error)=>{if(session===attempt&&frame===target)target.contentWindow.postMessage({receipt:msg.id,value,error},'*')}
   const control=new AbortController(),timer=setTimeout(()=>control.abort(),msg.action==="media"?90000:15000)
   try{
-   if(msg.action==='exportFiles'){offer(msg);return reply(true)}
+   if(msg.action==='exportFiles'){
+    try{offer(msg);return reply(true)}
+    catch{return reply(null,'未能打开保存窗口，请重新点击保存。')}
+   }
    if(msg.action==='media'){
     const r=await media(msg,control.signal)
     if(msg.photo&&!r.error)backup?.changed()
@@ -683,4 +694,148 @@ function connectBook(target,key,session,slot,token,endpoint,book){
  }
  window.addEventListener('message',receive)
  return ()=>{backup?.close();dialog?.close();window.removeEventListener('message',receive)}
+}
+
+// JPEG data is already compressed. Store it verbatim, reading just one file at
+// a time for its CRC. Keeping the Blob parts avoids a second full-size buffer.
+async function postcardArchive(files){
+ const table=Uint32Array.from({length:256},(_,x)=>{
+  for(let i=0;i<8;i++)x=(x>>>1)^((x&1)?0xedb88320:0)
+  return x
+ })
+ const parts=[],directory=[],utf8=new TextEncoder()
+ let offset=0,dirLength=0
+ function record(size){
+  const v=new DataView(new ArrayBuffer(size))
+  let p=0
+  function short(n){v.setUint16(p,n,true);p+=2}
+  function long(n){v.setUint32(p,n,true);p+=4}
+  return {buffer:v.buffer,short,long}
+ }
+ for(const file of files){
+  const name=utf8.encode(file.name)
+  const d=new Date(file.lastModified)
+  const time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)
+  const date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()
+  let crc=0xffffffff
+  for(const b of new Uint8Array(await file.arrayBuffer()))crc=table[(crc^b)&255]^(crc>>>8)
+  const local=record(30),central=record(46)
+  local.long(0x04034b50)
+  central.long(0x02014b50);central.short(20)
+  for(const h of [local,central]){
+   h.short(20);h.short(0x800);h.short(0);h.short(time);h.short(date)
+   h.long(~crc);h.long(file.size);h.long(file.size);h.short(name.length);h.short(0)
+  }
+  central.short(0);central.short(0);central.short(0);central.long(0);central.long(offset)
+  parts.push(local.buffer,name,file)
+  directory.push(central.buffer,name)
+  offset+=30+name.length+file.size;dirLength+=46+name.length
+ }
+ const end=record(22)
+ end.long(0x06054b50);end.short(0);end.short(0);end.short(files.length);end.short(files.length)
+ end.long(dirLength);end.long(offset);end.short(0)
+ return new Blob([...parts,...directory,end.buffer],{type:'application/zip'})
+}
+
+// The renderer is sandboxed. Keep the user gesture, share sheet and real
+// download links together in the top level page, including in standalone mode.
+function postcardSheet(box,files,msg,more,urls){
+ const many=files.length>1
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const add=(parent,tag,cls,label='')=>{
+  const element=document.createElement(tag)
+  element.className=cls;element.textContent=label;parent.append(element)
+  return element
+ }
+ const local=blob=>{const url=URL.createObjectURL(blob);urls.push(url);return url}
+ const pictures=files.map(local)
+ const canSend=list=>{
+  try{return !!navigator.share&&!!navigator.canShare?.({files:list})}catch{return false}
+ }
+ const canAll=many&&canSend(files)
+ const canOne=files.every(f=>canSend([f]))
+ let active=Number.isInteger(msg.index)&&files[msg.index]?msg.index:0
+ box.className='pcSave'
+ const header=add(box,'div','pcHead')
+ const heading=add(header,'h2','',msg.fresh?'明信片已生成':'保存明信片')
+ box.setAttribute('aria-label',heading.textContent)
+ add(header,'button','pcDone','完成').onclick=()=>box.close()
+ const area=add(box,'div','pcFrame')
+ const img=add(area,'img','pcImage')
+ const nav=add(box,'div','pcThumbs')
+ nav.hidden=!many
+ const keys=many?pictures.map((url,k)=>{
+  const btn=add(nav,'button','')
+  btn.setAttribute('aria-label','第 '+(k+1)+' 张')
+  const small=add(btn,'img','')
+  small.src=url;small.alt=''
+  btn.onclick=()=>select(k)
+  return btn
+ }):[]
+ const description=add(box,'div','pcMeta')
+ description.setAttribute('aria-live','polite')
+ const main=add(box,'div','pcActions')
+ const hint=add(box,'div','pcHint')
+ const secondary=add(box,'div','pcLinks')
+ const status=add(box,'div','pcFeedback')
+ status.setAttribute('role','status')
+ function shareButton(list,primary,label){
+  const b=add(primary?main:secondary,'button','',label)
+  b.onclick=async()=>{
+   b.disabled=true;status.textContent=''
+   try{
+    await navigator.share({files:list()})
+    status.textContent='请在所选应用中确认是否已保存。'
+   }catch(e){
+    status.textContent=e.name==='AbortError'?'已取消，仍可在这里保存。':'分享未完成。可长按大图保存，或直接下载。'
+   }finally{b.disabled=false}
+  }
+ }
+ const native=apple&&canOne
+ if(native){
+  if(canAll)shareButton(()=>files,true,'保存全部 '+files.length+' 张')
+  shareButton(()=>[files[active]],true,canAll?'仅存这张':'保存到相册')
+ }
+ if(many){
+  const archive=add(native?secondary:main,'a','pcZip','正在打包…')
+  archive.setAttribute('aria-disabled','true')
+  postcardArchive(files).then(blob=>{
+   if(!box.open)return
+   archive.download='旅行明信片_'+files.length+'张.zip'
+   archive.href=local(blob)
+   archive.removeAttribute('aria-disabled')
+   archive.textContent=native?'下载整组 ZIP':'下载全部 '+files.length+' 张 · ZIP'
+  }).catch(()=>{archive.remove();status.textContent='未能打包，可逐张保存。'})
+ }
+ const single=add(native?secondary:main,'a','pcJpg',many?'下载这张 JPG':'下载高清 JPG')
+ if(!native&&canAll)shareButton(()=>files,false,'分享全部')
+ if(!native&&canOne)shareButton(()=>[files[active]],false,many?'分享这张':'系统分享')
+ add(secondary,'button','','其他保存方式').onclick=more
+ hint.textContent=native?'在系统菜单里选「存储图像」，也可以长按上方大图。':
+   apple?'长按上方大图，选择「存储到照片」。':many?'整组下载包含每张高清原图，也可选中一张单独下载。':'可直接下载原图，或在手机上长按大图保存。'
+ function select(n){
+  active=(n+files.length)%files.length
+  img.src=single.href=pictures[active];single.download=files[active].name
+  img.alt='明信片 '+(active+1)
+  description.textContent=(many?(active+1)+' / '+files.length+'　·　':'')+'1440 × 1800　JPEG'
+  keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+  status.textContent=''
+ }
+ select(active)
+ if(many){
+  let start
+  area.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+  area.ontouchend=e=>{
+   if(!start)return
+   const p=e.changedTouches[0],dx=p.clientX-start.clientX
+   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(p.clientY-start.clientY))select(active+(dx>0?-1:1))
+   start=null
+  }
+  box.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1))
+    if(nav.contains(document.activeElement))keys[active].focus()
+   }
+  }
+ }
 }
