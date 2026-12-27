@@ -579,9 +579,9 @@ function connectBook(target,key,session,slot,token,endpoint,book){
    box.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));box.remove();if(dialog===box)dialog=null}
    document.body.append(box);box.showModal()
   }
-  if(msg.postcards){
-   if(![1,6,9].includes(files.length)||files.some(f=>f.type!=='image/jpeg'||!f.name.endsWith('.jpg')))throw Error()
-   postcardSheet(box,files,msg,()=>offer({...msg,postcards:false}),urls)
+  if(msg.postcards||msg.photos){
+   if((msg.photos?files.length>20:![1,6,9].includes(files.length))||files.some(f=>f.type!=='image/jpeg'||!f.name.endsWith('.jpg')))throw Error()
+   postcardSheet(box,files,msg,()=>offer({...msg,postcards:false,photos:false}),urls)
    display();return
   }
   const add=(tag,label,cls='')=>{const el=document.createElement(tag);el.textContent=label;el.className=cls;box.append(el);return el}
@@ -741,6 +741,7 @@ async function postcardArchive(files){
 // download links together in the top level page, including in standalone mode.
 function postcardSheet(box,files,msg,more,urls){
  const many=files.length>1
+ const kind=msg.photos?(msg.plain?'原色照片':'日系清淡'):'旅行明信片'
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
  const add=(parent,tag,cls,label='')=>{
   const element=document.createElement(tag)
@@ -757,17 +758,24 @@ function postcardSheet(box,files,msg,more,urls){
  let active=Number.isInteger(msg.index)&&files[msg.index]?msg.index:0
  box.className='pcSave'
  const header=add(box,'div','pcHead')
- const heading=add(header,'h2','',msg.fresh?'明信片已生成':'保存明信片')
+ const heading=add(header,'h2','',msg.photos?(msg.plain?'保存原色照片':'保存调色版'):msg.fresh?'明信片已生成':'保存明信片')
  box.setAttribute('aria-label',heading.textContent)
  add(header,'button','pcDone','完成').onclick=()=>box.close()
  const area=add(box,'div','pcFrame')
  const img=add(area,'img','pcImage')
+ if(msg.photos)img.style.cssText='width:100%;max-height:45dvh;aspect-ratio:auto;box-shadow:none;border-radius:8px'
  const nav=add(box,'div','pcThumbs')
+ if(msg.photos)nav.style.cssText='overflow-x:auto;padding:4px;gap:7px'
  nav.hidden=!many
  const keys=many?pictures.map((url,k)=>{
   const btn=add(nav,'button','')
   btn.setAttribute('aria-label','第 '+(k+1)+' 张')
   const small=add(btn,'img','')
+  if(msg.photos){
+   btn.style.cssText='flex:0 0 42px'
+   small.style.cssText='object-fit:cover;aspect-ratio:1'
+   small.loading='lazy'
+  }
   small.src=url;small.alt=''
   btn.onclick=()=>select(k)
   return btn
@@ -801,7 +809,7 @@ function postcardSheet(box,files,msg,more,urls){
   archive.setAttribute('aria-disabled','true')
   postcardArchive(files).then(blob=>{
    if(!box.open)return
-   archive.download='旅行明信片_'+files.length+'张.zip'
+   archive.download=kind+'_'+files.length+'张.zip'
    archive.href=local(blob)
    archive.removeAttribute('aria-disabled')
    archive.textContent=native?'下载整组 ZIP':'下载全部 '+files.length+' 张 · ZIP'
@@ -810,14 +818,15 @@ function postcardSheet(box,files,msg,more,urls){
  const single=add(native?secondary:main,'a','pcJpg',many?'下载这张 JPG':'下载高清 JPG')
  if(!native&&canAll)shareButton(()=>files,false,'分享全部')
  if(!native&&canOne)shareButton(()=>[files[active]],false,many?'分享这张':'系统分享')
- add(secondary,'button','','其他保存方式').onclick=more
- hint.textContent=native?'在系统菜单里选「存储图像」，也可以长按上方大图。':
+ add(secondary,'button','',msg.photos?'Google Drive 等保存方式':'其他保存方式').onclick=more
+ hint.textContent=msg.photos?(native?'在系统菜单里选「存储图像」，也可长按照片保存。':many?'可保存整组，或点选其中一张下载。':'可下载高清照片，也可以长按图片保存。'):native?'在系统菜单里选「存储图像」，也可以长按上方大图。':
    apple?'长按上方大图，选择「存储到照片」。':many?'整组下载包含每张高清原图，也可选中一张单独下载。':'可直接下载原图，或在手机上长按大图保存。'
  function select(n){
   active=(n+files.length)%files.length
   img.src=single.href=pictures[active];single.download=files[active].name
-  img.alt='明信片 '+(active+1)
-  description.textContent=(many?(active+1)+' / '+files.length+'　·　':'')+'1440 × 1800　JPEG'
+  img.alt=(msg.photos?'旅行照片 ':'明信片 ')+(active+1)
+  description.textContent=(many?(active+1)+' / '+files.length+'　·　':'')+(msg.photos?kind+'　JPEG':'1440 × 1800　JPEG')
+  if(msg.photos&&keys[active])nav.scrollLeft=keys[active].offsetLeft-nav.offsetLeft-nav.clientWidth/2+21
   keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
   status.textContent=''
  }
