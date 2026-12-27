@@ -136,6 +136,7 @@ el('deleteNow').onclick=async()=>{
   if(window.indexedDB){
    await vault('delete',b.id)
    await backupStore('delete',b.id)
+   await clearJourneyMedia(b.id)
   }
   localStorage.removeItem('journey.cache.'+b.id)
   localStorage.setItem(deletedKey+b.id,'1')
@@ -374,6 +375,15 @@ function albumBackup(book,media,active){
  const prefs={mode:'readwrite'}
  let rec=null,controller=null,finished=false,timer,after=0,hideTimer,checking=false,repeat=false,epoch=0
  const queue=new Set()
+ let failures=0,nextAttempt=0
+ function resumeChecks(){failures=0;nextAttempt=0}
+ function pauseAfterFailure(){
+  const minutes=Math.min(30,2**Math.min(5,failures++))
+  nextAttempt=Date.now()+minutes*60000
+  display('备份暂停，请检查网络、文件夹与可用空间。'+minutes+' 分钟后重试，也可以点「立即检查」。')
+  signal('照片备份暂停 · 点此检查')
+ }
+ function online(){resumeChecks();changed()}
  const alive=()=>!finished&&active()
  const valid=rev=>alive()&&rev===epoch
  function signal(message,temporary=false){
@@ -400,7 +410,7 @@ function albumBackup(book,media,active){
   if(!popup.open)popup.showModal()
  }
  function resetScan(){
-  epoch++;controller?.abort();queue.clear();after=0;signal('')
+  epoch++;controller?.abort();queue.clear();after=0;resumeChecks();signal('')
  }
  async function api(req,rev){
   const t=setTimeout(()=>{if(valid(rev))controller.abort()},90000)
@@ -411,7 +421,7 @@ function albumBackup(book,media,active){
   }finally{clearTimeout(t)}
  }
  async function scan(){
-  if(!alive()||!rec)return
+  if(!alive()||!rec||document.hidden||navigator.onLine===false||Date.now()<nextAttempt)return
   if(checking){repeat=true;return}
   checking=true
   const rev=epoch,dir=rec.handle
@@ -427,6 +437,7 @@ function albumBackup(book,media,active){
    }
    if(!valid(rev))return
    while(valid(rev)){
+    if(document.hidden||navigator.onLine===false)return
     const rows=await api({op:'list',after},rev)
     for(const row of rows){
      if(row.entry?.kind==='snap'&&/^[0-9a-f-]{36}$/.test(row.uid))queue.add(row.uid)
@@ -436,7 +447,7 @@ function albumBackup(book,media,active){
     if(rows.length<30)break
    }
    for(const uid of [...queue]){
-    if(!valid(rev))return
+    if(!valid(rev)||document.hidden||navigator.onLine===false)return
     try{
      // Stable immutable media IDs allow resumption even after a browser restart.
      const fileName='journey_'+book+'_'+uid+'.jpg'
@@ -458,18 +469,22 @@ function albumBackup(book,media,active){
      }catch(e){await file.abort().catch(()=>{});throw e}
      if(!valid(rev))return
      queue.delete(uid);count++
-    }catch{failed++;if(controller.signal.aborted||!valid(rev))break}
+    }catch{
+     // Do not transfer the rest of the queue into an unavailable directory.
+     if(valid(rev)){queue.delete(uid);queue.add(uid)}
+     failed++;break
+    }
    }
    if(!valid(rev))return
    if(failed){
-    display('还有 '+queue.size+' 张未写入，请检查网络、文件夹与可用空间。旅行打开时会自动重试。')
-    signal('照片备份待重试 · '+queue.size+' 张')
+    pauseAfterFailure()
    }else{
+    resumeChecks()
     display('已开启 · '+dir.name+'。'+(count?'本次写入 '+count+' 张。':'没有待写入的照片。')+'上次检查 '+new Date().toLocaleTimeString('zh-CN'))
     signal(count?count+' 张照片已写入同步文件夹':'',true)
    }
   }catch{
-   if(valid(rev)){display('暂时无法备份，恢复连接后将重试。');signal('照片备份暂停 · 点此检查')}
+   if(valid(rev))pauseAfterFailure()
   }finally{
    checking=false
    if(repeat&&alive()){repeat=false;void scan()}
@@ -507,7 +522,7 @@ function albumBackup(book,media,active){
  }
  resume.onclick=async()=>{
   const rev=epoch
-  try{if(rec&&await rec.handle.requestPermission(prefs)==='granted'&&valid(rev))void scan()}
+  try{if(rec&&await rec.handle.requestPermission(prefs)==='granted'&&valid(rev)){resumeChecks();void scan()}}
   catch{if(valid(rev))display('请重新选择同步文件夹。',true)}
  }
  retry.onclick=()=>{resetScan();display('正在检查共享相册…');void scan()}
@@ -520,19 +535,262 @@ function albumBackup(book,media,active){
  if(window.showDirectoryPicker){
   void restore()
   timer=setInterval(changed,30000)
-  window.addEventListener('online',changed)
+  window.addEventListener('online',online)
   window.addEventListener('storage',onStorage)
   document.addEventListener('visibilitychange',changed)
  }
  if(pendingSettings===book){pendingSettings='';settings()}
  return {settings,changed,close(){
   finished=true;epoch++;controller?.abort();clearInterval(timer);clearTimeout(hideTimer)
-  window.removeEventListener('online',changed);window.removeEventListener('storage',onStorage)
+  window.removeEventListener('online',online);window.removeEventListener('storage',onStorage)
   document.removeEventListener('visibilitychange',changed)
   pulse.hidden=true;popup.close()
   choose.onclick=resume.onclick=retry.onclick=stop.onclick=pulse.onclick=null
   status.textContent=''
  }}
+}
+
+// Per journey, per browser. Persist only the packets already sealed by the
+// reader. No passwords, bearer tokens, plaintext thumbnails or JPEGs here.
+function photoDatabaseName(book){return 'journal.media.v1/'+book}
+function clearJourneyMedia(book){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.deleteDatabase(photoDatabaseName(book))
+  r.onsuccess=()=>resolve()
+  r.onerror=r.onblocked=()=>reject(Error('storage'))
+ })
+}
+function journeyMedia(book,active,transport,open){
+ const memory=new Map(),pending=new Map(),removed=new Set(),album=new Map()
+ let closed=false,opening,ready,high=0,total=0,saveRows=true,more=false
+ const live=()=>!closed&&active()
+ const check=()=>{if(!live())throw Error('closed')}
+ const diskLimit=256*1024*1024,ramLimit=24*1024*1024
+ function database(){
+  if(!opening)opening=new Promise(resolve=>{
+   if(!book||typeof indexedDB==='undefined')return resolve(null)
+   let request,expired=false
+   try{request=indexedDB.open(photoDatabaseName(book),1)}catch{return resolve(null)}
+   const timeout=setTimeout(()=>{expired=true;resolve(null)},2500)
+   request.onupgradeneeded=()=>{
+    for(const name of ['photos','sizes','rows'])request.result.createObjectStore(name)
+   }
+   request.onblocked=request.onerror=()=>{expired=true;clearTimeout(timeout);resolve(null)}
+   request.onsuccess=()=>{
+    clearTimeout(timeout)
+    const db=request.result
+    if(expired||!live()){db.close();resolve(null);return}
+    db.onversionchange=()=>db.close()
+    resolve(db)
+   }
+  })
+  return opening
+ }
+ async function store(names,mode,work){
+  const db=await database()
+  if(!db||!live())return
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(names,mode)
+   const op=work(...names.map(s=>tx.objectStore(s)))
+   tx.oncomplete=()=>resolve(op?op.result:true)
+   tx.onabort=()=>reject(tx.error||Error('storage'))
+  })
+ }
+ // One request per key across viewer, export, postcard and background backup.
+ // A cancelled caller only cancels the transfer when no other caller needs it.
+ function share(id,signal,run){
+  check()
+  if(signal?.aborted)return Promise.reject(Error('cancelled'))
+  let task=pending.get(id)
+  if(!task){
+   task={ctl:new AbortController(),users:0}
+   pending.set(id,task)
+   task.job=Promise.resolve().then(()=>run(task.ctl.signal)).finally(()=>{
+    if(pending.get(id)===task)pending.delete(id)
+   })
+  }
+  task.users++
+  return new Promise((resolve,reject)=>{
+   let done=false
+   function finish(fn,value){
+    if(done)return
+    done=true
+    signal?.removeEventListener('abort',cancel)
+    if(!--task.users&&pending.get(id)===task){pending.delete(id);task.ctl.abort()}
+    fn(value)
+   }
+   function cancel(){finish(reject,Error('cancelled'))}
+   signal?.addEventListener('abort',cancel,{once:true})
+   task.job.then(v=>finish(resolve,v),e=>finish(reject,e))
+  })
+ }
+ function remember(uid,data){
+  if(memory.has(uid)){total-=memory.get(uid).byteLength;memory.delete(uid)}
+  if(!data||!live()||removed.has(uid))return
+  memory.set(uid,data);total+=data.byteLength
+  while(total>ramLimit){
+   const oldest=memory.keys().next().value
+   total-=memory.get(oldest).byteLength;memory.delete(oldest)
+  }
+ }
+ async function keep(uid,data){
+  if(!live()||removed.has(uid))return
+  remember(uid,data)
+  try{
+   await store(['photos','sizes'],'readwrite',(photos,sizes)=>{
+    if(removed.has(uid))return
+    const scan=sizes.getAll()
+    scan.onsuccess=()=>{
+     if(removed.has(uid)||!live())return
+     const others=scan.result.filter(x=>x.uid!==uid).sort((a,b)=>a.at-b.at)
+     let used=others.reduce((n,x)=>n+x.n,data.byteLength)
+     for(const old of others){
+      if(used<=diskLimit)break
+      photos.delete(old.uid);sizes.delete(old.uid);used-=old.n
+     }
+     photos.put(data,uid);sizes.put({uid,n:data.byteLength,at:Date.now()},uid)
+    }
+   })
+  }catch{} // The memory cache still works when storage is restricted or full.
+ }
+ async function purge(uid){
+  removed.add(uid);remember(uid,null)
+  pending.get('get/'+uid)?.ctl.abort()
+  const row=album.get(uid)
+  if(row)album.set(uid,{uid,seq:row.seq,entry:null})
+  await store(['photos','sizes','rows'],'readwrite',(photos,sizes,rows)=>{
+   photos.delete(uid);sizes.delete(uid)
+   // Preserve the previous cursor until a list response confirms the deletion.
+   const old=rows.get(uid)
+   old.onsuccess=()=>{if(old.result?.body)rows.put({uid,seq:old.result.seq,body:''},uid)}
+  }).catch(()=>{})
+ }
+ const missing=()=>({error:'照片已移除。'})
+ async function picture(uid,signal){
+  const decode=async packet=>new Blob([await open(uid,'photo',packet)],{type:'image/jpeg'})
+  if(removed.has(uid))return missing()
+  const warm=memory.get(uid)
+  const packet=warm||await store(['photos'],'readonly',p=>p.get(uid)).catch(()=>null)
+  check()
+  if(removed.has(uid)||signal.aborted)return missing()
+  if(packet){
+   let value
+   try{value=await decode(packet)}catch{} // A corrupt local entry is never served.
+   if(value){
+    check()
+    if(removed.has(uid)||signal.aborted)return missing()
+    remember(uid,packet)
+    if(!warm)void store(['sizes'],'readwrite',s=>{
+     const get=s.get(uid)
+     get.onsuccess=()=>{if(get.result)s.put({...get.result,at:Date.now()},uid)}
+    }).catch(()=>{})
+    return {value}
+   }
+  }
+  const result=await transport({op:'get',uid},signal)
+  // A missing object need not mean the record was deleted. Only a successful
+  // removal or a tombstone in the feed can invalidate album metadata.
+  if(result.gone){
+   remember(uid,null)
+   await store(['photos','sizes'],'readwrite',(photos,sizes)=>{
+    photos.delete(uid);sizes.delete(uid)
+   }).catch(()=>{})
+  }
+  if(result.error)return result
+  const value=await decode(result.value)
+  check()
+  if(removed.has(uid)||signal.aborted)return missing()
+  await keep(uid,result.value)
+  return removed.has(uid)?missing():{value}
+ }
+ async function decodeRows(rows){
+  return Promise.all(rows.map(async ({uid,seq,body})=>({
+   uid,seq,entry:body?JSON.parse(new TextDecoder().decode(await open(uid,'item',bytes(body)))):null
+  })))
+ }
+ function merge(rows){
+  for(const row of rows){
+   if(!row.entry)removed.add(row.uid)
+   if(removed.has(row.uid))row.entry=null
+   album.set(row.uid,row);high=Math.max(high,row.seq)
+  }
+ }
+ async function restore(){
+  try{
+   const rows=await store(['rows'],'readonly',s=>s.getAll())||[]
+   for(let i=0;i<rows.length;i+=30){
+    check()
+    merge(await decodeRows(rows.slice(i,i+30)))
+   }
+  }catch{
+   album.clear();removed.clear();high=0
+   await store(['rows'],'readwrite',s=>s.clear()).catch(()=>{saveRows=false})
+  }
+ }
+ async function refresh(signal){
+  check()
+  const data=await transport({op:'list',after:high},signal)
+  if(data.error)return data
+  const rows=data.value
+  more=rows.length===30
+  if(!rows.length)return {}
+  const decoded=await decodeRows(rows)
+  check()
+  merge(decoded)
+  // Persist complete pages only. A local POST's sequence may skip a change
+  // from the other phone. It must never advance the shared list cursor.
+  if(saveRows)try{
+   await store(['rows','photos','sizes'],'readwrite',(items,photos,sizes)=>{
+    for(const row of rows){
+     const old=items.get(row.uid)
+     old.onsuccess=()=>{
+      if(old.result?.seq>=row.seq)return
+      items.put(removed.has(row.uid)?{...row,body:''}:row,row.uid)
+      if(!row.body){photos.delete(row.uid);sizes.delete(row.uid)}
+     }
+    }
+   })
+  }catch{saveRows=false}
+  for(const r of decoded)if(!r.entry){
+   remember(r.uid,null);pending.get('get/'+r.uid)?.ctl.abort()
+   if(!saveRows)await purge(r.uid)
+  }
+  return {}
+ }
+ async function list(after,signal){
+  if(!ready)ready=restore()
+  await ready
+  check()
+  const page=()=>Array.from(album.values()).filter(x=>x.seq>after).sort((a,b)=>a.seq-b.seq).slice(0,30)
+  let results=page()
+  if(!after||after>=high||more&&results.length<30){
+   do{
+    const update=await share('sync',signal,refresh)
+    if(update.error)return update
+    results=page()
+   }while(more&&results.length<30)
+  }
+  return {value:results}
+ }
+ async function media(msg,signal){
+  check()
+  const {op,uid}=msg
+  if(op==='list')return list(Number(msg.after)||0,signal)
+  if(op==='get')return share('get/'+uid,signal,shared=>picture(uid,shared))
+  const r=await transport(msg,signal)
+  if(!r.error&&live()){
+   if(op==='remove')await purge(uid)
+   else if(r.photo)await keep(uid,r.photo)
+  }
+  return {value:r.value,error:r.error}
+ }
+ function close(){
+  closed=true
+  for(const task of pending.values())task.ctl.abort()
+  pending.clear();memory.clear();album.clear();removed.clear()
+  opening?.then(db=>db?.close())
+ }
+ return {media,close}
 }
 
 function connectBook(target,key,session,slot,token,endpoint,book){
@@ -622,16 +880,17 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   add('button','完成','soft').onclick=()=>box.close()
   display()
  }
- async function media(msg,signal){
+
+ const enc=new TextEncoder()
+ function alg(uid,label,iv){return {name:'AES-GCM',iv,additionalData:enc.encode(['travel-v1',book,label,uid].join('/'))}}
+ async function seal(uid,label,data){
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  return new Blob([iv,await crypto.subtle.encrypt(alg(uid,label,iv),key,data)])
+ }
+ const open=(uid,label,buf)=>crypto.subtle.decrypt(alg(uid,label,buf.slice(0,12)),key,buf.slice(12))
+ async function transport(msg,signal){
   const url=new URL(endpoint);url.pathname='/api/media'
   const headers={'Authorization':'Bearer '+token}
-  const enc=new TextEncoder()
-  function alg(uid,label,iv){return {name:'AES-GCM',iv,additionalData:enc.encode(['travel-v1',book,label,uid].join('/'))}}
-  async function seal(uid,label,data){
-   const iv=crypto.getRandomValues(new Uint8Array(12))
-   return new Blob([iv,await crypto.subtle.encrypt(alg(uid,label,iv),key,data)])
-  }
-  const open=(uid,label,buf)=>crypto.subtle.decrypt(alg(uid,label,buf.slice(0,12)),key,buf.slice(12))
   const {op,uid,seq,entry,photo}=msg
   let body
   if(op==='put'||op==='remove'){
@@ -648,12 +907,14 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   else if(op==='list')url.searchParams.set('after',msg.after||0)
   else throw Error()
   const res=await fetch(url.href,{headers,method:body?'POST':'GET',body,signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
-  if(!res.ok)return {error:({409:'同行人已修改这条记录，请刷新后重新编辑。',413:'图片过大，请换一张较小的照片。',404:'照片已移除。',401:'请重新解锁。'})[res.status]||'同步失败，请稍后重试。'}
-  if(op==='get')return {value:new Blob([await open(uid,'photo',new Uint8Array(await res.arrayBuffer()))],{type:'image/jpeg'})}
-  const data=await res.json()
-  if(body)return {value:data}
-  return {value:await Promise.all(data.map(async r=>({uid:r.uid,seq:r.seq,entry:r.body?JSON.parse(new TextDecoder().decode(await open(r.uid,'item',bytes(r.body)))):null})))}
+  if(!res.ok)return {gone:res.status===404,error:({409:'同行人已修改这条记录，请刷新后重新编辑。',413:'图片过大，请换一张较小的照片。',404:'照片已移除。',401:'请重新解锁。'})[res.status]||'同步失败，请稍后重试。'}
+  if(op==='get')return {value:new Uint8Array(await res.arrayBuffer())}
+  const value=await res.json()
+  if(body&&photo)return {value,photo:new Uint8Array(await body.get('photo').arrayBuffer())}
+  return {value}
  }
+ const mediaSession=journeyMedia(book,()=>frame===target&&attempt===session,transport,open)
+ const media=mediaSession.media
  const backup=book?albumBackup(book,media,()=>frame===target&&attempt===session):null
  async function receive(event){
   if(frame!==target||attempt!==session||event.source!==target.contentWindow)return
@@ -693,7 +954,7 @@ function connectBook(target,key,session,slot,token,endpoint,book){
   }catch{if(book&&msg.action==='load'){try{if(!history.length)history=await readCache();return reply({cached:history})}catch{}}reply(null,"未收到同步确认，请检查网络和版本记录后再试。")}finally{clearTimeout(timer)}
  }
  window.addEventListener('message',receive)
- return ()=>{backup?.close();dialog?.close();window.removeEventListener('message',receive)}
+ return ()=>{backup?.close();mediaSession.close();dialog?.close();window.removeEventListener('message',receive)}
 }
 
 // JPEG data is already compressed. Store it verbatim, reading just one file at

@@ -1,5 +1,5 @@
 const resources=["./","air.webp","app.js","app192.png","app512.png","fonts.txt","hokkaido.bin","manifest.webmanifest","snow.webp"]
-const name='journey-shelf-'+"e5ab1eb16b9130dc"
+const name='journey-shelf-'+"4203df4a6a79ffdc"
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(name)
  await Promise.all(resources.map(async path=>{
