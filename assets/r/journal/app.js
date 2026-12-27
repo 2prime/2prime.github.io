@@ -13,11 +13,74 @@ function reset(){
  pw.value='';pw.type='password';el('eye').textContent='显示';el('notice').textContent=''
  el('go').textContent='进入行程';el('go').disabled=false
 }
-function show(){
+// Non-exportable, trip-specific CryptoKeys stay in this browser's IndexedDB.
+// Only an authenticated book can create a remembered session.
+function vault(action,id,value){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(Error('no storage'));return}
+  let finished=false,tx
+  const timeout=setTimeout(()=>{finished=true;try{tx?.abort()}catch{}reject(Error('timeout'))},3500)
+  const finish=(ok,v)=>{clearTimeout(timeout);finished=true;ok?resolve(v):reject(Error('storage'))}
+  const open=indexedDB.open('journal.device.v1',1)
+  open.onupgradeneeded=()=>open.result.createObjectStore('access')
+  open.onerror=open.onblocked=()=>finish(false)
+  open.onsuccess=()=>{
+   const db=open.result
+   if(finished){db.close();return}
+   try{
+    tx=db.transaction('access',action==='get'||action==='getAllKeys'?'readonly':'readwrite')
+    const entries=tx.objectStore('access')
+    const op=action==='put'?entries.put(value,id):action==='getAllKeys'?entries.getAllKeys():action==='clear'?entries.clear():action==='delete'?entries.delete(id):entries.get(id)
+    tx.oncomplete=()=>finish(true,op.result)
+    tx.onabort=()=>finish(false)
+   }catch{finish(false)}finally{db.close()}
+  }
+ })
+}
+const savedLabels=new Map()
+async function labels(){
+ try{
+  const ids=await vault('getAllKeys')
+  el('forget').hidden=!ids.length
+  for(const [id,node] of savedLabels)node.textContent=ids.includes(id)?'本机免密':'需密码'
+ }catch{}
+}
+const binding=id=>enc.encode('journal.access.v1/'+id)
+async function rememberAccess(id,key,proof,run){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:binding(id)},key,proof)
+ if(run!==attempt)return
+ await vault('put',id,{key,iv,sealed})
+}
+function banner(message){
+ const info=el('deviceStatus')
+ info.textContent=message;info.hidden=false
+ clearTimeout(banner.timer)
+ banner.timer=setTimeout(()=>{info.hidden=true},4300)
+}
+async function forget(id){
+ try{
+  await vault(id?'delete':'clear',id)
+  banner(id?'本机已锁定这趟旅行':'已清除本机所有免密记录')
+  await labels()
+ }catch{banner('无法清除记录，请在浏览器中清除此网站的数据。')}
+}
+el('forget').onclick=()=>el('forgetDialog').showModal()
+el('forgetAll').onclick=()=>{el('forgetDialog').close();forget()}
+async function show(){
  reset()
  selected=books.find(x=>x.id===location.hash.slice(1))
- if(!selected){if(login.open)login.close();return}
- el('title').textContent=selected.name
+ if(!selected){if(login.open)login.close();labels();return}
+ const run=attempt,book=selected
+ let saved=null
+ try{saved=await vault('get',book.id)}catch{}
+ if(run!==attempt)return
+ if(saved){
+  if(await unlock(book,saved))return
+  if(run!==attempt)return
+ }
+ el('title').textContent=book.name
+ el('remember').checked=true
  if(!login.open)login.showModal()
  pw.focus()
 }
@@ -28,10 +91,11 @@ function leave(){
 for(const book of books){
  const card=document.createElement('button')
  card.className='card'
- card.innerHTML='<span class="cover"><span class="badge"><svg width="16" height="16"><use href="#lock"/></svg>需密码</span></span><span class="row"><span><b></b><small></small></span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></i></span>'
+ card.innerHTML='<span class="cover"><span class="badge"><svg width="16" height="16"><use href="#lock"/></svg><span class="access">需密码</span></span></span><span class="row"><span><b></b><small></small></span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></i></span>'
  card.querySelector('.cover').style.backgroundImage='url('+book.cover+')'
  card.querySelector('b').textContent=book.name
  card.querySelector('small').textContent=book.label
+ savedLabels.set(book.id,card.querySelector('.access'))
  card.onclick=()=>{history.pushState(null,'','#'+book.id);show()}
  el('cards').insertBefore(card,el('new'))
 }
@@ -42,26 +106,39 @@ el('eye').onclick=()=>{const hide=pw.type==='text';pw.type=hide?'password':'text
 el('gate').onsubmit=async e=>{
  e.preventDefault()
  if(!selected||frame||el('go').disabled)return
- const book=selected,run=++attempt
+ ++attempt
+ await unlock(selected,null)
+}
+async function unlock(book,saved){
+ const run=attempt,keep=el('remember').checked
  el('go').disabled=true;el('go').textContent='正在解锁…';el('notice').textContent=''
- let reason='行程加载失败，请联网后重试。'
+ let reason='行程加载失败，请联网后重试。',stage='loading'
  try{
-  const material=await crypto.subtle.importKey('raw',enc.encode(pw.value.trim()),'PBKDF2',false,['deriveKey','deriveBits'])
+  const material=saved?null:await crypto.subtle.importKey('raw',enc.encode(pw.value.trim()),'PBKDF2',false,['deriveKey','deriveBits'])
   const res=await fetch('./'+book.id+'.bin',{cache:'no-cache',referrerPolicy:'no-referrer'})
   if(!res.ok)throw Error()
   const raw=new Uint8Array(await res.arrayBuffer())
   if(raw.length<1000||run!==attempt)throw Error()
   const salt=new Uint8Array(32);salt.set(raw.subarray(0,16))
   const spec={name:'PBKDF2',hash:'SHA-256',iterations:600000}
-  const key=await crypto.subtle.deriveKey({...spec,salt},material,{name:'AES-GCM',length:256},false,['decrypt','encrypt'])
+  const key=saved?saved.key:await crypto.subtle.deriveKey({...spec,salt},material,{name:'AES-GCM',length:256},false,['decrypt','encrypt'])
+  stage='auth'
   reason='密码不正确，请确认是这趟旅行的密码。'
   const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.subarray(16,28)},key,raw.subarray(28))
   reason='无法读取手记，请更新浏览器后重试。'
   const payload=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
   if(payload.id!==book.id)throw Error()
-  const proof=await crypto.subtle.deriveBits({...spec,salt:enc.encode(payload.context)},material,256)
+  const proof=saved?await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv,additionalData:binding(book.id)},key,saved.sealed):await crypto.subtle.deriveBits({...spec,salt:enc.encode(payload.context)},material,256)
+  stage='opening'
   const token=Array.from(new Uint8Array(proof),b=>b.toString(16).padStart(2,'0')).join('')
-  if(run!==attempt)return
+  if(run!==attempt)return false
+  if(!saved){
+   try{
+    if(keep)await rememberAccess(book.id,key,proof,run)
+    else await vault('delete',book.id)
+   }catch{if(keep)banner('当前浏览器无法记住解锁状态，本次仍可使用。')}
+  }
+  if(run!==attempt)return false
   pw.value='';login.close();home.hidden=true
   frame=document.createElement('iframe')
   frame.title=book.name
@@ -70,18 +147,35 @@ el('gate').onsubmit=async e=>{
   unlink=connectBook(frame,key,run,null,token,payload.endpoint,book.id)
   frame.srcdoc=payload.html
   document.body.append(frame)
+  return true
  }catch{
-  if(run===attempt){el('notice').textContent=reason;pw.value='';pw.focus()}
+  if(run===attempt){
+   if(saved&&stage==='auth'){
+    reason='本机记录已失效，请重新输入密码。'
+    await vault('delete',book.id).catch(()=>{})
+   }
+   if(run===attempt){el('notice').textContent=reason;pw.value='';pw.focus()}
+  }
+  return false
  }finally{if(run===attempt){el('go').disabled=false;el('go').textContent='进入行程'}}
 }
-window.addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data==='close-book')leave()})
+window.addEventListener('message',async e=>{
+ if(!frame||e.source!==frame.contentWindow)return
+ if(e.data==='close-book')leave()
+ if(e.data==='lock-book'){
+  const id=selected.id
+  const clear=forget(id)
+  leave()
+  await clear
+ }
+})
 window.addEventListener('popstate',show)
 window.addEventListener('hashchange',()=>{if(selected?.id!==location.hash.slice(1))show()})
 window.addEventListener('pagehide',()=>{reset();el('files').value=''})
 window.addEventListener('pageshow',e=>{if(e.persisted)show()})
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenSince=Date.now();return}
- if(hiddenSince&&Date.now()-hiddenSince>600000)show()
+ if(hiddenSince&&Date.now()-hiddenSince>600000&&frame)leave()
  hiddenSince=0
 })
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
