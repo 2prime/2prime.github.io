@@ -919,10 +919,27 @@ function connectBook(target,key,session,slot,token,endpoint,book){
  async function receive(event){
   if(frame!==target||attempt!==session||event.source!==target.contentWindow)return
   const msg=event.data
-  if(!msg||!msg.id||!['local','hideLocal','load','save','media','exportFiles'].includes(msg.action))return
+  if(!msg||!msg.id||!['local','hideLocal','load','save','media','rail','tonePreference','exportFiles'].includes(msg.action))return
   const reply=(value,error)=>{if(session===attempt&&frame===target)target.contentWindow.postMessage({receipt:msg.id,value,error},'*')}
   const control=new AbortController(),timer=setTimeout(()=>control.abort(),msg.action==="media"?90000:15000)
   try{
+   if(msg.action==='rail'){
+    if(book!=='hokkaido')return reply(null,'暂无此行程的天气资料。')
+    const url=new URL('/api/rail',endpoint)
+    const res=await fetch(url.href,{headers:{Authorization:'Bearer '+token},signal:control.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
+    if(!res.ok)return reply(null,'天气暂不可用')
+    return reply(await res.json())
+   }
+   if(msg.action==='tonePreference'){
+    const allowed=['light','snow','film','night','table','mono','raw']
+    const pref='journey.tone.'+book
+    if(msg.tone!==undefined){
+     if(!allowed.includes(msg.tone))return reply(null,'未知风格。')
+     localStorage.setItem(pref,msg.tone)
+    }
+    const value=localStorage.getItem(pref)
+    return reply(allowed.includes(value)?value:'light')
+   }
    if(msg.action==='exportFiles'){
     try{offer(msg);return reply(true)}
     catch{return reply(null,'未能打开保存窗口，请重新点击保存。')}
@@ -1002,7 +1019,7 @@ async function postcardArchive(files){
 // download links together in the top level page, including in standalone mode.
 function postcardSheet(box,files,msg,more,urls){
  const many=files.length>1
- const kind=msg.photos?(msg.plain?'原色照片':'日系清淡'):'旅行明信片'
+ const kind=msg.photos?(msg.plain?'原色照片':(/^[\u4e00-\u9fff]{2,8}$/.test(msg.look)?msg.look:'日系清淡')):'旅行明信片'
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
  const add=(parent,tag,cls,label='')=>{
   const element=document.createElement(tag)
