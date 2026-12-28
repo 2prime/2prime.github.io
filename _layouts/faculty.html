@@ -57,6 +57,7 @@ layout: modern
     {% for topic in page.topics %}
     <section class="subject" id="subject-{{ topic.section }}" data-area="{{ topic.section }}" aria-labelledby="label-{{ topic.section }}">
       <h3 id="label-{{ topic.section }}"><a href="{{ '/research/' | relative_url }}#{{ topic.section }}">{{ topic.name | escape }} <span aria-hidden="true">↗</span></a></h3>
+      {% if topic.section == "optimization" %}{% include optimizer-focus.html level=4 %}{% endif %}
       {% for paper in topic.papers %}
         {% include faculty-paper.html item=paper group=topic.section %}
       {% endfor %}

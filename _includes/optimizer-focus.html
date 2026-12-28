@@ -1,0 +1,32 @@
+<section class="optimizer-focus" aria-labelledby="optimizer-design">
+  <h{{ include.level }} id="optimizer-design" class="focus-title">Joint design of LLM architectures and optimizers</h{{ include.level }}>
+  <p>Given an optimizer, which LLM architecture meets the design requirements and minimizes the Lipschitz constant of the loss gradient in the optimizer’s geometry?</p>
+  {% if page.nav_key == 'research' %}
+  <p>For example, how should we scale residual connections if the model must reason over several steps within a fixed compute budget?</p>
+  <details>
+    <summary>How is the Lipschitz constant defined?</summary>
+    <p>Let 𝒜 denote the feasible architectures. For each architecture A, fix its parameterization, training loss ℓ and parameter region Ω. The optimizer’s geometry G determines the norm for parameter updates and the dual norm for gradient changes.</p>
+    <div class="focus-equations" translate="no">
+      <math display="block">
+        <munder><mo>min</mo><mrow><mi>A</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder>
+        <msub><mi>L</mi><mi>G</mi></msub><mo>(</mo><mi>A</mi><mo>)</mo>
+      </math>
+      <math display="block">
+        <msub><mi>L</mi><mi>G</mi></msub><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo>
+        <munder>
+          <mo>sup</mo>
+          <mrow><mi>θ</mi><mo>≠</mo><mi>φ</mi><mo>∈</mo><msub><mi>Ω</mi><mi>A</mi></msub></mrow>
+        </munder>
+        <mfrac>
+          <mrow>
+            <mo>‖</mo><mo>∇</mo><msub><mi>ℓ</mi><mi>A</mi></msub><mo>(</mo><mi>θ</mi><mo>)</mo>
+            <mo>−</mo><mo>∇</mo><msub><mi>ℓ</mi><mi>A</mi></msub><mo>(</mo><mi>φ</mi><mo>)</mo>
+            <msub><mo>‖</mo><mrow><mi>G</mi><mo>,</mo><mo>∗</mo></mrow></msub>
+          </mrow>
+          <mrow><mo>‖</mo><mi>θ</mi><mo>−</mo><mi>φ</mi><msub><mo>‖</mo><mi>G</mi></msub></mrow>
+        </mfrac>
+      </math>
+    </div>
+  </details>
+  {% endif %}
+</section>

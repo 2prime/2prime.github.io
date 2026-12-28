@@ -20,6 +20,7 @@ description: "Yiping Lu’s research on scaling laws for generative AI, reasonin
       <img src="/assets/figures/papers/optimizer-width.svg" width="240" height="140" alt="A highlighted row and column show how the same normalization acts at two network widths.">
     </header>
     <div>
+      {% include optimizer-focus.html level=3 %}
       <h3>Will a learning rate tuned on a small network still work if I double its width?</h3>
       <p>I use matrix operator norms to bound the effect of a weight update on a layer’s output and predict how step sizes should scale with width.</p>
       <div class="research-sources">
