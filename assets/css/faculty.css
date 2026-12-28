@@ -42,6 +42,9 @@ html[lang=zh-CN] .identity [lang=en] { order: 1; letter-spacing: -.02em; }
   line-height: 1.45;
 }
 .identity p span::after { content: "·"; color: var(--muted); margin: 0 .55rem; }
+html[lang=en] .identity p { flex-direction: column; }
+html[lang=en] .identity p span::after { content: none; }
+html[lang=en] .identity p a { text-wrap: balance; }
 .personal { font-size: 1rem; line-height: 1.62; }
 .personal p { margin-bottom: .8rem; }
 html[lang=zh-CN] .personal { line-height: 1.82; }
