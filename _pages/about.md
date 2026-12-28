@@ -18,6 +18,12 @@ topics:
         figure: optimizer-width
         summary: "MOGA normalizes rows or columns so a learning rate tuned on a narrow network can transfer to a wider one."
         venue: "2026"
+      - title: "On the Depth Transfer of Neural Optimizers via L-Smoothness"
+        url: "https://arxiv.org/abs/2610.14344"
+        figure: optimizer-depth
+        summary: "With K residual blocks, scaling each residual branch by 1/K can keep the smoothness bound independent of depth at fixed width."
+        venue: "2026"
+    other_papers:
       - title: "High Dimensional Interpolators Can Be Fragile"
         url: "https://arxiv.org/abs/2607.09547"
         figure: heavy-tails

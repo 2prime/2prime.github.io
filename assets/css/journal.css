@@ -283,3 +283,14 @@ html { scroll-padding-top: 88px; }
 .subject .optimizer-focus { margin: 1rem 0 .3rem; }
 .subject .focus-title { font-size: 1.14rem; }
 .subject .optimizer-focus p { font-size: .94rem; }
+.optimizer-focus .focus-question { color: var(--ink); font-weight: 600; }
+.research-topic .depth-scaling { margin-top: 1.35rem; }
+.research-topic .other-research { margin-top: 1.3rem; border-top: 1px solid var(--line); }
+.other-research summary { padding-top: .85rem; cursor: pointer; color: var(--ink-soft); font-size: .91rem; }
+.other-research summary:hover { color: var(--pku); }
+.other-research summary + p { margin-top: .7rem; }
+.subject .other-studies {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font: 500 .92rem/1.45 var(--sans);
+}

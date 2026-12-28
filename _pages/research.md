@@ -21,24 +21,34 @@ description: "Yiping Lu’s research on scaling laws for generative AI, reasonin
     </header>
     <div>
       {% include optimizer-focus.html level=3 %}
-      <h3>Will a learning rate tuned on a small network still work if I double its width?</h3>
-      <p>I use matrix operator norms to bound the effect of a weight update on a layer’s output and predict how step sizes should scale with width.</p>
+      <h3>Width scaling through the optimizer</h3>
+      <p>As a layer gets wider, changing each weight by the same amount can have a larger effect on its output. We use matrix operator norms to derive update rules that normalize rows or columns and yield smoothness bounds independent of width.</p>
       <div class="research-sources">
         <a href="https://arxiv.org/abs/2603.09952">Width scaling</a>
         <a href="/files/MOGA.pdf">MOGA slides</a>
         <a href="/files/row_norm_pku.pdf">Dimension dependence of neural optimizers</a>
       </div>
-      <p>I also study why features from the same class cluster together, and why a perfect fit to the training data can hide rare but large errors.</p>
+
+      <h3 class="depth-scaling">Depth scaling through the architecture</h3>
+      <p>Updates across residual blocks can accumulate as we add layers. At fixed width, we prove that scaling each of the K residual branches by 1/K keeps the bound on L independent of depth when the branches satisfy uniform regularity conditions.</p>
       <div class="research-sources">
-        <a href="https://arxiv.org/abs/2110.02796">Neural collapse</a>
-        <a href="https://arxiv.org/abs/2607.09547">Heavy tails in interpolation</a>
+        <a href="https://arxiv.org/abs/2610.14344">Depth transfer</a>
       </div>
-      <p>Random projections can speed up a linear solver at the cost of precision. I use iterative refinement to recover that precision.</p>
-      <div class="research-sources">
-        <a href="https://arxiv.org/abs/2502.07993">Sketching and preconditioning</a>
-        <a href="/files/sketchandprecondition.pdf">Slides on sketching</a>
-        <a href="/files/SIRR.pdf">Randomized iterative refinement</a>
-      </div>
+
+      <details class="other-research">
+        <summary>Other work in learning theory and numerical linear algebra</summary>
+        <p>In learning theory, I study how features cluster by class and why models that fit the training data exactly can still make rare, large errors.</p>
+        <div class="research-sources">
+          <a href="https://arxiv.org/abs/2110.02796">Neural collapse</a>
+          <a href="https://arxiv.org/abs/2607.09547">Heavy tails in interpolation</a>
+        </div>
+        <p>Random projections can speed up a linear solver at the cost of precision. I use iterative refinement to recover that precision.</p>
+        <div class="research-sources">
+          <a href="https://arxiv.org/abs/2502.07993">Sketching and preconditioning</a>
+          <a href="/files/sketchandprecondition.pdf">Slides on sketching</a>
+          <a href="/files/SIRR.pdf">Randomized iterative refinement</a>
+        </div>
+      </details>
     </div>
   </section>
 

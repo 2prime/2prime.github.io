@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" font-family="Arial, sans-serif">
+  <title>Residual branch weights for two and four blocks</title>
+  <desc>Two branches weighted one half each and four branches weighted one quarter each have the same total weight.</desc>
+  <g transform="translate(30 34)">
+    <text x="90" y="-9" fill="#4f5551" font-family="Georgia, serif" font-style="italic" font-size="14" text-anchor="middle">K = 2</text>
+    <rect x="1" y="0" width="88" height="25" rx="2" fill="#526b60" fill-opacity=".13" stroke="#526b60"/>
+    <text x="45" y="17" font-size="14" fill="#526b60" text-anchor="middle">1/2</text>
+    <rect x="91" y="0" width="88" height="25" rx="2" fill="#526b60" fill-opacity=".13" stroke="#526b60"/>
+    <text x="135" y="17" font-size="14" fill="#526b60" text-anchor="middle">1/2</text>
+  </g>
+  <g transform="translate(30 98)">
+    <text x="90" y="-9" fill="#4f5551" font-family="Georgia, serif" font-style="italic" font-size="14" text-anchor="middle">K = 4</text>
+    <rect x="1" y="0" width="43" height="25" rx="2" fill="#842c36" fill-opacity=".13" stroke="#842c36"/>
+    <text x="22.5" y="17" font-size="14" fill="#842c36" text-anchor="middle">1/4</text>
+    <rect x="46" y="0" width="43" height="25" rx="2" fill="#842c36" fill-opacity=".13" stroke="#842c36"/>
+    <text x="67.5" y="17" font-size="14" fill="#842c36" text-anchor="middle">1/4</text>
+    <rect x="91" y="0" width="43" height="25" rx="2" fill="#842c36" fill-opacity=".13" stroke="#842c36"/>
+    <text x="112.5" y="17" font-size="14" fill="#842c36" text-anchor="middle">1/4</text>
+    <rect x="136" y="0" width="43" height="25" rx="2" fill="#842c36" fill-opacity=".13" stroke="#842c36"/>
+    <text x="157.5" y="17" font-size="14" fill="#842c36" text-anchor="middle">1/4</text>
+  </g>
+</svg>
