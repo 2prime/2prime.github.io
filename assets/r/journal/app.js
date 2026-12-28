@@ -105,7 +105,6 @@ function reveal(slot){
 }
 function updateList(){
  const gone=books.filter(removed)
- if(el('missedLink'))el('missedLink').hidden=!books.some(b=>b.id==='hokkaido'&&!removed(b))
  for(const b of books)slots.get(b.id).hidden=gone.includes(b)
  el('count').textContent=(books.length-gone.length)+' 本手记'
  el('recent').hidden=!gone.length
@@ -236,10 +235,6 @@ for(const book of books){
 }
 updateList()
 const baseBook=books.find(b=>b.id==='hokkaido')
-if(baseBook&&el('missedLink'))el('missedLink').onclick=e=>{
- if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
- e.preventDefault();openMissed=true;enter(baseBook)
-}
 if(baseBook&&!removed(baseBook)&&/\/(?:missed|receipt)(?:\.html)?$/.test(location.pathname)){
  openLedger=/\/receipt(?:\.html)?$/.test(location.pathname)
  openMissed=!openLedger
@@ -1252,7 +1247,7 @@ function postcardSheet(box,files,msg,more,urls){
 // Reuse the existing unlock. The authenticated bundle is verified before inserting
 // into the sandboxed reader. Persist ciphertext only, bound to this reader version.
 async function refreshReader(payload,key,token){
- const revision="6180d94bbfededb267629bf937efea8f9525effaf33e2e2352bd34ec00fa439b"
+ const revision="eb0511e87fbee5892ad1cc01435c7683dcc57b067bab3df00a7225e88dda6642"
  if(payload.id!=='hokkaido')return payload.html
  const aad=new TextEncoder().encode('private.reader.'+payload.id+'.'+revision)
  const cachePath=new URL('./reader-cache/'+payload.id,location.href).href
