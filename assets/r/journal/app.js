@@ -269,6 +269,12 @@ async function unlock(book,saved){
    }catch{if(keep)banner('当前浏览器无法记住解锁状态，本次仍可使用。')}
   }
   if(run!==attempt)return false
+  if(book.id==='hokkaido'){
+   el('go').textContent='正在打开手记…'
+   try{payload.html=await refreshReader(payload,key,token)}
+   catch{if(run===attempt)banner('已打开原版。请联网后重开，获取误车改排功能。')}
+   if(run!==attempt)return false
+  }
   pw.value='';login.close();home.hidden=true
   frame=document.createElement('iframe')
   frame.title=book.name
@@ -1125,4 +1131,47 @@ function postcardSheet(box,files,msg,more,urls){
    }
   }
  }
+}
+
+// Reuse the existing unlock. The authenticated bundle is verified before inserting
+// into the sandboxed reader. Persist ciphertext only, bound to this reader version.
+async function refreshReader(payload,key,token){
+ const revision="003c87ff0bb5e6dae280d7e333d42374e3b07b3c41473e7dd776c6b1a462e87b"
+ if(payload.id!=='hokkaido')return payload.html
+ const aad=new TextEncoder().encode('private.reader.'+payload.id+'.'+revision)
+ const cachePath=new URL('./reader-cache/'+payload.id,location.href).href
+ let cache,zip
+ async function valid(buf){
+  const digest=await crypto.subtle.digest('SHA-256',buf)
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===revision
+ }
+ try{
+  cache=await caches.open('journal.reader.v1')
+  const saved=await cache.match(cachePath)
+  if(saved){
+   const sealed=new Uint8Array(await saved.arrayBuffer())
+   const msg=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:aad},key,sealed.slice(12))
+   if(await valid(msg))zip=msg
+  }
+ }catch{}
+ if(!zip){
+  const url=new URL('/api/reader?book=hokkaido',payload.endpoint)
+  if(url.protocol!=='https:')throw Error()
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000)
+  try{
+   const r=await fetch(url.href,{headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+   if(!r.ok)throw Error()
+   zip=await r.arrayBuffer()
+   if(!await valid(zip))throw Error()
+  }finally{clearTimeout(timeout)}
+  if(cache)try{
+   const iv=crypto.getRandomValues(new Uint8Array(12))
+   const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,zip)
+   await cache.put(cachePath,new Response(new Blob([iv,sealed])))
+  }catch{}
+ }
+ const patch=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const html=payload.html,brand=html.indexOf(';window.brandImg='),a=html.indexOf(';\n',brand),b=html.lastIndexOf('</script>')
+ if(brand<0||a<brand||b<a||!patch.js||!patch.css)throw Error()
+ return html.slice(0,a+2).replace('</head>',()=>'<style>'+patch.css+'</style></head>')+patch.js+'\n'+html.slice(b)
 }
