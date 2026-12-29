@@ -124,6 +124,7 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
 #papers [data-area="optimization"] { --accent: var(--pku); }
 #papers [data-area="reasoning"] { --accent: var(--green); }
 #papers [data-area="sciml"] { --accent: var(--orange); }
+#papers [data-area="ml-theory"] { --accent: #4c6175; }
 #papers [data-area="differential-equations"] { --accent: var(--ink-soft); }
 
 .area-dials {
@@ -217,6 +218,14 @@ html[lang=zh-CN] .personal { line-height: 1.82; }
 .study-detail img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .study-detail p { font-size: .96rem; margin: 0 0 .4rem; color: var(--ink-soft); line-height: 1.65; }
 .study-detail a { display: inline-block; font-size: .91rem; padding-block: .15rem; font-weight: 500; }
+@media (min-width: 841px) {
+  .area-dials { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .area-dial { grid-column: span 2; }
+  .area-dial:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (min-width: 541px) and (max-width: 840px) {
+  .area-dial:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (max-width: 540px) {
   .area-dials { grid-template-columns: 1fr; }
 }

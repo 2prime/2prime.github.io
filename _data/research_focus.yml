@@ -1,0 +1,77 @@
+{
+  "reasoning": {
+    "title": "Reasoning with approximate rewards",
+    "question": "How accurate must a reward model be to guide a long chain of reasoning?",
+    "body": "A language model can explore several solutions in parallel. At each step, sequential Monte Carlo gives promising paths more chances to continue.",
+    "result": "For a chain of T steps, we show that a uniform relative Bellman error of order 1/T can reduce sampling cost from exponential to polynomial in T, assuming that successive reward estimates have bounded ratios in both directions.",
+    "links": [
+      {
+        "label": "Approximate reward models",
+        "url": "https://arxiv.org/abs/2602.01381"
+      }
+    ]
+  },
+  "bar": {
+    "title": "AI and the signed BAR conjecture",
+    "question": "Can a balance equation uniquely determine the stationary law of a reflected Brownian motion even when signed measures are allowed?",
+    "body": "This question had been open for over 35 years. With AI assistance, we proved that every finite signed solution of the basic adjoint relationship is a multiple of the stationary solution for stable Harrison–Reiman models with a nonsingular M matrix. We also found counterexamples beyond this class.",
+    "links": [
+      {
+        "label": "The signed BAR conjecture",
+        "url": "https://arxiv.org/abs/2607.03639"
+      }
+    ]
+  },
+  "sciml": {
+    "title": "Discovering equations and correcting predictions",
+    "question": "Can we discover the equation behind a physical system and use it to correct a model’s predictions?",
+    "body": "PDE-Net uses constrained convolutions to learn differential operators from observations. PDE-Net 2.0 combines them into a symbolic equation for the dynamics.",
+    "result": "When the equation is known, SCaSML derives a second equation for the prediction error. Simulating that error improved trained solvers on problems in up to 160 dimensions without retraining.",
+    "links": [
+      {
+        "label": "PDE-Net",
+        "url": "https://arxiv.org/abs/1710.09668"
+      },
+      {
+        "label": "PDE-Net 2.0",
+        "url": "https://arxiv.org/abs/1812.04426"
+      },
+      {
+        "label": "SCaSML",
+        "url": "https://arxiv.org/abs/2504.16172"
+      },
+      {
+        "label": "SCaSML slides",
+        "url": "/files/scasml.pdf"
+      }
+    ]
+  },
+  "ml-theory": {
+    "title": "The geometry of neural collapse",
+    "question": "Why do examples from the same class converge to a single point in feature space?",
+    "body": "We let the final layer features and classifier weights vary freely. In the resulting problem of separating classes with minimum norm, every global optimum maps each class to a point. The class centers form a regular simplex, an equilateral triangle in the case of three classes.",
+    "result": "For the corresponding loss on a sphere, we show that every critical point outside the global minima is a strict saddle.",
+    "links": [
+      {
+        "label": "Neural collapse",
+        "url": "https://arxiv.org/abs/2110.02796"
+      }
+    ]
+  },
+  "differential-equations": {
+    "title": "Designing networks with numerical methods",
+    "question": "If a residual layer is one time step, what would a multistep network look like?",
+    "body": "We designed residual blocks that combine states from several earlier layers. On CIFAR and ImageNet, these networks improved accuracy over ResNet and ResNeXt at comparable parameter counts.",
+    "result": "We also used optimal control to develop YOPO for adversarial training. In our experiments, reusing one backward pass for several updates achieved robustness comparable to PGD training with about a quarter of the GPU time.",
+    "links": [
+      {
+        "label": "Beyond Finite Layer Neural Networks",
+        "url": "https://arxiv.org/abs/1710.10121"
+      },
+      {
+        "label": "You Only Propagate Once",
+        "url": "https://arxiv.org/abs/1905.00877"
+      }
+    ]
+  }
+}

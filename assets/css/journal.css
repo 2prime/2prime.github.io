@@ -125,6 +125,7 @@ html { scroll-padding-top: 88px; }
   #scaling-title { --companion: 75% 0%; } /* Dragapult #887 */
   #reasoning-title { --companion: 100% 0%; } /* Azelf #482 */
   #physical-title { --companion: 0% 25%; } /* Magearna #801 */
+  #theory-title { --companion: 75% 50%; } /* Cosmog #789 */
   #depth-title { --companion: 25% 25%; } /* Dialga #483 */
 
   #join-heading { --companion: 50% 25%; } /* Yamper #835 */
@@ -247,8 +248,8 @@ html { scroll-padding-top: 88px; }
   #blog-preview h2:nth-of-type(3) { --companion: 60% 100%; } /* Bounsweet #761 */
 }
 
-/* Shared introduction to the first research topic. */
-.optimizer-focus {
+/* Featured work on the research page and in the selected papers. */
+.research-focus {
   margin: 0 0 1.45rem;
   padding: clamp(.95rem, 2vw, 1.25rem);
   border: 1px solid #dfc9cb;
@@ -256,19 +257,19 @@ html { scroll-padding-top: 88px; }
   border-radius: 4px;
   background: #fdfafa;
 }
-.optimizer-focus .focus-title {
+.research-focus .focus-title {
   margin: 0 0 .5rem;
   color: var(--pku);
   font: 400 clamp(1.18rem, 2vw, 1.42rem)/1.35 var(--serif);
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-.optimizer-focus .focus-title:lang(zh) { font-size: 1.17rem; line-height: 1.5; }
-.optimizer-focus p { margin: 0; color: var(--ink); font-size: .98rem; line-height: 1.65; text-wrap: pretty; }
-.optimizer-focus p + p { margin-top: .5rem; }
-.optimizer-focus summary { color: var(--pku); font-size: .9rem; cursor: pointer; padding-top: .65rem; }
-.optimizer-focus summary:hover { text-decoration: underline; text-underline-offset: .18em; }
-.optimizer-focus details p { font-size: .92rem; margin-top: .6rem; }
+.research-focus .focus-title:lang(zh) { font-size: 1.17rem; line-height: 1.5; }
+.research-focus p { margin: 0; color: var(--ink); font-size: .98rem; line-height: 1.65; text-wrap: pretty; }
+.research-focus p + p { margin-top: .5rem; }
+.research-focus summary { color: var(--pku); font-size: .9rem; cursor: pointer; padding-top: .65rem; }
+.research-focus summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.research-focus details p { font-size: .92rem; margin-top: .6rem; }
 .focus-equations {
   display: flex;
   flex-wrap: wrap;
@@ -280,17 +281,12 @@ html { scroll-padding-top: 88px; }
   font-size: clamp(.86rem, 3.6vw, 1.08rem);
 }
 .focus-equations math { max-width: 100%; overflow-x: auto; padding-block: .25rem; }
-.subject .optimizer-focus { margin: 1rem 0 .3rem; }
+.subject .research-focus { margin: 1rem 0 .3rem; }
 .subject .focus-title { font-size: 1.14rem; }
-.subject .optimizer-focus p { font-size: .94rem; }
-.optimizer-focus .focus-question { color: var(--ink); font-weight: 600; }
+.subject .research-focus p { font-size: .94rem; }
+.research-focus .focus-question { color: var(--ink); font-weight: 600; }
 .research-topic .depth-scaling { margin-top: 1.35rem; }
 .research-topic .other-research { margin-top: 1.3rem; border-top: 1px solid var(--line); }
 .other-research summary { padding-top: .85rem; cursor: pointer; color: var(--ink-soft); font-size: .91rem; }
 .other-research summary:hover { color: var(--pku); }
 .other-research summary + p { margin-top: .7rem; }
-.subject .other-studies {
-  margin: 1.25rem 0 0;
-  color: var(--muted);
-  font: 500 .92rem/1.45 var(--sans);
-}

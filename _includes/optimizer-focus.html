@@ -1,4 +1,4 @@
-<section class="optimizer-focus" aria-labelledby="optimizer-design">
+<section class="research-focus optimizer-focus" aria-labelledby="optimizer-design">
   <h{{ include.level }} id="optimizer-design" class="focus-title">Joint design of LLM architectures and optimizers</h{{ include.level }}>
   <p class="focus-question">When can a learning rate tuned on a small language model transfer to a wider or deeper one?</p>
   <p>The Lipschitz constant L of the loss gradient bounds how much the gradient can change per unit update in the optimizer’s geometry.{% if page.nav_key == 'research' %} <span>For a step of size η, the error in the linear approximation of the loss is at most Lη²/2. A uniform bound on L lets us control this error at the same step size across model scales.</span>{% endif %}</p>

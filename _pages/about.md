@@ -3,7 +3,7 @@ layout: faculty
 permalink: /
 title: "Yiping Lu"
 nav_key: home
-description: "Yiping Lu, tenure-track Assistant Professor at BICMR, Peking University. Scaling laws for generative AI, reasoning algorithms and physical AI."
+description: "Yiping Lu, tenure-track Assistant Professor at BICMR, Peking University. Generative AI, reasoning, physical AI and machine learning theory."
 redirect_from:
   - /about/
   - /about.html
@@ -23,24 +23,13 @@ topics:
         figure: optimizer-depth
         summary: "With K residual blocks, scaling each residual branch by 1/K can keep the smoothness bound independent of depth at fixed width."
         venue: "2026"
-    other_papers:
-      - title: "High Dimensional Interpolators Can Be Fragile"
-        url: "https://arxiv.org/abs/2607.09547"
-        figure: heavy-tails
-        summary: "Ridgeless regression can predict well on average yet make extreme errors far more often than ridge regression."
-        venue: "2026"
-      - title: "An Unconstrained Layer Peeled Perspective on Neural Collapse"
-        url: "https://arxiv.org/abs/2110.02796"
-        figure: neural-collapse
-        summary: "In a model of the final layer, every global optimum exhibits neural collapse and every other critical point is a strict saddle."
-        venue: "ICLR 2022"
   - name: "Reasoning"
     section: reasoning
     papers:
       - title: "On the Power of Approximate Reward Models for Inference Time Scaling"
         url: "https://arxiv.org/abs/2602.01381"
         figure: reward-model
-        summary: "For reasoning chains of length T, a Bellman error of order 1/T lets sequential Monte Carlo cut exponential cost to polynomial cost."
+        summary: "With bounded ratios between successive reward estimates and a uniform relative Bellman error of order 1/T, sequential Monte Carlo can sample a reasoning path of length T at polynomial cost."
         venue: "ICML 2026"
       - title: "Stein Guidance without Gradients"
         url: "https://arxiv.org/abs/2611.28654"
@@ -92,6 +81,29 @@ topics:
         figure: multilevel-kernel
         summary: "Learning different spectral components at different resolutions achieves the optimal rate for estimating linear operators between function spaces."
         venue: "ICLR 2023 Spotlight"
+  - name: "ML Theory"
+    section: ml-theory
+    papers:
+      - title: "An Unconstrained Layer Peeled Perspective on Neural Collapse"
+        url: "https://arxiv.org/abs/2110.02796"
+        figure: neural-collapse
+        summary: "In a simplified model, minimizing the norm needed to separate the classes makes each class converge to one point and places all class centers at equal distances."
+        venue: "ICLR 2022"
+      - title: "Importance Tempering: Group Robustness for Overparameterized Models"
+        url: "https://arxiv.org/abs/2209.08745"
+        figure: importance-tempering
+        summary: "Choosing a separate temperature for each group can prevent minority classes from collapsing during training."
+        venue: "2022"
+      - title: "Generalization of Scaled Deep ResNets in the Mean-Field Regime"
+        url: "https://openreview.net/forum?id=tMzPZTvz2H"
+        figure: resnet-generalization
+        summary: "We bound the generalization error of deep ResNets by tracking how their Gram matrix changes during training."
+        venue: "ICLR 2024 Spotlight"
+      - title: "High Dimensional Interpolators Can Be Fragile"
+        url: "https://arxiv.org/abs/2607.09547"
+        figure: heavy-tails
+        summary: "Ridgeless regression can predict well on average yet make extreme errors far more often than ridge regression."
+        venue: "2026"
   - name: "Differential Equations for Deep Learning"
     section: differential-equations
     papers_only: true
@@ -130,4 +142,4 @@ courses:
     url: "/teaching/2024-linear-algebra"
 ---
 
-I use applied probability and numerical analysis to study scaling laws for generative AI, design reasoning algorithms, and develop methods for physical AI.
+I use applied probability and numerical analysis to study how neural networks learn, how generative models scale, and how AI can reason and solve physical problems.
