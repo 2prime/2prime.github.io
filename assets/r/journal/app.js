@@ -1002,13 +1002,14 @@ function connectBook(target,key,session,slot,token,endpoint,book){
    }
    if(msg.action==='tonePreference'){
     const allowed=['light','snow','film','night','table','mono','raw']
+    const valid=v=>typeof v==='string'&&(allowed.includes(v)||/^f[1-6]\.(100|[1-9]?\d)\.[0-3]$/.test(v))
     const pref='journey.tone.'+book
     if(msg.tone!==undefined){
-     if(!allowed.includes(msg.tone))return reply(null,'未知风格。')
+     if(!valid(msg.tone))return reply(null,'未知风格。')
      localStorage.setItem(pref,msg.tone)
     }
     const value=localStorage.getItem(pref)
-    return reply(allowed.includes(value)?value:'light')
+    return reply(valid(value)?value:'light')
    }
    if(msg.action==='exportReceipt'){
     try{await offerReceipt(msg);return reply(true)}
@@ -1136,7 +1137,7 @@ async function postcardArchive(files){
 // download links together in the top level page, including in standalone mode.
 function postcardSheet(box,files,msg,more,urls){
  const many=files.length>1
- const kind=msg.photos?(msg.plain?'原色照片':(/^[\u4e00-\u9fff]{2,8}$/.test(msg.look)?msg.look:'日系清淡')):'旅行明信片'
+ const kind=msg.photos?(msg.plain?'原色照片':(/^[\u4e00-\u9fff]{2,8}(?: \d{2,3}T?)?$/.test(msg.look)?msg.look:'日系清淡')):'旅行明信片'
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
  const add=(parent,tag,cls,label='')=>{
   const element=document.createElement(tag)
@@ -1247,7 +1248,7 @@ function postcardSheet(box,files,msg,more,urls){
 // Reuse the existing unlock. The authenticated bundle is verified before inserting
 // into the sandboxed reader. Persist ciphertext only, bound to this reader version.
 async function refreshReader(payload,key,token){
- const revision="a38c58429a7dd8f6b41169271467783e70972f2c7fd5b3bd1b0230af5b94d880"
+ const revision="3a3d8c7d6a015b77937f0a2ad11b2fad9a791348741b11bb03b35501d4465686"
  if(payload.id!=='hokkaido')return payload.html
  const aad=new TextEncoder().encode('private.reader.'+payload.id+'.'+revision)
  const cachePath=new URL('./reader-cache/'+payload.id,location.href).href
