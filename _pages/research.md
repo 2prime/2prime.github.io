@@ -61,13 +61,7 @@ description: "Yiping Lu’s research on scaling laws for generative AI, reasonin
     </header>
     <div>
       {% include research-focus.html topic="reasoning" level=3 %}
-      <p id="inference">In diffusion models, we follow several denoising paths at once. URGE reweights entire paths to correct the bias introduced by steering samples toward a desired outcome, without evaluating reward gradients.</p>
-      <div class="research-sources">
-        <a href="https://arxiv.org/abs/2605.17850" translate="no">URGE</a>
-        <a href="https://arxiv.org/abs/2605.18745" translate="no">SURGE</a>
-        <a href="https://arxiv.org/abs/2611.28654">Stein Guidance without Gradients</a>
-        <a data-blog-link href="/blog/diffusion-urge-stein/">Interactive notes</a>
-      </div>
+      {% include research-focus.html topic="diffusion" level=3 %}
       {% include research-focus.html topic="bar" level=3 %}
     </div>
   </section>
@@ -106,15 +100,7 @@ description: "Yiping Lu’s research on scaling laws for generative AI, reasonin
         <a href="https://arxiv.org/abs/2209.08745">Importance tempering</a>
       </div>
 
-      <h3>Generalization and rare errors</h3>
-      <p>How well does a trained model predict on new data? For deep ResNets, we bound the generalization error by tracking how the Gram matrix evolves during training.</p>
-      <div class="research-sources">
-        <a href="https://openreview.net/forum?id=tMzPZTvz2H">Generalization of deep ResNets</a>
-      </div>
-      <p>An average error bound can miss rare failures. In high dimensional linear regression, we show that fitting every training point exactly can make severe errors far more frequent than with ridge regularization.</p>
-      <div class="research-sources">
-        <a href="https://arxiv.org/abs/2607.09547">Heavy tails in interpolation</a>
-      </div>
+      {% include research-focus.html topic="generalization" level=3 %}
     </div>
   </section>
 

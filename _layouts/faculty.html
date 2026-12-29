@@ -63,6 +63,7 @@ layout: modern
         {% include research-focus.html topic=topic.section level=4 %}
       {% endif %}
       {% for paper in topic.papers %}
+        {% if paper.focus_before %}{% include research-focus.html topic=paper.focus_before level=4 %}{% endif %}
         {% include faculty-paper.html item=paper group=topic.section %}
       {% endfor %}
     </section>

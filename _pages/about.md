@@ -33,6 +33,7 @@ topics:
         venue: "ICML 2026"
       - title: "Stein Guidance without Gradients"
         url: "https://arxiv.org/abs/2611.28654"
+        focus_before: diffusion
         figure: stein-guidance
         summary: "Stein Guidance steers diffusion with as few as two value queries per step and corrects bias over the full path."
         venue: "2026"
@@ -96,6 +97,7 @@ topics:
         venue: "2022"
       - title: "Generalization of Scaled Deep ResNets in the Mean-Field Regime"
         url: "https://openreview.net/forum?id=tMzPZTvz2H"
+        focus_before: generalization
         figure: resnet-generalization
         summary: "We bound the generalization error of deep ResNets by tracking how their Gram matrix changes during training."
         venue: "ICLR 2024 Spotlight"

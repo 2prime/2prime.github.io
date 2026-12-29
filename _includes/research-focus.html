@@ -1,13 +1,15 @@
 {% assign focus = site.data.research_focus[include.topic] %}
 {% if focus %}
-<section class="research-focus" aria-labelledby="focus-{{ include.topic }}">
+<section class="research-focus"{% if focus.anchor and page.nav_key == 'research' %} id="{{ focus.anchor | escape }}"{% endif %} aria-labelledby="focus-{{ include.topic }}">
   <h{{ include.level }} id="focus-{{ include.topic }}" class="focus-title">{{ focus.title | escape }}</h{{ include.level }}>
   <p class="focus-question">{{ focus.question | escape }}</p>
   <p>{{ focus.body | escape }}</p>
   {% if focus.result %}<p>{{ focus.result | escape }}</p>{% endif %}
   {% if page.nav_key == 'research' %}
   <div class="research-sources">
-    {% for source in focus.links %}<a href="{{ source.url | escape }}">{{ source.label | escape }}</a>{% endfor %}
+    {% for source in focus.links %}
+    <a href="{{ source.url | escape }}"{% if source.blog %} data-blog-link{% endif %}{% if source.verbatim %} translate="no"{% endif %}>{{ source.label | escape }}</a>
+    {% endfor %}
   </div>
   {% endif %}
 </section>

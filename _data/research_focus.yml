@@ -11,6 +11,34 @@
       }
     ]
   },
+  "diffusion": {
+    "anchor": "inference",
+    "title": "Guiding diffusion models and correcting bias",
+    "question": "How can we steer a diffusion model toward a desired outcome while preserving the target distribution?",
+    "body": "URGE reweights and resamples entire denoising paths without computing reward gradients. SURGE uses this approach to update estimates of a system’s state as noisy observations arrive.",
+    "result": "Stein Guidance can steer each step with as few as two value queries. It reuses those queries to correct the bias with a Metropolis–Hastings update on the entire path.",
+    "links": [
+      {
+        "label": "URGE",
+        "url": "https://arxiv.org/abs/2605.17850",
+        "verbatim": true
+      },
+      {
+        "label": "SURGE",
+        "url": "https://arxiv.org/abs/2605.18745",
+        "verbatim": true
+      },
+      {
+        "label": "Stein Guidance without Gradients",
+        "url": "https://arxiv.org/abs/2611.28654"
+      },
+      {
+        "label": "Interactive notes",
+        "url": "/blog/diffusion-urge-stein/",
+        "blog": true
+      }
+    ]
+  },
   "bar": {
     "title": "AI and the signed BAR conjecture",
     "question": "Can a balance equation uniquely determine the stationary law of a reflected Brownian motion even when signed measures are allowed?",
@@ -55,6 +83,23 @@
       {
         "label": "Neural collapse",
         "url": "https://arxiv.org/abs/2110.02796"
+      }
+    ]
+  },
+  "generalization": {
+    "anchor": "generalization",
+    "title": "Generalization and rare errors",
+    "question": "Does a small average prediction error rule out rare but severe failures?",
+    "body": "For deep ResNets in the mean field limit, we track how the Gram matrix changes during training to bound the gap between training error and population error.",
+    "result": "A low average risk can still hide a heavy tail. In linear regression with many features, we show that exact interpolation can make large spikes in prediction risk much more likely than ridge regression does.",
+    "links": [
+      {
+        "label": "Generalization of deep ResNets",
+        "url": "https://openreview.net/forum?id=tMzPZTvz2H"
+      },
+      {
+        "label": "Heavy tails in interpolation",
+        "url": "https://arxiv.org/abs/2607.09547"
       }
     ]
   },
