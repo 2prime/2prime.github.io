@@ -1,6 +1,6 @@
 const resources=["./","air.webp","app.js","app192.png","app512.png","fonts.txt","hokkaido.bin","manifest.webmanifest","snow.webp"]
-const expected={"./":"sha256-HkbNyxtDhp7dxOfoE3zTo+tUWeilbtk3myWsbrJYaec=","air.webp":"sha256-3GhKCSgHWFoRFqpmTP4TUbN63waa7mHt2m1yG6EG5UM=","app.js":"sha256-NCIV8zaHjKGSiLM8g+JvYQ5Wr0sPV/SO976zmnHjchQ=","app192.png":"sha256-pbzCq4fHJ7KLcUFaMBkHCnTlRbEFMs08UdnS7Z4BOh8=","app512.png":"sha256-xTkJZC8zmnHhtHbaQAspt+SaaR5B1VfOGtXwWoU3dM4=","fonts.txt":"sha256-cElsNAjbgr1AQK11061HRfMaX6JhFGr8iZX3NnYL2V0=","hokkaido.bin":"sha256-7znlIAwJEn3PBnbV6djBDHfPV0sPWm2grH7MSFWAnr8=","manifest.webmanifest":"sha256-9kdCUZRlFqm9p27YhYGahtv9i8yO1zwrn0+6GfooDrc=","snow.webp":"sha256-J6j2Izuhsqepq8KyD2ptfLCJwqPWNATMOQg7b5vhvwE="}
-const name='journey-shelf-'+"3ad82315c6aae011"
+const expected={"./":"sha256-HkbNyxtDhp7dxOfoE3zTo+tUWeilbtk3myWsbrJYaec=","air.webp":"sha256-3GhKCSgHWFoRFqpmTP4TUbN63waa7mHt2m1yG6EG5UM=","app.js":"sha256-4fMIDY5u3h7+mIuQig3BJBMa8DAIroQwg8MY9se9uAc=","app192.png":"sha256-pbzCq4fHJ7KLcUFaMBkHCnTlRbEFMs08UdnS7Z4BOh8=","app512.png":"sha256-xTkJZC8zmnHhtHbaQAspt+SaaR5B1VfOGtXwWoU3dM4=","fonts.txt":"sha256-cElsNAjbgr1AQK11061HRfMaX6JhFGr8iZX3NnYL2V0=","hokkaido.bin":"sha256-7znlIAwJEn3PBnbV6djBDHfPV0sPWm2grH7MSFWAnr8=","manifest.webmanifest":"sha256-9kdCUZRlFqm9p27YhYGahtv9i8yO1zwrn0+6GfooDrc=","snow.webp":"sha256-J6j2Izuhsqepq8KyD2ptfLCJwqPWNATMOQg7b5vhvwE="}
+const name='journey-shelf-'+"0e42683b6aa99432"
 async function verified(path){
  const url=new URL(path,self.registration.scope)
  // A fresh shell must never get paired with stale code from the previous release.

@@ -1365,7 +1365,7 @@ function postcardSheet(box,files,msg,more,urls){
 // Reuse the existing unlock. The authenticated bundle is verified before inserting
 // into the sandboxed reader. Persist ciphertext only, bound to this reader version.
 async function refreshReader(payload,key,token){
- const revision="7afe67fd676198397656251ae4e83387630e4a79492cb38f0d3beb9431005c96"
+ const revision="10ff8b3df36d10a15b1d288fd57bbe060e32e325382b58f28e6dbba05c1bb99b"
  if(payload.id!=='hokkaido')return payload.html
  const aad=new TextEncoder().encode('private.reader.'+payload.id+'.'+revision)
  const cachePath=new URL('./reader-cache/'+payload.id,location.href).href
